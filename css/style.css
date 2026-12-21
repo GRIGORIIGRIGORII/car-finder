@@ -507,3 +507,36 @@ nav a:hover {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.benefits {
+  padding: 0;
+  margin: 18px 0 24px;
+  list-style: none;
+  color: #48617c;
+}
+.benefits li {
+  position: relative;
+  padding: 9px 0 9px 28px;
+}
+.benefits li::before {
+  content: "✓";
+  counter-increment: none;
+  position: absolute;
+  left: 0;
+  font-size: 17px;
+}
+.benefits strong {
+  display: block;
+  color: var(--ink);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+}
+.card .benefits strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.card b {
+  margin-top: auto;
+}
