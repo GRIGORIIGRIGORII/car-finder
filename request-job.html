@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find a Job | FindThree</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="logo" href="index.html"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0ZM9 10l2 2 4-4"
+            /></svg
+          >FindThree</a
+        >
+        <nav id="links">
+          <a href="index.html#how">How It Works</a
+          ><a href="index.html#services">Services</a
+          ><a href="pricing.html">Pricing &amp; Guarantee</a
+          ><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+        </nav>
+        <a class="btn" href="index.html#services">Start a Request</a
+        ><button
+          type="button"
+          aria-controls="links"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <article>
+        <h1>Find a Job</h1>
+        <strong>$300 · 3 verified options in 3 weeks</strong>
+        <p>
+          Open positions with confirmed employer contacts. We do not guarantee
+          hiring. You apply and interview directly.
+        </p>
+        <form method="post" enctype="multipart/form-data">
+          <input type="hidden" name="Service" value="Job" />
+          <p>* Required fields</p>
+          <div class="fields">
+            <label>Email *<input required name="Email" type="email" /></label
+            ><label
+              >Full name *<input required name="Full name" type="text" /></label
+            ><label>Phone<input name="Phone" type="tel" /></label>
+          </div>
+          <h2>Search preferences</h2>
+          <div class="fields">
+            <label
+              >Position / industry<input
+                name="Position / industry"
+                type="text" /></label
+            ><label>City<input name="City" type="text" /></label
+            ><label>ZIP code<input name="ZIP code" type="text" /></label
+            ><label
+              >Search radius<select name="Search radius">
+                <option>25 miles</option>
+                <option>50 miles</option>
+                <option>100 miles</option>
+                <option>200 miles</option>
+                <option>Anywhere in the US</option>
+                <option>Remote</option>
+              </select></label
+            ><label
+              >Schedule<select name="Schedule">
+                <option>Any</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+              </select></label
+            ><label
+              >Desired pay ($)<input
+                name="Desired pay ($)"
+                type="number"
+                min="0" /></label
+            ><label
+              >Pay period<select name="Pay period">
+                <option>Hourly</option>
+                <option>Annual</option>
+              </select></label
+            ><label
+              >Experience (years)<input
+                name="Experience (years)"
+                type="number"
+                min="0" /></label
+            ><label>Languages<input name="Languages" type="text" /></label
+            ><label
+              >Driver’s license<select name="Driver’s license">
+                <option>Unspecified</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select></label
+            ><label
+              >Access to a car<select name="Access to a car">
+                <option>Unspecified</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select></label
+            ><label
+              >Documents / licenses<input
+                name="Documents / licenses"
+                type="text" /></label
+            ><label
+              >Available from<input name="Available from" type="date" /></label
+            ><label>Preferences<textarea name="Preferences"></textarea></label
+            ><label
+              >Résumé (optional)<input name="Résumé (optional)" type="file"
+            /></label>
+          </div>
+          <div class="fields">
+            <label
+              >Referral code<input name="Referral code" type="text"
+            /></label>
+          </div>
+          <label class="agree"
+            ><input type="checkbox" name="Agreement" required /> I agree to the
+            <a href="agreement.html" target="_blank">Service Agreement</a>
+            *</label
+          ><button class="btn">
+            Continue to Payment
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+          <p role="status"></p>
+        </form>
+      </article>
+    </main>
+    <footer>
+      <div>
+        <a class="logo" href="index.html"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0ZM9 10l2 2 4-4"
+            /></svg
+          >FindThree</a
+        >
+        <p>hello@example.com · (202) 555-0142</p>
+        <a href="agreement.html">Service Agreement</a> ·
+        <a href="terms.html">Terms of Service</a> ·
+        <a href="privacy.html">Privacy Policy</a>
+        <p>
+          We are an online listing search service. We do not sell, broker,
+          negotiate, or place anyone in a job.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

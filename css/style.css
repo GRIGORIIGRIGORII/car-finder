@@ -1,0 +1,389 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #1f3a5f;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+a {
+  color: inherit;
+}
+header > div,
+.hero > div,
+#services,
+footer > div,
+ol {
+  width: min(90%, 1160px);
+  margin: auto;
+}
+header {
+  position: relative;
+  background: white;
+  z-index: 1;
+}
+header > div,
+.logo,
+.btn,
+nav,
+b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+header > div {
+  height: 72px;
+  justify-content: space-between;
+  gap: 4px;
+}
+.logo {
+  font-size: clamp(18px, 4vw, 26px);
+  letter-spacing: -1px;
+  font-weight: 800;
+  gap: 4px;
+}
+svg {
+  width: 20px;
+  height: 20px;
+}
+.logo svg {
+  width: 1.36em;
+  height: 1.36em;
+  color: #f28c28;
+  stroke-width: 2.4;
+}
+nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  width: 100%;
+  padding: 20px;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 15px;
+  gap: 20px;
+}
+nav.open {
+  display: flex;
+}
+nav a,
+.card {
+  text-decoration: none;
+}
+nav a:hover,
+.card:hover b {
+  color: #ad5100;
+}
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  padding: 8px;
+}
+.btn {
+  display: inline-flex;
+  background: #f28c28;
+  color: #142c49;
+  font-weight: 750;
+  padding: 15px 26px;
+  border-radius: 9px;
+  font-size: 17px;
+  justify-content: center;
+}
+.btn:hover {
+  background: #ffa442;
+}
+header .btn {
+  font-size: 13px;
+  padding: 12px;
+  margin-left: auto;
+}
+.hero {
+  background: #f1f7fd url(../scene.svg) bottom center/100% auto no-repeat;
+  padding: 38px 0 60vw;
+}
+small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+small:before {
+  content: "";
+  background: #f28c28;
+  width: 34px;
+  height: 3px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(34px, 9vw, 50px);
+  margin: 18px 0;
+}
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+}
+span {
+  color: #f28c28;
+}
+p {
+  color: #48617c;
+}
+.hero p {
+  font-size: 18px;
+  max-width: 455px;
+  margin: 20px 0 26px;
+}
+#services,
+#how,
+article,
+footer {
+  padding: 54px 0;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  margin: 0 0 32px;
+}
+section h2,
+#how p {
+  text-align: center;
+}
+.grid,
+ol,
+.fields {
+  display: grid;
+  gap: 22px;
+}
+.card,
+details {
+  padding: 26px;
+  border: 1px solid #dae4ef;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #1f3a5f09;
+}
+.card:hover {
+  border-color: #7799bb;
+}
+i {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: #eaf3ff;
+}
+.card:nth-child(2) i {
+  background: #fff1e1;
+  color: #bc610c;
+}
+.card:nth-child(3) i {
+  background: #e3f5f2;
+  color: #19746e;
+}
+i svg {
+  width: 32px;
+  height: 32px;
+}
+h3 {
+  font-size: 25px;
+  margin: 20px 0 10px;
+}
+.card p {
+  margin: 0 0 20px;
+  min-height: 3.2em;
+}
+#how {
+  background: #f1f7fd;
+}
+ol {
+  counter-reset: num;
+  list-style: none;
+  padding: 0;
+}
+li:before {
+  counter-increment: num;
+  content: "0" counter(num);
+  display: block;
+  color: #b75500;
+  font-size: 24px;
+  font-weight: bold;
+}
+#how p {
+  margin: 36px auto 0;
+  width: min(90%, 680px);
+}
+article {
+  width: min(90%, 760px);
+  margin: auto;
+}
+article h2:not(:first-child) {
+  margin: 40px 0 16px;
+  font-size: 26px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #d7e1eb;
+}
+th {
+  background: #edf4fc;
+}
+footer {
+  background: #1f3a5f;
+  color: white;
+  font-size: 14px;
+}
+footer p {
+  color: #dae4ef;
+}
+details {
+  margin-top: 12px;
+  padding: 18px;
+}
+summary,
+label {
+  font-weight: 600;
+}
+summary {
+  cursor: pointer;
+}
+.fields {
+  margin: 22px 0;
+}
+label {
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  border: 1px solid #9bb0c6;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  padding: 12px;
+  font: 400 16px system-ui;
+}
+textarea {
+  min-height: 108px;
+}
+label:has(textarea) {
+  grid-column: 1/-1;
+}
+.agree {
+  display: block;
+  margin: 24px 0;
+}
+.agree input {
+  display: inline;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+[role="status"] {
+  color: #943d00;
+}
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .fields,
+  ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero {
+    padding: 56px 0;
+    background-size: auto 100%;
+    background-position: left calc(50vw - 120px) center;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 4.6vw, 65px);
+  }
+  .hero p {
+    width: 45%;
+  }
+}
+@media (min-width: 980px) {
+  header > div {
+    height: 84px;
+  }
+  header button {
+    display: none;
+  }
+  header .btn {
+    margin: 0;
+    font-size: 15px;
+    padding: 13px 22px;
+  }
+  nav {
+    display: flex;
+    position: static;
+    width: auto;
+    flex-direction: row;
+    gap: clamp(18px, 2.4vw, 38px);
+    padding: 0;
+  }
+  .hero {
+    padding: 64px 0;
+    background-position: left calc(50vw - 208px) center;
+    background-color: #f1f7fd;
+  }
+  ol {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card {
+    padding: 30px;
+  }
+}
+@media (min-width: 1410px) {
+  .hero {
+    background-size: calc(50% + 208px) 100%;
+  }
+  .hero {
+    background-color: #f1f7fd;
+  }
+}
+@media (min-width: 700px) {
+  .hero {
+    background-size: 65% 100%;
+    background-position: right center;
+  }
+}
+@media (min-width: 700px) and (max-width: 979px) {
+  .hero {
+    background-size: 65% 76%;
+    background-position: right bottom;
+    background-image:
+      linear-gradient(#f1f7fd, transparent 28%), url(../scene.svg);
+  }
+}
+@media (max-width: 699px) {
+  .hero {
+    background-image:
+      linear-gradient(#f1f7fd, transparent 22%), url(../scene.svg);
+    background-size: 100% 59.53vw;
+  }
+}
