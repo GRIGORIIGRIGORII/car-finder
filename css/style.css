@@ -13,7 +13,6 @@ a {
 }
 header > div,
 .hero > div,
-#services,
 footer > div,
 ol {
   width: min(90%, 1160px);
@@ -66,12 +65,10 @@ nav {
 nav.open {
   display: flex;
 }
-nav a,
-.card {
+nav a {
   text-decoration: none;
 }
-nav a:hover,
-.card:hover b {
+nav a:hover {
   color: #ad5100;
 }
 button {
@@ -134,7 +131,6 @@ p {
   color: #48617c;
 }
 
-#services,
 #how,
 article,
 footer {
@@ -148,49 +144,16 @@ section h2,
 #how p {
   text-align: center;
 }
-.grid,
 ol,
 .fields {
   display: grid;
   gap: 22px;
 }
-.card,
 details {
   padding: 26px;
   border: 1px solid #dae4ef;
   border-radius: 18px;
   box-shadow: 0 5px 18px #1f3a5f09;
-}
-.card:hover {
-  border-color: #7799bb;
-}
-i {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 15px;
-  background: #eaf3ff;
-}
-.card:nth-child(2) i {
-  background: #fff1e1;
-  color: #bc610c;
-}
-.card:nth-child(3) i {
-  background: #e3f5f2;
-  color: #19746e;
-}
-i svg {
-  width: 32px;
-  height: 32px;
-}
-h3 {
-  font-size: 25px;
-  margin: 20px 0 10px;
-}
-.card p {
-  margin: 0 0 20px;
-  min-height: 3.2em;
 }
 #how {
   background: #f1f7fd;
@@ -291,9 +254,6 @@ label:has(textarea) {
   color: #943d00;
 }
 @media (min-width: 700px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
   .fields,
   ol {
     grid-template-columns: repeat(2, 1fr);
@@ -322,9 +282,6 @@ label:has(textarea) {
 
   ol {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .card {
-    padding: 30px;
   }
 }
 :root {
@@ -367,147 +324,15 @@ nav a:hover {
   border-radius: 7px;
   font-weight: 800;
 }
-.btn,
-.card {
+.btn {
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
-.btn:hover,
-.card:hover {
+.btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px #0002;
 }
-.hero {
-  background:
-    linear-gradient(#0a1220, transparent 38%) bottom/100% 66vw no-repeat,
-    url(../drive.webp) right bottom/132% auto no-repeat,
-    #0a1220;
-  color: white;
-  padding: 38px 0 65vw;
-}
-.hero small {
-  color: #ff9a50;
-  font-size: 11px;
-}
-.hero h1 {
-  font-size: clamp(38px, 11vw, 72px);
-  line-height: 1;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  font-style: italic;
-}
-.hero span {
-  color: var(--fire);
-}
-.hero p {
-  color: white;
-  font-size: 18px;
-  max-width: 390px;
-  margin-bottom: 12px;
-}
-.hero ul {
-  list-style: none;
-  margin: 0 0 26px;
-  padding: 0;
-  font-size: 14px;
-  color: #edf3ff;
-}
-.hero li:before {
-  content: "✓";
-  display: inline;
-  margin-right: 9px;
-  color: var(--fire);
-  font-size: 17px;
-}
-.hero .btn {
-  display: none;
-}
-#finder {
-  position: relative;
-  display: grid;
-  align-items: end;
-  gap: 16px;
-  width: min(90%, 1160px);
-  margin: -30px auto 0;
-  padding: 24px;
-  background: white;
-  box-shadow: 0 10px 38px #12213d21;
-  border-radius: 14px;
-  scroll-margin: 20px;
-}
-#finder label {
-  font-size: 14px;
-  font-weight: 750;
-}
-#finder input,
-#finder select,
-#finder button {
-  height: 54px;
-  border-radius: 7px;
-}
-#finder input,
-#finder select {
-  border-color: #c9d1dc;
-  color: var(--ink);
-}
-#services h2,
-#how h2 {
-  color: var(--ink);
-  font-weight: 850;
-  font-style: italic;
-}
-.card {
-  border-radius: 12px;
-}
-.card i,
-.card:nth-child(n) i {
-  background: #fff0e4;
-  color: #c65300;
-}
-.card b {
-  color: #ac4500;
-}
-@media (min-width: 760px) {
-  .hero {
-    background:
-      linear-gradient(90deg, #070f1c 10%, #070f1cfa 23%, transparent 57%),
-      url(../drive.webp) right center/85% max(42.5vw, 100%) no-repeat,
-      #070f1c;
-    padding: clamp(40px, 5vw, 90px) 0 calc(5vw + 60px);
-  }
-  .hero h1 {
-    font-size: clamp(44px, 5.65vw, 86px);
-  }
-  .hero p {
-    text-wrap: balance;
-    max-width: 34%;
-    font-size: clamp(17px, 1.6vw, 24px);
-  }
-  .hero .btn {
-    display: inline-flex;
-  }
-  #finder {
-    grid-template-columns: 1fr 1fr 1fr auto;
-    margin-top: -63px;
-  }
-}
-@media (min-width: 760px) and (max-width: 1240px) {
-  .hero {
-    background-size:
-      100% 100%,
-      auto 100%;
-    background-position:
-      center,
-      left 14vw center;
-  }
-}
-@media (min-width: 760px) and (max-width: 960px) {
-  #finder {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 .benefits {
   padding: 0;
   margin: 18px 0 24px;
@@ -529,14 +354,96 @@ nav a:hover {
   display: block;
   color: var(--ink);
 }
-.card {
-  display: flex;
-  flex-direction: column;
+.car {
+  --photo: url(../drive.webp);
 }
-.card .benefits strong {
-  font-size: 15px;
+.rental {
+  --photo: url(../rental.webp);
+}
+.job {
+  --photo: url(../job.webp);
+}
+.hero {
+  display: block;
+  color: white;
+  text-decoration: none;
+  background:
+    linear-gradient(var(--ink), transparent 28%) bottom/100% 66vw no-repeat,
+    var(--photo) right bottom/132% auto no-repeat,
+    var(--ink);
+  padding: 36px 0 66vw;
+  border-top: 1px solid #ffffff26;
+}
+.hero:focus-visible {
+  outline: 3px solid var(--fire);
+  outline-offset: -4px;
+}
+.hero small {
+  color: #ffab68;
+  font-size: 11px;
+}
+.hero :is(h1, h2) {
+  margin: 16px 0;
+  font-size: clamp(38px, 11vw, 64px);
+  line-height: 1;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+}
+.hero span,
+.hero .benefits li:before {
+  color: var(--fire);
+}
+.hero p {
+  color: white;
+  font-size: clamp(16px, 1.5vw, 21px);
+  margin: 0;
   font-weight: 600;
 }
-.card b {
-  margin-top: auto;
+.hero .benefits {
+  margin: 14px 0 20px;
+}
+.hero .benefits li {
+  padding: 4px 0 4px 25px;
+}
+.hero .benefits strong {
+  color: #edf3ff;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 500;
+}
+.hero:hover .btn {
+  background: #ffa442;
+  transform: translateY(-2px);
+}
+#how h2 {
+  color: var(--ink);
+  font-weight: 850;
+  font-style: italic;
+}
+@media (min-width: 850px) {
+  .hero {
+    background:
+      linear-gradient(90deg, var(--ink) 17%, #0b1422ed 30%, transparent 60%),
+      var(--photo) right center/84% auto no-repeat,
+      var(--ink);
+    padding: 42px 0;
+    min-height: 42vw;
+    display: flex;
+    align-items: center;
+  }
+  .hero :is(h1, h2) {
+    font-size: clamp(46px, 5vw, 80px);
+  }
+}
+@media (min-width: 850px) and (max-width: 1260px) {
+  .hero {
+    padding: 16px 0;
+    background-size: 100% 100%, auto 100%;
+  }
+  .hero .benefits li {
+    padding-block: 2px;
+  }
+  .hero :is(h1, h2) {
+    margin: 10px 0;
+  }
 }

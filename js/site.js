@@ -21,15 +21,7 @@ if (ref) {
   if (field) field.value = ref;
 }
 const params = new URLSearchParams(location.search);
-const finder = document.querySelector("#finder");
-if (finder && ref) {
-  const input = document.createElement("input");
-  input.type = "hidden";
-  input.name = "ref";
-  input.value = ref;
-  finder.append(input);
-}
-const form = document.querySelector("form:not(#finder)");
+const form = document.querySelector("form");
 if (form?.elements.Service.value === "Car") {
   for (const [key, name] of Object.entries({
     make: "Make",

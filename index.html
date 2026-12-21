@@ -39,102 +39,12 @@
       </div>
     </header>
     <main>
-      <section class="hero">
-        <div>
-          <small>Nationwide used car search</small>
-          <h1>Find your next<br /><span>used car.</span></h1>
-          <p>3 verified options in 30 days — you just choose.</p>
-          <ul>
-            <li>CARFAX report included</li>
-            <li>Seller verified by phone</li>
-          </ul>
-          <a class="btn" href="request-car.html"
-            >Start a Request
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-          ></a>
-        </div>
-      </section>
-      <form id="finder" action="request-car.html">
-        <label
-          >Make<input placeholder="Any make" name="make" list="makes"
-        /></label>
-        <datalist id="makes">
-          <option>Audi</option>
-          <option>BMW</option>
-          <option>Chevrolet</option>
-          <option>Dodge</option>
-          <option>Ford</option>
-          <option>Honda</option>
-          <option>Hyundai</option>
-          <option>Jeep</option>
-          <option>Kia</option>
-          <option>Lexus</option>
-          <option>Mazda</option>
-          <option>Nissan</option>
-          <option>Subaru</option>
-          <option>Tesla</option>
-          <option>Toyota</option>
-          <option>Volkswagen</option>
-        </datalist>
-        <label
-          >Body type<select name="body">
-            <option value="">Any body type</option>
-            <option>Sedan</option>
-            <option>SUV</option>
-            <option>Truck</option>
-            <option>Minivan</option>
-            <option>Coupe</option>
-            <option>Hatchback</option>
-            <option>Other</option>
-          </select></label
-        >
-        <label
-          >Max budget<input
-            name="budget"
-            type="number"
-            min="10000"
-            placeholder="$10,000 and up"
-        /></label>
-        <button class="btn">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-          >
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 7 7" /></svg
-          >Find My Car
-        </button>
-      </form>
-      <section id="services">
-        <h2>What your $300 search includes</h2>
-        <div class="grid">
-          <a class="card" href="request-car.html"
-            ><i
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M3 11l3-7h12l3 7v8h-3v-2H6v2H3ZM3 11h18M6 14h2m8 0h2"
-                /></svg
-            ></i>
-            <h3>Find a Car</h3>
+      <div id="services">
+        <a class="hero car" href="request-car.html" aria-labelledby="car-title"
+          ><div>
+            <small>Nationwide Used car search</small>
+            <h1 id="car-title">Find your next<br /><span>used car.</span></h1>
+            <p>$300 · 3 verified options in 30 days</p>
             <ul class="benefits">
               <li><strong>Save hours of browsing</strong></li>
               <li><strong>Stay within your budget</strong></li>
@@ -142,32 +52,25 @@
               <li><strong>Get a CARFAX report for each car</strong></li>
               <li><strong>Compare three cars directly</strong></li>
             </ul>
-            <b
+            <b class="btn"
               >Find My Car
               <svg
-                aria-hidden="true"
                 viewBox="0 0 24 24"
-                fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></b></a
-          ><a class="card" href="request-rental.html"
-            ><i
-              ><svg
+                stroke-width="2"
+                fill="none"
                 aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
               >
-                <path d="M3 10l9-8 9 8v11h-6v-7H9v7H3Z" /></svg
-            ></i>
-            <h3>Find a Rental</h3>
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></b></div></a
+        ><a
+          class="hero rental"
+          href="request-rental.html"
+          aria-labelledby="rental-title"
+          ><div>
+            <small>Nationwide Rental search</small>
+            <h2 id="rental-title">Find your next<br /><span>home.</span></h2>
+            <p>$300 · 3 verified options in 30 days</p>
             <ul class="benefits">
               <li><strong>Save time searching for a home</strong></li>
               <li><strong>Keep rent within your budget</strong></li>
@@ -175,32 +78,22 @@
               <li><strong>Avoid fake or outdated listings</strong></li>
               <li><strong>Choose which homes to tour</strong></li>
             </ul>
-            <b
+            <b class="btn"
               >Find My Rental
               <svg
-                aria-hidden="true"
                 viewBox="0 0 24 24"
-                fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></b></a
-          ><a class="card" href="request-job.html"
-            ><i
-              ><svg
+                stroke-width="2"
+                fill="none"
                 aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
               >
-                <path d="M3 7h18v13H3ZM9 7V4h6v3M3 11q9 5 18 0M12 13v2" /></svg
-            ></i>
-            <h3>Find a Job</h3>
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></b></div></a
+        ><a class="hero job" href="request-job.html" aria-labelledby="job-title"
+          ><div>
+            <small>Nationwide Job search</small>
+            <h2 id="job-title">Find your next<br /><span>job.</span></h2>
+            <p>$300 · 3 verified options in 30 days</p>
             <ul class="benefits">
               <li><strong>Spend less time on job boards</strong></li>
               <li><strong>Find jobs that fit your schedule</strong></li>
@@ -208,21 +101,19 @@
               <li><strong>Skip closed or fake postings</strong></li>
               <li><strong>Reach three employers directly</strong></li>
             </ul>
-            <b
+            <b class="btn"
               >Find My Job
               <svg
-                aria-hidden="true"
                 viewBox="0 0 24 24"
-                fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                stroke-width="2"
+                fill="none"
+                aria-hidden="true"
               >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></b
-          ></a>
-        </div>
-      </section>
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></b></div
+        ></a>
+      </div>
       <section id="how">
         <h2>How it works</h2>
         <ol>
