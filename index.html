@@ -10,21 +10,7 @@
   <body>
     <header>
       <div>
-        <a class="logo" href="index.html"
-          ><svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0ZM9 10l2 2 4-4"
-            /></svg
-          >FindThree</a
-        >
+        <a class="logo" href="index.html">FindThree</a>
         <nav id="links">
           <a href="index.html#how">How It Works</a
           ><a href="index.html#services">Services</a
@@ -55,17 +41,15 @@
     <main>
       <section class="hero">
         <div>
-          <small>Personal listing search</small>
-          <h1>
-            3 verified options<br />in 3 weeks <span>—</span><br />you just
-            choose.
-          </h1>
-          <p>
-            We find and verify cars, rentals, and jobs across the US. You decide
-            who to contact.
-          </p>
+          <small>Nationwide used car search</small>
+          <h1>Find your next<br /><span>used car.</span></h1>
+          <p>3 verified options in 3 weeks — you just choose.</p>
+          <ul>
+            <li>CARFAX report included</li>
+            <li>Seller verified by phone</li>
+          </ul>
           <a class="btn" href="request-car.html"
-            >Find My Car
+            >Start a Request
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -79,8 +63,61 @@
           ></a>
         </div>
       </section>
+      <form id="finder" action="request-car.html">
+        <label
+          >Make<input placeholder="Any make" name="make" list="makes"
+        /></label>
+        <datalist id="makes">
+          <option>Audi</option>
+          <option>BMW</option>
+          <option>Chevrolet</option>
+          <option>Dodge</option>
+          <option>Ford</option>
+          <option>Honda</option>
+          <option>Hyundai</option>
+          <option>Jeep</option>
+          <option>Kia</option>
+          <option>Lexus</option>
+          <option>Mazda</option>
+          <option>Nissan</option>
+          <option>Subaru</option>
+          <option>Tesla</option>
+          <option>Toyota</option>
+          <option>Volkswagen</option>
+        </datalist>
+        <label
+          >Body type<select name="body">
+            <option value="">Any body type</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Truck</option>
+            <option>Minivan</option>
+            <option>Coupe</option>
+            <option>Hatchback</option>
+            <option>Other</option>
+          </select></label
+        >
+        <label
+          >Max budget<input
+            name="budget"
+            type="number"
+            min="10000"
+            placeholder="$10,000 and up"
+        /></label>
+        <button class="btn">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 7 7" /></svg
+          >Find My Car
+        </button>
+      </form>
       <section id="services">
-        <h2>What are you looking for?</h2>
+        <h2>Choose your search</h2>
         <div class="grid">
           <a class="card" href="request-car.html"
             ><i
@@ -233,21 +270,7 @@
     </main>
     <footer>
       <div>
-        <a class="logo" href="index.html"
-          ><svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0ZM9 10l2 2 4-4"
-            /></svg
-          >FindThree</a
-        >
+        <a class="logo" href="index.html">FindThree</a>
         <p>hello@example.com · (202) 555-0142</p>
         <a href="agreement.html">Service Agreement</a> ·
         <a href="terms.html">Terms of Service</a> ·

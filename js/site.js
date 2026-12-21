@@ -20,7 +20,32 @@ if (ref) {
   const field = document.querySelector('[name="Referral code"]');
   if (field) field.value = ref;
 }
-const form = document.querySelector("form");
+const params = new URLSearchParams(location.search);
+const finder = document.querySelector("#finder");
+if (finder && ref) {
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "ref";
+  input.value = ref;
+  finder.append(input);
+}
+const form = document.querySelector("form:not(#finder)");
+if (form?.elements.Service.value === "Car") {
+  for (const [key, name] of Object.entries({
+    make: "Make",
+    body: "Body type",
+    budget: "Budget to ($)",
+  })) {
+    const field = form.elements[name];
+    const value = params.get(key);
+    if (
+      value &&
+      (key !== "body" ||
+        [...field.options].some((option) => option.value === value))
+    )
+      field.value = value;
+  }
+}
 if (form) {
   for (const label of ["Budget", "Year"]) {
     const suffix = label === "Budget" ? " ($)" : "";

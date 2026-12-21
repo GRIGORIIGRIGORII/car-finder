@@ -49,12 +49,7 @@ svg {
   width: 20px;
   height: 20px;
 }
-.logo svg {
-  width: 1.36em;
-  height: 1.36em;
-  color: #f28c28;
-  stroke-width: 2.4;
-}
+
 nav {
   display: none;
   position: absolute;
@@ -105,10 +100,7 @@ header .btn {
   padding: 12px;
   margin-left: auto;
 }
-.hero {
-  background: #f1f7fd url(../scene.svg) bottom center/100% auto no-repeat;
-  padding: 38px 0 60vw;
-}
+
 small {
   display: flex;
   align-items: center;
@@ -134,22 +126,14 @@ h1 {
   font-size: clamp(34px, 9vw, 50px);
   margin: 18px 0;
 }
-.hero h1 {
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.06;
-}
+
 span {
   color: #f28c28;
 }
 p {
   color: #48617c;
 }
-.hero p {
-  font-size: 18px;
-  max-width: 455px;
-  margin: 20px 0 26px;
-}
+
 #services,
 #how,
 article,
@@ -314,17 +298,6 @@ label:has(textarea) {
   ol {
     grid-template-columns: repeat(2, 1fr);
   }
-  .hero {
-    padding: 56px 0;
-    background-size: auto 100%;
-    background-position: left calc(50vw - 120px) center;
-  }
-  .hero h1 {
-    font-size: clamp(38px, 4.6vw, 65px);
-  }
-  .hero p {
-    width: 45%;
-  }
 }
 @media (min-width: 980px) {
   header > div {
@@ -346,11 +319,7 @@ label:has(textarea) {
     gap: clamp(18px, 2.4vw, 38px);
     padding: 0;
   }
-  .hero {
-    padding: 64px 0;
-    background-position: left calc(50vw - 208px) center;
-    background-color: #f1f7fd;
-  }
+
   ol {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -358,32 +327,183 @@ label:has(textarea) {
     padding: 30px;
   }
 }
-@media (min-width: 1410px) {
+:root {
+  --ink: #0b1422;
+  --fire: #ff8126;
+}
+header,
+nav,
+footer {
+  background: var(--ink);
+  color: white;
+}
+.logo {
+  font-style: italic;
+  letter-spacing: -1.4px;
+  font-weight: 900;
+  gap: 10px;
+}
+.logo:before {
+  content: "";
+  width: 1.1em;
+  height: 0.74em;
+  background: linear-gradient(
+    to right,
+    #ffad54 20%,
+    transparent 20% 32%,
+    #ff9135 32% 57%,
+    transparent 57% 69%,
+    #ff701d 69%
+  );
+  transform: skew(-24deg);
+  margin-left: 4px;
+}
+nav a:hover {
+  color: var(--fire);
+}
+.btn {
+  background: var(--fire);
+  color: #101722;
+  border-radius: 7px;
+  font-weight: 800;
+}
+.btn,
+.card {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover,
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #0002;
+}
+.hero {
+  background:
+    linear-gradient(#0a1220, transparent 38%) bottom/100% 66vw no-repeat,
+    url(../drive.webp) right bottom/132% auto no-repeat,
+    #0a1220;
+  color: white;
+  padding: 38px 0 65vw;
+}
+.hero small {
+  color: #ff9a50;
+  font-size: 11px;
+}
+.hero h1 {
+  font-size: clamp(38px, 11vw, 72px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  font-style: italic;
+}
+.hero span {
+  color: var(--fire);
+}
+.hero p {
+  color: white;
+  font-size: 18px;
+  max-width: 390px;
+  margin-bottom: 12px;
+}
+.hero ul {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  font-size: 14px;
+  color: #edf3ff;
+}
+.hero li:before {
+  content: "✓";
+  display: inline;
+  margin-right: 9px;
+  color: var(--fire);
+  font-size: 17px;
+}
+.hero .btn {
+  display: none;
+}
+#finder {
+  position: relative;
+  display: grid;
+  align-items: end;
+  gap: 16px;
+  width: min(90%, 1160px);
+  margin: -30px auto 0;
+  padding: 24px;
+  background: white;
+  box-shadow: 0 10px 38px #12213d21;
+  border-radius: 14px;
+  scroll-margin: 20px;
+}
+#finder label {
+  font-size: 14px;
+  font-weight: 750;
+}
+#finder input,
+#finder select,
+#finder button {
+  height: 54px;
+  border-radius: 7px;
+}
+#finder input,
+#finder select {
+  border-color: #c9d1dc;
+  color: var(--ink);
+}
+#services h2,
+#how h2 {
+  color: var(--ink);
+  font-weight: 850;
+  font-style: italic;
+}
+.card {
+  border-radius: 12px;
+}
+.card i,
+.card:nth-child(n) i {
+  background: #fff0e4;
+  color: #c65300;
+}
+.card b {
+  color: #ac4500;
+}
+@media (min-width: 760px) {
   .hero {
-    background-size: calc(50% + 208px) 100%;
+    background:
+      linear-gradient(90deg, #070f1c 10%, #070f1cfa 23%, transparent 57%),
+      url(../drive.webp) right center/85% max(42.5vw, 100%) no-repeat,
+      #070f1c;
+    padding: clamp(40px, 5vw, 90px) 0 calc(5vw + 60px);
   }
-  .hero {
-    background-color: #f1f7fd;
+  .hero h1 {
+    font-size: clamp(44px, 5.65vw, 86px);
+  }
+  .hero p {
+    text-wrap: balance;
+    max-width: 34%;
+    font-size: clamp(17px, 1.6vw, 24px);
+  }
+  .hero .btn {
+    display: inline-flex;
+  }
+  #finder {
+    grid-template-columns: 1fr 1fr 1fr auto;
+    margin-top: -63px;
   }
 }
-@media (min-width: 700px) {
+@media (min-width: 760px) and (max-width: 1240px) {
   .hero {
-    background-size: 65% 100%;
-    background-position: right center;
+    background-size:
+      100% 100%,
+      auto 100%;
+    background-position:
+      center,
+      left 14vw center;
   }
 }
-@media (min-width: 700px) and (max-width: 979px) {
-  .hero {
-    background-size: 65% 76%;
-    background-position: right bottom;
-    background-image:
-      linear-gradient(#f1f7fd, transparent 28%), url(../scene.svg);
-  }
-}
-@media (max-width: 699px) {
-  .hero {
-    background-image:
-      linear-gradient(#f1f7fd, transparent 22%), url(../scene.svg);
-    background-size: 100% 59.53vw;
+@media (min-width: 760px) and (max-width: 960px) {
+  #finder {
+    grid-template-columns: 1fr 1fr;
   }
 }
