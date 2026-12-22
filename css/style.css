@@ -590,3 +590,12 @@ nav a:hover {
     max-height: 84svh;
   }
 }
+.intro .tagline {
+  font-size: min(3.85vw, 16px);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 850px) {
+  .intro .tagline {
+    font-size: min(1.8vw, 21px);
+  }
+}
