@@ -1,0 +1,249 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Personalized Job Listing Search | FindThree</title>
+    <link href="css/style.css?v=listings3" rel="stylesheet" />
+    <script defer="" src="js/site.js?v=listings3"></script>
+  </head>
+  <body>
+    <div style="text-align:center;padding:6px;background:#fff2e6;color:#1f3a5f;font-size:14px">FindThree preview · Requests and payments are disabled.</div>
+    <header>
+      <div>
+        <a class="logo" href="index.html">FindThree</a>
+        <nav id="links">
+          <a href="index.html#how">How It Works</a
+          ><a href="index.html#services">Our Services</a
+          ><a href="index.html#verification">Verification Standards</a
+          ><a href="pricing.html">Pricing &amp; Guarantee</a
+          ><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a>
+        </nav>
+        <a class="btn" href="index.html#services">Start a Search</a
+        ><button
+          aria-controls="links"
+          aria-expanded="false"
+          aria-label="Menu"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewbox="0 0 24 24"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <article>
+        <h1>Personalized Job Listing Search</h1>
+        <strong>$300 · 3 verified listings in 30 days</strong>
+        <h2>What your $300 covers</h2>
+        <ul class="benefits">
+          <li>
+            <strong>Personalized job listing research</strong> We search public
+            postings by occupation, industry and location.
+          </li>
+          <li>
+            <strong>Pay and schedule screening</strong> We review wages,
+            salaries, working hours, schedules and remote work options.
+          </li>
+          <li>
+            <strong>Qualification comparison</strong> We compare published
+            requirements with your stated skills, experience and qualifications.
+          </li>
+          <li>
+            <strong>Direct opening confirmation</strong> We call employers or
+            authorized representatives to confirm positions are still open.
+          </li>
+          <li>
+            <strong>Three distinct job listings</strong> Review sources, contact
+            details and verification summaries before applying independently.
+          </li>
+        </ul>
+        <h2>Important information</h2>
+        <p>
+          We don’t represent employers or applicants, submit applications,
+          negotiate pay, arrange interviews or guarantee employment. Employers
+          decide eligibility and hiring. Never share banking credentials.
+          Independently check any request for payment to secure a job.
+        </p>
+        <h2>Equal employment opportunity</h2>
+        <p>We reject unlawful discriminatory search criteria.</p>
+        <p>
+          If we deliver fewer than three qualifying listings in 30 days, choose
+          a free extension or $300 back plus a $20 inconvenience payment.
+          <a href="pricing.html">See all four periods and refund terms</a>.
+        </p>
+        <p class="notice">
+          Preview only. We’re not accepting requests or payments yet. Please
+          don’t enter personal information.
+        </p>
+        <form enctype="multipart/form-data" method="post">
+          <input name="Service" type="hidden" value="Job" />
+          <p>* Required fields</p>
+          <div class="fields">
+            <label>Email *<input name="Email" required="" type="email" /></label
+            ><label
+              >Full name *<input
+                name="Full name"
+                required=""
+                type="text" /></label
+            ><label>Phone<input name="Phone" type="tel" /></label>
+          </div>
+          <h2>Tell us about your search</h2>
+          <div class="fields">
+            <label
+              >Preferred occupation<input
+                name="Preferred occupation"
+                type="text" /></label
+            ><label>Industry<input name="Industry" /></label
+            ><label>City<input name="City" type="text" /></label
+            ><label>ZIP code<input name="ZIP code" type="text" /></label
+            ><label
+              >Search radius<select name="Search radius">
+                <option>25 miles</option>
+                <option>50 miles</option>
+                <option>100 miles</option>
+                <option>200 miles</option>
+                <option>Anywhere in the US</option>
+                <option>Remote</option>
+              </select></label
+            ><label
+              >Schedule<select name="Schedule">
+                <option>Any</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+              </select></label
+            ><label
+              >Desired pay ($)<input
+                min="0"
+                name="Desired pay ($)"
+                type="number" /></label
+            ><label
+              >Pay period<select name="Pay period">
+                <option>Hourly</option>
+                <option>Annual</option>
+              </select></label
+            ><label
+              >Experience (years)<input
+                min="0"
+                name="Experience (years)"
+                type="number" /></label
+            ><label
+              >Documents / licenses<input
+                name="Documents / licenses"
+                type="text" /></label
+            ><label
+              >Available from<input name="Available from" type="date"
+            /></label>
+            <label>Relevant skills<input name="Relevant skills" /></label
+            ><label
+              >Required work schedule<input name="Required work schedule"
+            /></label>
+          </div>
+          <label
+            >Must-have requirements<textarea
+              name="Mandatory requirements"
+              placeholder="List any additional conditions every listing must meet."
+            ></textarea>
+          </label>
+          <p>Every listing must meet your agreed mandatory criteria.</p>
+          <label
+            >Additional preferences<textarea name="Preferences"></textarea>
+          </label>
+          <p>We’ll consider these whenever possible. They are optional.</p>
+          <div class="fields">
+            <label
+              >Referral code<input name="Referral code" type="text"
+            /></label>
+          </div>
+          <button class="btn" hidden="" id="review" type="button">
+            Review My Search Request →
+          </button>
+          <div id="confirm">
+            <h2 tabindex="-1">Review your search requirements</h2>
+            <dl></dl>
+            <p>
+              Changes to mandatory requirements need written agreement. We’ll
+              explain any changes to the scope, deadline or cost before they
+              take effect. We won’t restart your search period or charge extra
+              without your approval.
+            </p>
+            <p>
+              We check your request and local service availability before
+              accepting an order. Payment is due only after acceptance.
+            </p>
+            <h2>Before you pay</h2>
+            <label class="agree"
+              ><input name="Accuracy" required="" type="checkbox" /> I’ve
+              reviewed my search requirements and confirm they are accurate.
+              *</label
+            ><label class="agree"
+              ><input name="Scope" required="" type="checkbox" /> I understand
+              I’m purchasing personalized online listing research and
+              verification. *</label
+            ><label class="agree"
+              ><input name="Completion" required="" type="checkbox" /> I
+              understand that delivery of three distinct qualifying listings
+              completes the service. A purchase, rental approval or job is not
+              guaranteed. *</label
+            ><label class="agree"
+              ><input name="Agreement" required="" type="checkbox" /> I’ve read
+              and agree to the
+              <a href="agreement.html" target="_blank">Service Agreement</a>,
+              <a href="terms.html" target="_blank">Terms of Service</a> and
+              <a href="pricing.html#cancellation" target="_blank"
+                >Refund Policy</a
+              >. *</label
+            ><label class="agree"
+              ><input name="Privacy" required="" type="checkbox" /> I
+              acknowledge the
+              <a href="privacy.html" target="_blank">Privacy Policy</a>.
+              *</label
+            ><strong>One-time service fee · $300</strong>
+          </div>
+          <button class="btn">Continue to Payment — $300</button>
+          <p role="status"></p>
+        </form>
+      </article>
+    </main>
+    <footer>
+      <div>
+        <a class="logo" href="index.html">FindThree</a>
+        <p>
+          Personalized Online Listing Research and Verification Service<br /><strong
+            >We search. We verify. You choose.</strong
+          >
+        </p>
+        <div class="resources">
+          <a href="index.html#intro-title">About Our Service</a
+          ><a href="index.html#how">How It Works</a
+          ><a href="index.html#verification">Verification Standards</a
+          ><a href="pricing.html">Pricing &amp; Guarantee</a
+          ><a href="agreement.html">Service Agreement</a
+          ><a href="terms.html">Terms of Service</a
+          ><a href="privacy.html">Privacy Policy</a
+          ><a href="pricing.html#cancellation">Refund Policy</a
+          ><a href="referral.html">Referral Terms</a
+          ><a href="contact.html">Contact Us</a>
+        </div>
+        <p>
+          FindThree researches and checks online listings. We don’t sell
+          vehicles, lease properties, place applicants in jobs, negotiate deals
+          or guarantee third-party decisions. Service availability depends on
+          location and applicable law.
+        </p>
+        <p>© 2026 FindThree. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
