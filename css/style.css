@@ -545,17 +545,24 @@ nav a:hover {
 #sound:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: 7px;
-  background: var(--fire);
-  color: var(--ink);
-  border-radius: 8px;
+  justify-content: center;
+  gap: 6px;
+  min-width: 108px;
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 4px 10px;
+  border-block: 6px solid transparent;
+  border-radius: 22px;
+  background: #000 padding-box;
+  color: var(--fire);
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 13px;
+}
+#sound svg {
+  width: 17px;
+  height: 17px;
 }
 #sound:hover {
-  background: #ffa757;
+  color: #ffb16e;
 }
 #sound:not(.playing-sound) .audible,
 #sound.playing-sound .silent {
