@@ -733,3 +733,45 @@ dd {
     background-position: center, right center;
   }
 }
+
+#reviews {
+  background: #f1f7fd;
+  padding: clamp(32px, 5vw, 64px) 0;
+}
+.review-panel {
+  width: min(90%, 760px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: clamp(24px, 4vw, 40px);
+  background: white;
+  box-shadow: 0 8px 28px #1f3a5f0d;
+  border-radius: 18px;
+  border: 1px solid #dae4ef;
+}
+.review-panel h2 {
+  text-align: left;
+  font-weight: 850;
+  font-style: italic;
+  color: var(--ink);
+  margin: 12px 0;
+}
+.review-panel p {
+  margin: 0;
+}
+.review-panel svg {
+  height: auto;
+  flex: none;
+  width: 27%;
+}
+@media (max-width: 600px) {
+  .review-panel {
+    flex-direction: column-reverse;
+    gap: 18px;
+    text-align: center;
+  }
+  .review-panel small { display: none; }
+  .review-panel svg { width: 126px; }
+  .review-panel h2 { text-align: center; margin-top: 0; }
+}
