@@ -81,3 +81,25 @@ if (form) {
     }
   };
 }
+
+const film = document.getElementById("film");
+if (film) {
+  const sound = document.getElementById("sound");
+  function updateSound() {
+    const audible = !film.muted && film.volume > 0;
+    sound.classList.toggle("playing-sound", audible);
+    sound.querySelector("b").textContent = audible ? "Sound off" : "Sound on";
+  }
+  sound.hidden = false;
+  updateSound();
+  film.addEventListener("volumechange", updateSound);
+  sound.addEventListener("click", () => {
+    const enable = film.muted || film.volume === 0;
+    if (enable && film.volume === 0) film.volume = 1;
+    film.muted = !enable;
+    if (enable && film.paused)
+      film.play().catch(() => {
+        film.muted = true;
+      });
+  });
+}

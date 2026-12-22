@@ -518,3 +518,68 @@ nav a:hover {
     padding: 10px 4px;
   }
 }
+.showcase {
+  background: radial-gradient(ellipse at center, #244970, var(--ink) 76%);
+  color: white;
+  padding: 12px 0 28px;
+  border-top: 1px solid #ffffff18;
+}
+.film-bar {
+  display: flex;
+  margin: 0 auto 14px;
+  width: min(92%, 1000px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.film-bar h2 {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(20px, 3vw, 36px);
+  font-style: italic;
+  font-weight: 900;
+}
+.film-bar em {
+  color: var(--fire);
+}
+#sound:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--fire);
+  color: var(--ink);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+#sound:hover {
+  background: #ffa757;
+}
+#sound:not(.playing-sound) .audible,
+#sound.playing-sound .silent {
+  display: none;
+}
+#film {
+  display: block;
+  margin: auto;
+  max-width: 92%;
+  width: auto;
+  height: auto;
+  max-height: 72vh;
+  max-height: calc(100svh - 200px);
+  border-radius: 16px;
+  box-shadow: 0 10px 32px #0004;
+  background: #0b1422;
+}
+@media (min-width: 850px) {
+  #film {
+    max-width: min(92%, 1000px);
+  }
+}
+@media (max-height: 540px) {
+  #film {
+    max-height: 84svh;
+  }
+}

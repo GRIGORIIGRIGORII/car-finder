@@ -1,0 +1,1 @@
+Run `sh build.sh` from this directory on Linux with Python 3.12, skia-python 144.1, pybind11, NumPy, SciPy, Pillow, DejaVu Sans and FFmpeg (libx264 and AAC). The renderer uses the website illustrations from the parent directory. score.py synthesizes music and effects. Both files in ../media are replaced on rebuild.

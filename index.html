@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Verified listing searches | FindThree</title>
-    <link rel="stylesheet" href="css/style.css?v=refund4" />
-    <script defer src="js/site.js"></script>
+    <link rel="stylesheet" href="css/style.css?v=film1" />
+    <script defer src="js/site.js?v=film1"></script>
   </head>
   <body>
     <header>
@@ -39,6 +39,42 @@
       </div>
     </header>
     <main>
+      <section class="showcase" aria-labelledby="film-title">
+        <div class="film-bar">
+          <h2 id="film-title">See How <em>FindThree</em> Works</h2>
+          <button type="button" id="sound" aria-controls="film" hidden>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 9h4l5-4v14l-5-4H3Z" />
+              <path class="silent" d="m16 9 6 6m0-6-6 6" />
+              <path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            </svg>
+            <b>Sound on</b>
+          </button>
+        </div>
+        <video
+          id="film"
+          aria-labelledby="film-title"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+        >
+          <source
+            src="media/FindThree-v.mp4"
+            media="(orientation: portrait)"
+            type="video/mp4"
+          />
+          <source src="media/FindThree-h.mp4" type="video/mp4" />
+          <a href="media/FindThree-h.mp4">Watch the FindThree video</a>
+        </video>
+      </section>
       <section class="hero intro" aria-labelledby="intro-title">
         <div>
           <small>Personal listing search</small>
@@ -204,7 +240,8 @@
         <h2 id="referrals">Refer a friend, earn $20</h2>
         <p>
           Each client gets a personal link and code. When a new client uses
-          either one and pays for a request, you earn <strong>$20</strong> once per new client.
+          either one and pays for a request, you earn <strong>$20</strong> once
+          per new client.
         </p>
       </article>
     </main>
