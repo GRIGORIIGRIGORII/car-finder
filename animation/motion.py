@@ -38,7 +38,7 @@ def logo(x,y,k=1):
  put(x,y,k)
  for j in range(3):
   a=-151+14*j;path([Y,O,'FF6821'][j],0,(a,-14),(a+10,-14),(a-11,15),(a-21,15))
- txt('FindThree',21,0,48,F,280,1);end()
+ txt('FindCars',21,0,48,F,280,1);end()
 def ease(a,d=.45):
  q=max(0,min(1,(t-a)/d));return q*q*(3-2*q)
 def pop(a,d=.5):
@@ -247,7 +247,7 @@ def request():
 def office():
  city(True)
  phase=0 if t<16.4 else 1 if t<19.8 else 2
- pill(M,76 if P else 50,'FINDTHREE   /   TEAM',N,300)
+ pill(M,76 if P else 50,'FINDCARS   /   TEAM',N,300)
  title(['We search.','We call.','We verify listing details.'][phase],168 if P else 123,70 if P else 58)
  # Team and moving work queue
  y=375 if P else 344
