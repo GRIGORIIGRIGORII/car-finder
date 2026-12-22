@@ -330,18 +330,18 @@ def guarantee():
  txt('Money-Back Guarantee',M,310 if P else 186,54,F,W-64,1)
  txt('Fewer than 3 qualifying listings after 30 days?',M,387 if P else 252,31,F,W-48)
  txt('Extend for free or get your money back.',M,432 if P else 296,31,Y,W-48)
- for i in range(4):
-  x=M+(i%2-.5)*304 if P else M+(i-1.5)*274
-  y=610+217*(i//2) if P else 440
+ for i in range(2):
+  x=M+(i-.5)*304
+  y=705 if P else 440
   put(x,y,pop(31.8+i*.57))
   panel(-126,-83,252,166,F)
-  rect(-126,-83,252,60,O if i==3 else 'C1E5FF',17);rect(-126,-48,252,25,O if i==3 else 'C1E5FF')
+  rect(-126,-83,252,60,O if i==1 else 'C1E5FF',17);rect(-126,-48,252,25,O if i==1 else 'C1E5FF')
   for a in [-84,84]:rect(a-5,-95,10,29,D,5)
   txt(str(30*(i+1))+' days',0,-52,26)
   txt('$'+str(320+i*20),0,28,54,G);end()
  for j,line in enumerate(['Full refund + $20 inconvenience payment','per completed 30-day period.']):
-  txt(line,M,(1001 if P else 575)+j*36,27,F,W-60)
- txt('Day 120: automatic $300 refund + $80',M,1134 if P else 672,29,Y,W-60)
+  txt(line,M,(930 if P else 575)+j*36,27,F,W-60)
+ txt('Day 60: automatic $300 refund + $40',M,1080 if P else 672,29,Y,W-60)
 def finale():
  city();rect(0,0,W,H,'50FFFCED')
  y=726 if P else 399
