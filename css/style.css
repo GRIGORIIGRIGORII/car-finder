@@ -163,7 +163,8 @@ ol {
   list-style: none;
   padding: 0;
 }
-li:before {
+ol li:before,
+.benefits li:before {
   counter-increment: num;
   content: "0" counter(num);
   display: block;
@@ -259,7 +260,7 @@ label:has(textarea) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 980px) {
+@media (min-width: 1220px) {
   header > div {
     height: 84px;
   }
@@ -281,7 +282,7 @@ label:has(textarea) {
   }
 
   ol {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 :root {
@@ -598,4 +599,136 @@ nav a:hover {
   .intro .tagline {
     font-size: min(1.8vw, 21px);
   }
+}
+[hidden] {
+  display: none !important;
+}
+.resources {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+.resources a {
+  text-underline-offset: 4px;
+}
+article h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.12;
+}
+article :is(h1, h2),
+.hero h2 {
+  text-wrap: balance;
+}
+.notice {
+  background: #fff2e6;
+  border-left: 4px solid var(--fire);
+  padding: 14px 18px;
+}
+details + details {
+  margin-top: 12px;
+}
+.pricing {
+  padding-top: 0;
+}
+#how li strong {
+  color: var(--ink);
+}
+#how li {
+  line-height: 1.55;
+}
+.hero .fine,
+.hero .explain {
+  font-weight: 400;
+  font-size: clamp(14px, 1.15vw, 17px);
+  color: #edf3ff;
+  margin: 12px 0;
+  max-width: 52ch;
+}
+.intro .offer {
+  margin-bottom: 0;
+}
+.intro .tagline {
+  font-size: min(3.95vw, 18px);
+  max-width: none;
+}
+.hero h2 {
+  font-size: clamp(26px, 7.7vw, 50px);
+  line-height: 1.1;
+}
+.hero .benefits li {
+  color: #edf3ff;
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.hero small {
+  line-height: 1.6;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#confirm dl {
+  padding: 20px;
+  background: #f1f7fd;
+}
+#confirm {
+  margin-bottom: 16px;
+}
+@media (min-width: 700px) {
+  #how ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+@media (min-width: 850px) {
+  .hero,
+  .hero.intro {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--ink) 16%,
+        #0b1422f2 36%,
+        #0b1422be 48%,
+        transparent 67%
+      ),
+      var(--photo);
+  }
+  .hero > div > *:not(.btn, .terms-link, .tagline) {
+    max-width: min(43vw, 560px);
+  }
+  .hero h2 {
+    font-size: min(3.85vw, 51px);
+  }
+  .intro .tagline {
+    font-size: min(1.85vw, 21px);
+  }
+  .hero {
+    padding: 36px 0;
+  }
+}
+@media (max-width: 360px) {
+  .refunds {
+    font-size: 11px;
+  }
+  .refunds :is(th, td) {
+    padding-inline: 2px;
+  }
+}
+.showcase details {
+  max-width: min(92%, 1000px);
+  margin: 12px auto 0;
+  padding: 6px 0;
+  border: none;
+  box-shadow: none;
+  font-size: 14px;
+}
+.showcase details p {
+  color: #edf3ff;
+  max-width: 72ch;
+}
+.showcase summary {
+  color: #ffab68;
 }

@@ -1,11 +1,12 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Find a Job | FindThree</title>
-    <link rel="stylesheet" href="css/style.css?v=refund4" />
-    <script defer src="js/site.js"></script>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Personalized Job Listing Search | FindThree</title>
+    <link href="css/style.css?v=listings3" rel="stylesheet" />
+    <script defer="" src="js/site.js?v=listings3"></script>
   </head>
   <body>
     <header>
@@ -13,91 +14,96 @@
         <a class="logo" href="index.html">FindThree</a>
         <nav id="links">
           <a href="index.html#how">How It Works</a
-          ><a href="index.html#services">Services</a
+          ><a href="index.html#services">Our Services</a
+          ><a href="index.html#verification">Verification Standards</a
           ><a href="pricing.html">Pricing &amp; Guarantee</a
-          ><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+          ><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a>
         </nav>
-        <a class="btn" href="index.html#services">Start a Request</a
+        <a class="btn" href="index.html#services">Start a Search</a
         ><button
-          type="button"
           aria-controls="links"
-          aria-label="Menu"
           aria-expanded="false"
+          aria-label="Menu"
+          type="button"
         >
           <svg
             aria-hidden="true"
-            viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
+            stroke-width="1.8"
+            viewbox="0 0 24 24"
           >
-            <path d="M3 6h18M3 12h18M3 18h18" />
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
           </svg>
         </button>
       </div>
     </header>
     <main>
       <article>
-        <h1>Find a Job</h1>
-        <strong>$300 · 3 verified options in 30 days</strong>
+        <h1>Personalized Job Listing Search</h1>
+        <strong>$300 · 3 verified listings in 30 days</strong>
         <h2>What your $300 covers</h2>
         <ul class="benefits">
           <li>
-            <strong>Spend less time on job boards</strong> Tell us your target
-            role and industry. We search for openings so you can focus on
-            applications and interviews.
+            <strong>Personalized job listing research</strong> We search public
+            postings by occupation, industry and location.
           </li>
           <li>
-            <strong>Find jobs that fit your schedule</strong> We screen for your
-            pay target, full-time or part-time hours, commute range and remote
-            work preferences.
+            <strong>Pay and schedule screening</strong> We review wages,
+            salaries, working hours, schedules and remote work options.
           </li>
           <li>
-            <strong>Match your qualifications</strong> We compare job
-            requirements with your experience, languages and licenses so you can
-            avoid applying for unsuitable roles.
+            <strong>Qualification comparison</strong> We compare published
+            requirements with your stated skills, experience and qualifications.
           </li>
           <li>
-            <strong>Skip closed or fake postings</strong> We call the employer
-            to confirm the posting is genuine and the position is still open
-            when we check.
+            <strong>Direct opening confirmation</strong> We call employers or
+            authorized representatives to confirm positions are still open.
           </li>
           <li>
-            <strong>Reach three employers directly</strong> You get three
-            matching openings with verified contacts. You choose where to apply
-            and handle interviews yourself. Hiring is not guaranteed.
+            <strong>Three distinct job listings</strong> Review sources, contact
+            details and verification summaries before applying independently.
           </li>
         </ul>
+        <h2>Important information</h2>
         <p>
-          If we haven’t found three matches after 30 days, you can extend the
-          search for free or receive $320 total ($300 refund plus a $20
-          inconvenience payment). You can extend up to three times. Each
-          completed 30-day extension increases the inconvenience payment by $20.
-          If we still haven’t found three matches after four 30-day periods, you
-          automatically receive $380 total ($300 fee refund plus an $80
-          inconvenience payment).
-          <strong class="calculation"
-            >Inconvenience payment: 4 × $20 = $80</strong
-          >
-          <a href="pricing.html">See the full guarantee</a>.
+          We don’t represent employers or applicants, submit applications,
+          negotiate pay, arrange interviews or guarantee employment. Employers
+          decide eligibility and hiring. Never share banking credentials.
+          Independently check any request for payment to secure a job.
         </p>
-        <form method="post" enctype="multipart/form-data">
-          <input type="hidden" name="Service" value="Job" />
+        <h2>Equal employment opportunity</h2>
+        <p>We reject unlawful discriminatory search criteria.</p>
+        <p>
+          If we deliver fewer than three qualifying listings in 30 days, choose
+          a free extension or $300 back plus a $20 inconvenience payment.
+          <a href="pricing.html">See all four periods and refund terms</a>.
+        </p>
+        <p class="notice">
+          Preview only. We’re not accepting requests or payments yet. Please
+          don’t enter personal information.
+        </p>
+        <form enctype="multipart/form-data" method="post">
+          <input name="Service" type="hidden" value="Job" />
           <p>* Required fields</p>
           <div class="fields">
-            <label>Email *<input required name="Email" type="email" /></label
+            <label>Email *<input name="Email" required="" type="email" /></label
             ><label
-              >Full name *<input required name="Full name" type="text" /></label
+              >Full name *<input
+                name="Full name"
+                required=""
+                type="text" /></label
             ><label>Phone<input name="Phone" type="tel" /></label>
           </div>
-          <h2>Search preferences</h2>
+          <h2>Tell us about your search</h2>
           <div class="fields">
             <label
-              >Position / industry<input
-                name="Position / industry"
+              >Preferred occupation<input
+                name="Preferred occupation"
                 type="text" /></label
+            ><label>Industry<input name="Industry" /></label
             ><label>City<input name="City" type="text" /></label
             ><label>ZIP code<input name="ZIP code" type="text" /></label
             ><label
@@ -117,9 +123,9 @@
               </select></label
             ><label
               >Desired pay ($)<input
+                min="0"
                 name="Desired pay ($)"
-                type="number"
-                min="0" /></label
+                type="number" /></label
             ><label
               >Pay period<select name="Pay period">
                 <option>Hourly</option>
@@ -127,56 +133,83 @@
               </select></label
             ><label
               >Experience (years)<input
+                min="0"
                 name="Experience (years)"
-                type="number"
-                min="0" /></label
-            ><label>Languages<input name="Languages" type="text" /></label
-            ><label
-              >Driver’s license<select name="Driver’s license">
-                <option>Unspecified</option>
-                <option>Yes</option>
-                <option>No</option>
-              </select></label
-            ><label
-              >Access to a car<select name="Access to a car">
-                <option>Unspecified</option>
-                <option>Yes</option>
-                <option>No</option>
-              </select></label
+                type="number" /></label
             ><label
               >Documents / licenses<input
                 name="Documents / licenses"
                 type="text" /></label
             ><label
-              >Available from<input name="Available from" type="date" /></label
-            ><label>Preferences<textarea name="Preferences"></textarea></label
+              >Available from<input name="Available from" type="date"
+            /></label>
+            <label>Relevant skills<input name="Relevant skills" /></label
             ><label
-              >Résumé (optional)<input name="Résumé (optional)" type="file"
+              >Required work schedule<input name="Required work schedule"
             /></label>
           </div>
+          <label
+            >Must-have requirements<textarea
+              name="Mandatory requirements"
+              placeholder="List any additional conditions every listing must meet."
+            ></textarea>
+          </label>
+          <p>Every listing must meet your agreed mandatory criteria.</p>
+          <label
+            >Additional preferences<textarea name="Preferences"></textarea>
+          </label>
+          <p>We’ll consider these whenever possible. They are optional.</p>
           <div class="fields">
             <label
               >Referral code<input name="Referral code" type="text"
             /></label>
           </div>
-          <label class="agree"
-            ><input type="checkbox" name="Agreement" required /> I agree to the
-            <a href="agreement.html" target="_blank">Service Agreement</a>
-            *</label
-          ><button class="btn">
-            Continue to Payment
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" />
-            </svg>
+          <button class="btn" hidden="" id="review" type="button">
+            Review My Search Request →
           </button>
+          <div id="confirm">
+            <h2 tabindex="-1">Review your search requirements</h2>
+            <dl></dl>
+            <p>
+              Changes to mandatory requirements need written agreement. We’ll
+              explain any changes to the scope, deadline or cost before they
+              take effect. We won’t restart your search period or charge extra
+              without your approval.
+            </p>
+            <p>
+              We check your request and local service availability before
+              accepting an order. Payment is due only after acceptance.
+            </p>
+            <h2>Before you pay</h2>
+            <label class="agree"
+              ><input name="Accuracy" required="" type="checkbox" /> I’ve
+              reviewed my search requirements and confirm they are accurate.
+              *</label
+            ><label class="agree"
+              ><input name="Scope" required="" type="checkbox" /> I understand
+              I’m purchasing personalized online listing research and
+              verification. *</label
+            ><label class="agree"
+              ><input name="Completion" required="" type="checkbox" /> I
+              understand that delivery of three distinct qualifying listings
+              completes the service. A purchase, rental approval or job is not
+              guaranteed. *</label
+            ><label class="agree"
+              ><input name="Agreement" required="" type="checkbox" /> I’ve read
+              and agree to the
+              <a href="agreement.html" target="_blank">Service Agreement</a>,
+              <a href="terms.html" target="_blank">Terms of Service</a> and
+              <a href="pricing.html#cancellation" target="_blank"
+                >Refund Policy</a
+              >. *</label
+            ><label class="agree"
+              ><input name="Privacy" required="" type="checkbox" /> I
+              acknowledge the
+              <a href="privacy.html" target="_blank">Privacy Policy</a>.
+              *</label
+            ><strong>One-time service fee · $300</strong>
+          </div>
+          <button class="btn">Continue to Payment — $300</button>
           <p role="status"></p>
         </form>
       </article>
@@ -184,14 +217,30 @@
     <footer>
       <div>
         <a class="logo" href="index.html">FindThree</a>
-        <p>hello@example.com · (202) 555-0142</p>
-        <a href="agreement.html">Service Agreement</a> ·
-        <a href="terms.html">Terms of Service</a> ·
-        <a href="privacy.html">Privacy Policy</a>
         <p>
-          We are an online listing search service. We do not sell, broker,
-          negotiate, or place anyone in a job.
+          Personalized Online Listing Research and Verification Service<br /><strong
+            >We search. We verify. You choose.</strong
+          >
         </p>
+        <div class="resources">
+          <a href="index.html#intro-title">About Our Service</a
+          ><a href="index.html#how">How It Works</a
+          ><a href="index.html#verification">Verification Standards</a
+          ><a href="pricing.html">Pricing &amp; Guarantee</a
+          ><a href="agreement.html">Service Agreement</a
+          ><a href="terms.html">Terms of Service</a
+          ><a href="privacy.html">Privacy Policy</a
+          ><a href="pricing.html#cancellation">Refund Policy</a
+          ><a href="referral.html">Referral Terms</a
+          ><a href="contact.html">Contact Us</a>
+        </div>
+        <p>
+          FindThree researches and checks online listings. We don’t sell
+          vehicles, lease properties, place applicants in jobs, negotiate deals
+          or guarantee third-party decisions. Service availability depends on
+          location and applicable law.
+        </p>
+        <p>© 2026 FindThree. All rights reserved.</p>
       </div>
     </footer>
   </body>

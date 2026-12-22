@@ -103,3 +103,42 @@ if (film) {
       });
   });
 }
+
+// Keep the review local. Changing any search detail requires a fresh review.
+const review = document.getElementById("review");
+if (review) {
+  const confirmation = document.getElementById("confirm");
+  const submit = form.querySelector("button:not(#review)");
+  function editRequest() {
+    review.hidden = false;
+    confirmation.hidden = submit.hidden = true;
+    for (const box of confirmation.querySelectorAll("input")) {
+      box.disabled = true;
+      box.checked = false;
+    }
+  }
+  editRequest();
+  form.addEventListener("input", (event) => {
+    if (!confirmation.contains(event.target)) editRequest();
+  });
+  review.onclick = () => {
+    if (!form.reportValidity()) return;
+    const list = confirmation.querySelector("dl");
+    list.replaceChildren();
+    for (const field of form.querySelectorAll(
+      ".fields input, select, textarea",
+    )) {
+      if (!field.value.trim()) continue;
+      const term = document.createElement("dt");
+      const description = document.createElement("dd");
+      term.textContent = field.name;
+      description.textContent = field.value;
+      list.append(term, description);
+    }
+    review.hidden = true;
+    confirmation.hidden = submit.hidden = false;
+    for (const box of confirmation.querySelectorAll("input"))
+      box.disabled = false;
+    confirmation.querySelector("h2").focus();
+  };
+}

@@ -170,7 +170,7 @@ names=['Used car','Rental','Job']
 def opening():
  city(True)
  rect(0,0,W,H,'91E5F4FF')
- title(['Tired of wasting','time searching?'] if P else 'Tired of wasting time searching?',104 if P else 61,60 if P else 55)
+ title(['Tired of scrolling','through listings?'] if P else 'Tired of scrolling through listings?',104 if P else 61,60 if P else 55)
  y=H*(.49 if P else .546);k=.78 if P else 1.035
  for i in range(3):
   x=M+(i-1)*W*.31
@@ -201,7 +201,7 @@ def opening():
 def request():
  city(True)
  rect(0,0,W,H,'9BEAF7FF')
- title('Tell us what you need.',110 if P else 66,53)
+ title('Tell us what you’re looking for.',110 if P else 66,53)
  person(0, M if P else 280,365 if P else 350,1.12 if P else 1.42,'yes')
  if not P:
   rect(0,676,W,60,D);laptop(262,677,1.57)
@@ -215,7 +215,7 @@ def request():
   y=13+51*j;rect(-270,y-22,540,44,L,9);txt(label,-250,y,20,D,170,0,True)
   txt(val[:int(len(val)*ease(8.55+j*.55,.52))],-29,y,21,N,272,0,True)
  rect(-267,161,534,80,G if t>11.45 else O,16)
- txt('Payment received' if t>11.45 else 'One search. $300.',0,200,32,F if t>11.45 else N)
+ txt('Payment received' if t>11.45 else 'One personalized search. $300.',0,200,32,F if t>11.45 else N,530)
  if t<11.58:
   f=ease(8.3,2.4);pointer(-176+285*f,-91+280*f,1-.2*(sin(t*12)**2))
  else:tick(232,200,25*pop(11.45))
@@ -224,7 +224,7 @@ def office():
  city(True)
  phase=0 if t<16.4 else 1 if t<19.8 else 2
  pill(M,76 if P else 50,'FINDTHREE   /   TEAM',N,300)
- title(['We search.','We call.','We verify.'][phase],168 if P else 123,70 if P else 58)
+ title(['We search.','We call.','We verify listing details.'][phase],168 if P else 123,70 if P else 58)
  # Team and moving work queue
  y=375 if P else 344
  for j in range(2):
@@ -247,7 +247,7 @@ def office():
   rect(-235,-50,470,100,F,15);photo(i,-225,-42,115,84)
   txt(['SUV','Apartment','Job opening'][i],-90,-18,23,N,228,0,True)
   failed=phase==0 and u>.52 and u<1.32
-  info=[['Sold','Expired','Closed'][i] if failed else 'Reviewing…',['Seller','Landlord','Employer'][i],['CARFAX included','Available to rent','Accepting applicants'][i]][phase]
+  info=[['Sold','Expired','Closed'][i] if failed else 'Reviewing…',['Seller','Landlord','Employer'][i],['Price confirmed','Available to rent','Accepting applicants'][i]][phase]
   txt(info,-90,18,19,R if failed else D,230,0,True)
   if phase==2 or failed:tick(184,0,29*pop(19.78+i*.41 if phase==2 else 13.87+i*.52),not failed)
   elif phase==1:
@@ -255,13 +255,13 @@ def office():
     h=5+19*abs(sin(t*12+i+a*.8));rect(148+10*a,-h/2,6,h,G,3)
   else:oval(176,-7,17,17,B,5);path(B,6,(190,7),(203,20))
   end()
- if phase==2:txt('3 verified matches per search',0,202,21,A)
+ if phase==2:txt('3 verified listings per search',0,202,21,A)
  else:
   rect(-224,194,448,9,D,5);rect(-224,194,448*ease([13,16.4][phase],3.3),9,O,5)
  end();end()
 def results():
  city();rect(0,0,W,217 if P else 138,'E3F5FAFF')
- title(['3 verified options','in 30 days.'] if P else '3 verified options in 30 days.',82 if P else 63,55)
+ title(['3 verified listings','in 30 days.'] if P else '3 verified listings in 30 days.',82 if P else 63,55)
  for i in range(3):
   x=M+(i-1)*W*.306;y=(553 if P else 363)-ease(25,1)*(142 if P else 78)
   k=(.77 if P else 1.05)
@@ -304,7 +304,7 @@ def guarantee():
  path(N,0,(0,-72),(69,-48),(66,19,57,51,0,81),(-57,51,-66,19,-69,-48))
  path(A,13,(-32,0),(-6,27),(37,-23));end()
  txt('Money-Back Guarantee',M,310 if P else 186,54,F,W-64,1)
- txt('Fewer than 3 matches after 30 days?',M,387 if P else 252,31,F,W-48)
+ txt('Fewer than 3 qualifying listings after 30 days?',M,387 if P else 252,31,F,W-48)
  txt('Extend for free or get your money back.',M,432 if P else 296,31,Y,W-48)
  for i in range(4):
   x=M+(i%2-.5)*304 if P else M+(i-1.5)*274
@@ -333,7 +333,7 @@ def finale():
   title(['We search. We verify.','You choose.'],305,53)
  else:title('We search. We verify. You choose.',174,46)
  if t>40.4:
-  put(M,1085 if P else 659,pop(40.4));txt('Save your time.',0,-24,31,F);txt('Start your search today.',0,23,40,O,W-70);end()
+  put(M,1085 if P else 659,pop(40.4));txt('Save time.',0,-24,31,F);txt('Start your search today.',0,23,40,O,W-70);end()
 def frame(i):
  global c,t
  t=i/30
