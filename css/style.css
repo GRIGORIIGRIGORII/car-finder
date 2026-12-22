@@ -358,12 +358,6 @@ nav a:hover {
 .car {
   --photo: url(../drive.webp);
 }
-.rental {
-  --photo: url(../rental.webp);
-}
-.job {
-  --photo: url(../job.webp);
-}
 .hero {
   display: block;
   color: white;
@@ -451,7 +445,7 @@ nav a:hover {
   }
 }
 .intro {
-  --photo: url(../intro.webp);
+  --photo: url(../drive.webp);
 }
 .intro h1 {
   font-size: clamp(26px, 8.5vw, 56px);
@@ -731,4 +725,11 @@ dd {
 }
 .showcase summary {
   color: #ffab68;
+}
+
+@media (min-width: 1261px) {
+  .hero.intro {
+    background-size: 100% 100%, cover;
+    background-position: center, right center;
+  }
 }

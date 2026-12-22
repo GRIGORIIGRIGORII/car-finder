@@ -51,11 +51,35 @@ def tick(x,y,r,ok=True):
  end()
 def panel(x,y,w,h,v=F,r=20):
  rect(x+2,y+9,w,h,'22102A4A',r);rect(x,y,w,h,v,r)
-photos=[s.Image.open('../'+n+'.webp') for n in ('drive','rental','job')]
 def photo(i,x,y,w,h,j=0):
- im=photos[i];a=im.width();b=im.height();sw=min(a,b*w/h);sh=sw*h/w
  c.save();c.clipRRect(s.RRect.MakeRectXY(s.Rect.MakeXYWH(x,y,w,h),10,10),doAntiAlias=True)
- c.drawImageRect(im,s.Rect.MakeXYWH((a-sw)*(.98-.1*j),(b-sh)*.5,sw,sh),s.Rect.MakeXYWH(x,y,w,h),s.SamplingOptions(s.FilterMode.kLinear));end()
+ c.translate(x+w/2,y+h/2)
+ c.scale(w/240,h/130)
+ grad(-65,130,'89C9F4','FFE7B9')
+ dot(74,-34,20,'FFF6C3')
+ path('7195AC',0,(-120,22),(-120,-12),(-66,-37),(12,4),(77,-14),(120,-7),(120,22))
+ rect(-120,16,240,50,'536680')
+ rect(-120,49,240,4,'FFEBAB')
+ end()
+ put(x+w/2,y+h*.52,min(w/224,h/118))
+ oval(0,32,104,9,'55102139')
+ body=[[F,'FE8843','87C5F7'],['FA733E','7DD7D3',F],['4396F5',F,'F7B62C']][i][j]
+ roof=[((-62,-37),(-50,-42),(39,-42),(73,-15)),((-57,-20),(-32,-36),(21,-36),(65,-12)),((-75,-10),(-72,-41),(29,-41),(62,-11))][i]
+ path(body,0,(-102,22),(-102,-3),(-79,-12),*roof,(99,-8),(106,13),(99,25),(-95,25))
+ if i==0:
+  path(D,0,(-70,-14),(-57,-35),(35,-35),(61,-14))
+ elif i==1:
+  path(D,0,(-60,-13),(-30,-30),(19,-30),(52,-13))
+ else:
+  path(D,0,(-63,-13),(-63,-34),(25,-34),(51,-13))
+  rect(60,-14,42,5,N,2)
+ path(body,5,(0,-35),(2,-11))
+ path('90FFFFFF',3,(-81,-7),(82,-6))
+ rect(-101,-2,18,8,'FFF3AD',3);rect(92,-4,9,10,R,2)
+ rect(-100,17,204,8,N,3)
+ for a in [-65,66]:
+  dot(a,21,21,N);dot(a,21,12,'C2D5E8');dot(a,21,6,D)
+ end()
 def city(office=False):
  grad(0,H,'85CDFB','FFF1CC')
  x=W*.79;y=H*.29
@@ -166,11 +190,11 @@ def pill(x,y,text,v=N,w=220):
  panel(x-w/2,y-24,w,48,v,24);txt(text,x,y,21,F,w-22)
 def pointer(x,y,z=1):
  put(x,y,z);path(N,0,(0,0),(10,48),(19,34),(30,54),(40,48),(28,29),(46,25));path(F,0,(5,7),(12,38),(20,27),(31,49),(35,47),(24,26),(36,24));end()
-names=['Used car','Rental','Job']
+names=['SUV','Sedan','Pickup']
 def opening():
  city(True)
  rect(0,0,W,H,'91E5F4FF')
- title(['Tired of scrolling','through listings?'] if P else 'Tired of scrolling through listings?',104 if P else 61,60 if P else 55)
+ title(['Searching for a','used car?'] if P else 'Searching for a used car?',104 if P else 61,60 if P else 55)
  y=H*(.49 if P else .546);k=.78 if P else 1.035
  for i in range(3):
   x=M+(i-1)*W*.31
@@ -188,7 +212,7 @@ def opening():
   if P and j>=6:yy=985+(j//3-2)*101
   put(x,yy,pop(t-u)*(.67 if P else .68),sin(j*24)*9)
   panel(-127,-51,254,102);photo(i,-120,-44,87,88)
-  txt(['SUV','2 beds','Full time'][i],42,-18,20,N)
+  txt(names[i],42,-18,20,N)
   if u>.75:txt(['SOLD','FAKE','NO REPLY'][i],43,17,20,R);tick(121,-38,23,False)
   else:rect(-14,15,107,9,'ADC9E1',5)
   end()
@@ -201,7 +225,7 @@ def opening():
 def request():
  city(True)
  rect(0,0,W,H,'9BEAF7FF')
- title('Tell us what you’re looking for.',110 if P else 66,53)
+ title('Tell us about your ideal car.',110 if P else 66,53)
  person(0, M if P else 280,365 if P else 350,1.12 if P else 1.42,'yes')
  if not P:
   rect(0,676,W,60,D);laptop(262,677,1.57)
@@ -245,9 +269,9 @@ def office():
   if phase==0 and u>1.32:dx=600*(1-ease(14.67+i*.52,.46))
   put(dx,y)
   rect(-235,-50,470,100,F,15);photo(i,-225,-42,115,84)
-  txt(['SUV','Apartment','Job opening'][i],-90,-18,23,N,228,0,True)
+  txt(names[i],-90,-18,23,N,228,0,True)
   failed=phase==0 and u>.52 and u<1.32
-  info=[['Sold','Expired','Closed'][i] if failed else 'Reviewing…',['Seller','Landlord','Employer'][i],['Price confirmed','Available to rent','Accepting applicants'][i]][phase]
+  info=[['Sold','Expired','Closed'][i] if failed else 'Reviewing…','Seller',['Price confirmed','Mileage confirmed','Still for sale'][i]][phase]
   txt(info,-90,18,19,R if failed else D,230,0,True)
   if phase==2 or failed:tick(184,0,29*pop(19.78+i*.41 if phase==2 else 13.87+i*.52),not failed)
   elif phase==1:
@@ -255,13 +279,13 @@ def office():
     h=5+19*abs(sin(t*12+i+a*.8));rect(148+10*a,-h/2,6,h,G,3)
   else:oval(176,-7,17,17,B,5);path(B,6,(190,7),(203,20))
   end()
- if phase==2:txt('3 verified listings per search',0,202,21,A)
+ if phase==2:txt('3 verified car listings per search',0,202,21,A)
  else:
   rect(-224,194,448,9,D,5);rect(-224,194,448*ease([13,16.4][phase],3.3),9,O,5)
  end();end()
 def results():
  city();rect(0,0,W,217 if P else 138,'E3F5FAFF')
- title(['3 verified listings','in 30 days.'] if P else '3 verified listings in 30 days.',82 if P else 63,55)
+ title(['3 verified car listings','in 30 days.'] if P else '3 verified car listings in 30 days.',82 if P else 63,55)
  for i in range(3):
   x=M+(i-1)*W*.306;y=(553 if P else 363)-ease(25,1)*(142 if P else 78)
   k=(.77 if P else 1.05)
@@ -289,7 +313,7 @@ def results():
     a=-73+j*88;sel=27.1+j*.65+i*.16
     put(0,a,1+.07*exp(-((t-sel)/.28)**2))
     rect(-119,-40,238,80,F,11);photo(i,-113,-33,72,66,j)
-    txt(['Seller','Agent','Employer'][i],15,-15,16,N,102);txt('555-01%d%d'%(i,j),23,12,15,D,116)
+    txt('Seller',15,-15,16,N,102);txt('555-01%d%d'%(i,j),23,12,15,D,116)
     tick(92,-12,17*pop(26.2+j*.27+i*.21))
     if t>sel and t<sel+.65:rect(-119,-40,238,80,O,11,5)
     end()
@@ -333,7 +357,7 @@ def finale():
   title(['We search. We verify.','You choose.'],305,53)
  else:title('We search. We verify. You choose.',174,46)
  if t>40.4:
-  put(M,1085 if P else 659,pop(40.4));txt('Save time.',0,-24,31,F);txt('Start your search today.',0,23,40,O,W-70);end()
+  put(M,1085 if P else 659,pop(40.4));txt('Save time.',0,-24,31,F);txt('Start your car search today.',0,23,40,O,W-70);end()
 def frame(i):
  global c,t
  t=i/30
