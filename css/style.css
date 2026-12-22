@@ -733,3 +733,11 @@ dd {
     background-position: center, right center;
   }
 }
+
+.intro .service-name {
+  margin-bottom: 16px;
+  color: #ffab68;
+  font-size: clamp(15px, 1.45vw, 20px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
