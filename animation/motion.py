@@ -1,3 +1,4 @@
+from timing import CUTS, DURATION, FPS, animation_time
 import skia as s,sys,random,subprocess
 from math import *
 from functools import lru_cache
@@ -355,22 +356,22 @@ def finale():
   put(M,1085 if P else 659,pop(40.4));txt('Save time.',0,-24,31,F);txt('Start your car search today.',0,23,40,O,W-70);end()
 def frame(i):
  global c,t
- t=i/30
+ seconds=i/FPS
+ idx,t=animation_time(seconds)
  c=surface.getCanvas();c.save();c.scale(scale,scale)
- seq=[0,7,13,23,31,39];idx=sum(t>=a for a in seq)-1
  [opening,request,office,results,guarantee,finale][idx]()
- for a in seq[1:]:
-  if abs(a-t)<.38:
+ for a in CUTS:
+  if abs(a-seconds)<.38:
    for d,v in [(0,O),(-.08,N)]:
-    x=W*(t-a+d)*5;path(v,0,(x-65,0),(x+W+65,0),(x+W-30,H),(x-160,H))
+    x=W*(seconds-a+d)*5;path(v,0,(x-65,0),(x+W+65,0),(x+W-30,H),(x-160,H))
  end()
 scale=1.5 if len(sys.argv)==2 else .55
 surface=s.Surface(round(W*scale),round(H*scale))
 if scale<1:
- for j in [4,10,15,18,22,24,29,36,43]:
-  frame(j*30);surface.makeImageSnapshot().save('/tmp/'+sys.argv[1]+str(j)+'.png',s.kPNG)
+ for j in [3,8,11,12.5,14,18,23,28]:
+  frame(j*FPS);surface.makeImageSnapshot().save('/tmp/'+sys.argv[1]+str(j)+'.png',s.kPNG)
 else:
- pipe=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{surface.width()}x{surface.height()}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-threads','3','-pix_fmt','yuv420p','silent'+sys.argv[1]+'.mp4'],stdin=subprocess.PIPE)
- for i in range(1350):
+ pipe=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{surface.width()}x{surface.height()}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-threads','3','-pix_fmt','yuv420p','silent'+sys.argv[1]+'.mp4'],stdin=subprocess.PIPE)
+ for i in range(DURATION*FPS):
   frame(i);pipe.stdin.write(bytes(surface.makeImageSnapshot()))
  pipe.stdin.close();assert pipe.wait()==0

@@ -1,1 +1,2 @@
 Run `sh build.sh` from this folder with Python 3.12, skia-python 144.1, pybind11, NumPy, SciPy, Pillow, DejaVu Sans and FFmpeg (libx264 and AAC). The renderer draws vehicle illustrations directly. The soundtrack is synthesized by score.py. Both outputs are saved in ../media.
+Both editions use six 5-second scenes at 30 fps. timing.py maps the original scene and sound cues to the 30-second timeline.
