@@ -186,9 +186,15 @@ if (byId("car-form")) {
     }
   }
   function advance() {
-    for (const field of steps[current].elements)
-      if (!field.reportValidity()) return;
     if (current === steps.length - 1) {
+      for (const [index, step] of steps.entries()) {
+        const invalid = [...step.elements].find(field => !field.validity.valid);
+        if (invalid) {
+          if (index !== current) show(index);
+          invalid.reportValidity();
+          return;
+        }
+      }
       const list = confirmPanel.querySelector("dl");
       list.replaceChildren();
       for (const [key, value] of new FormData(form)) {
