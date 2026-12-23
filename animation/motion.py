@@ -239,7 +239,7 @@ def request():
   y=13+51*j;rect(-270,y-22,540,44,L,9);txt(label,-250,y,20,D,170,0,True)
   txt(val[:int(len(val)*ease(8.55+j*.55,.52))],-29,y,21,N,272,0,True)
  rect(-267,161,534,80,G if t>11.45 else O,16)
- txt('Payment received' if t>11.45 else 'One personalized search. $300.',0,200,32,F if t>11.45 else N,530)
+ txt('Payment received' if t>11.45 else 'One personalized search. $299.',0,200,32,F if t>11.45 else N,530)
  if t<11.58:
   f=ease(8.3,2.4);pointer(-176+285*f,-91+280*f,1-.2*(sin(t*12)**2))
  else:tick(232,200,25*pop(11.45))
@@ -335,7 +335,7 @@ def guarantee():
  rect(-126,-83,252,60,O,17);rect(-126,-48,252,25,O)
  for a in [-84,84]:rect(a-5,-95,10,29,D,5)
  txt('30 days',0,-52,26)
- txt('$300',0,28,54,G);end()
+ txt('$299',0,28,54,G);end()
  txt('One search. One 30-day deadline.',M,1000 if P else 655,32,F,W-60)
 def finale():
  city();rect(0,0,W,H,'50FFFCED')
