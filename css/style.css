@@ -741,7 +741,7 @@ dd {
 .intro .service-name {
   margin-bottom: 16px;
   color: #ffab68;
-  font-size: clamp(15px, 1.45vw, 20px);
+  font-size: clamp(19px, 1.9vw, 26px);
   line-height: 1.4;
   text-wrap: balance;
 }
