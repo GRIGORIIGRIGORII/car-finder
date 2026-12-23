@@ -210,33 +210,6 @@
     });
     form.addEventListener("input", render);
     form.addEventListener("change", render);
-    const choices = document.createElement("div");
-    choices.className = "suggestions";
-    make.closest(".fields").before(choices);
-    function suggestions() {
-      choices.replaceChildren();
-      const models = [...one("#models").options].map((o) => o.value);
-      const values = models.length ? models : cars;
-      if (make.value && !models.length) return;
-      values.forEach((value) => {
-        const btn = button(value, value);
-        btn.onclick = () => {
-          if (!models.length) {
-            make.value = value.split(" ")[0];
-            make.dispatchEvent(new Event("input", { bubbles: true }));
-          }
-          model.value = models.length
-            ? value
-            : value.slice(value.indexOf(" ") + 1);
-          render();
-        };
-        choices.append(btn);
-      });
-    }
-    make.addEventListener("input", () => queueMicrotask(suggestions));
-    window.addEventListener("pageshow", () => {
-      suggestions();
-      render();
-    });
+    window.addEventListener("pageshow", render);
   }
 })();

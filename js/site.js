@@ -120,49 +120,6 @@ if (film) {
 
 const byId = (id) => document.getElementById(id);
 if (byId("car-form")) {
-  const lineup = new Map(
-    Object.entries({
-      Toyota: [
-        "Grand Highlander",
-        "Highlander",
-        "RAV4",
-        "Camry",
-        "Corolla",
-        "Tacoma",
-        "Tundra",
-        "Prius",
-        "Sienna",
-        "4Runner",
-      ],
-      Honda: ["Pilot", "CR-V", "Accord", "Civic", "Odyssey", "HR-V"],
-      Mazda: ["CX-9", "CX-90", "CX-5", "CX-50", "Mazda3"],
-      Ford: ["F-150", "Escape", "Explorer", "Mustang", "Bronco"],
-      Chevrolet: ["Silverado", "Tahoe", "Equinox", "Suburban"],
-      Nissan: ["Altima", "Rogue", "Pathfinder", "Sentra"],
-      Tesla: ["Model 3", "Model Y", "Model S", "Model X"],
-      Kia: ["Sportage", "Telluride", "Sorento"],
-      Hyundai: ["Tucson", "Santa Fe", "Elantra"],
-      Subaru: ["Outback", "Forester", "Crosstrek"],
-      Jeep: ["Wrangler", "Grand Cherokee", "Compass"],
-      Lexus: ["RX", "NX", "GX"],
-      BMW: ["X3", "X5", "3 Series"],
-    }),
-  );
-  const make = form.elements.Make;
-  const options = (id, values) =>
-    byId(id).replaceChildren(...values.map((v) => new Option(v, v)));
-  options("makes", [...lineup.keys()].sort());
-  function models() {
-    const brand = [...lineup.keys()].find(
-      (k) => k.toLowerCase() === make.value.trim().toLowerCase(),
-    );
-    options("models", lineup.get(brand) || []);
-  }
-  models();
-  make.oninput = () => {
-    form.elements.Model.value = "";
-    models();
-  };
   const steps = [...form.querySelectorAll(".step")];
   const submit = form.querySelector("[type=submit]");
   const confirmPanel = byId("confirm");

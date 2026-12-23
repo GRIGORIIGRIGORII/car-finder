@@ -1,0 +1,104 @@
+.picker {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #9bb0c6;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.picker::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+#catalog {
+  width: min(94%, 490px);
+  max-height: 80vh;
+  max-height: 80dvh;
+  border: 0;
+  border-radius: 20px;
+  padding: 20px;
+  color: #142c49;
+  box-shadow: 0 16px 64px #07193255;
+}
+#catalog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#catalog::backdrop {
+  background: #061628ad;
+}
+body:has(#catalog[open]) {
+  overflow: hidden;
+}
+.picker-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#catalog-title {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+#close-picker {
+  font-size: 28px;
+  line-height: 1;
+  width: 44px;
+}
+#filter {
+  margin: 12px 0 8px;
+}
+#matches {
+  font-size: 14px;
+  color: #48617c;
+  margin-bottom: 8px;
+}
+#options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#options button,
+#custom {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+  border-top: 1px solid #e0e7ee;
+}
+#options button:is(:hover, :focus-visible) {
+  background: #edf5ff;
+}
+#options [aria-pressed="true"] {
+  background: #fff1e4;
+  color: #993e00;
+}
+#options [aria-pressed="true"]::after {
+  content: "✓";
+  float: right;
+}
+#custom {
+  color: #a94400;
+  overflow-wrap: anywhere;
+  max-height: 90px;
+  overflow: auto;
+}
+#catalog > :not(#options) {
+  flex-shrink: 0;
+}
+#options {
+  flex: 1 1 auto;
+  min-height: 48px;
+}

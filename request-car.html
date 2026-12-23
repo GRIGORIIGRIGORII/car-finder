@@ -6,8 +6,11 @@
     <title>Personalized Used Car Listing Search | FindCars</title>
     <link href="css/style.css?v=drive4" rel="stylesheet" />
     <link rel="stylesheet" href="css/live.css?v=1" />
-    <script defer src="js/live.js?v=1"></script>
-    <script defer="" src="js/site.js?v=live1"></script>
+    <script defer src="js/live.js?v=catalog1"></script>
+    <script defer="" src="js/site.js?v=catalog1"></script>
+    <link rel="stylesheet" href="css/catalog.css" />
+    <script defer src="js/vehicles.js"></script>
+    <script defer src="js/catalog.js"></script>
   </head>
   <body>
     <header>
@@ -110,12 +113,34 @@
           </p>
           <fieldset class="step">
             <legend>Your vehicle</legend>
-            <p>Choose a suggestion or type any make and model.</p>
+            <p>Choose a make to see its models. You can also enter your own.</p>
             <div class="fields">
-              <label>Make<input name="Make" list="makes" type="text" /></label
-              ><label
-                >Model<input name="Model" list="models" type="text" /></label
-              ><label
+              <div>
+                <label for="choose-make">Make</label>
+                <button
+                  class="picker"
+                  type="button"
+                  id="choose-make"
+                  aria-haspopup="dialog"
+                >
+                  Any make
+                </button>
+                <input type="hidden" name="Make" />
+              </div>
+              <div>
+                <label for="choose-model">Model</label>
+                <button
+                  class="picker"
+                  type="button"
+                  id="choose-model"
+                  aria-haspopup="dialog"
+                  disabled
+                >
+                  Choose a make first
+                </button>
+                <input type="hidden" name="Model" />
+              </div>
+              <label
                 >Year from<select name="Year from">
                   <option value="">Any year</option>
                 </select></label
@@ -221,7 +246,7 @@
             </div>
             <button type="button" id="review"><u>Review My Search</u></button>
           </fieldset>
-          <datalist id="makes"></datalist><datalist id="models"></datalist>
+
           <div class="actions">
             <button type="button" id="back" hidden>← Back</button
             ><button type="button" class="btn" id="next" hidden>
@@ -278,6 +303,22 @@
         </form>
       </article>
     </main>
+    <dialog id="catalog" aria-labelledby="catalog-title">
+      <div class="picker-top">
+        <h2 id="catalog-title" tabindex="-1" autofocus>Choose a make</h2>
+        <button type="button" aria-label="Close" id="close-picker">×</button>
+      </div>
+      <input
+        id="filter"
+        type="search"
+        aria-label="Filter choices or enter a custom value"
+        autocomplete="off"
+        maxlength="80"
+      />
+      <div id="matches" role="status"></div>
+      <div id="options"></div>
+      <button id="custom" type="button">Enter manually</button>
+    </dialog>
     <footer>
       <div>
         <a class="logo" href="index.html">FindCars</a>
