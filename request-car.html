@@ -5,7 +5,9 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Personalized Used Car Listing Search | FindCars</title>
     <link href="css/style.css?v=drive4" rel="stylesheet" />
-    <script defer="" src="js/site.js?v=checkout2"></script>
+    <link rel="stylesheet" href="css/live.css?v=1" />
+    <script defer src="js/live.js?v=1"></script>
+    <script defer="" src="js/site.js?v=live1"></script>
   </head>
   <body>
     <header>
@@ -46,7 +48,9 @@
         <p>Minimum vehicle purchase budget <strong>$10,000</strong></p>
         <a class="refund-card" href="pricing.html#guarantee">
           <div>100% Money-Back Guarantee</div>
-          <strong>3 verified listings in 30 days <em>or your $299 back.</em></strong>
+          <strong
+            >3 verified listings in 30 days <em>or your $299 back.</em></strong
+          >
           <u>Read the guarantee →</u>
         </a>
         <details>
@@ -98,9 +102,12 @@
           <input name="Service" type="hidden" value="Car" />
           <div id="meter" tabindex="-1" hidden>
             <div role="status" id="progress-label"></div>
+            <div id="milestones" aria-hidden="true"></div>
             <progress max="4" value="1" aria-label="Search progress"></progress>
           </div>
-          <p>Explore all four steps now. Fields marked * are required for review.</p>
+          <p>
+            Explore all four steps now. Fields marked * are required for review.
+          </p>
           <fieldset class="step">
             <legend>Your vehicle</legend>
             <p>Choose a suggestion or type any make and model.</p>
@@ -117,11 +124,16 @@
                   <option value="">Any year</option>
                 </select></label
               ><label
-                >Max mileage<input
-                  min="0"
-                  name="Max mileage"
-                  type="number" /></label
-              >
+                >Max mileage<input min="0" name="Max mileage" type="number"
+              /></label>
+            </div>
+            <div id="preview" hidden>
+              <img alt="" width="504" height="248" /><strong></strong>
+              <div class="paints"></div>
+              <p>
+                Illustration only. Choose a color or edit your preferences in
+                step 3.
+              </p>
             </div>
           </fieldset>
           <fieldset class="step">
@@ -141,10 +153,8 @@
                   required=""
                   type="number" /></label
               ><label
-                >ZIP code / city<input
-                  name="ZIP code / city"
-                  type="text" /></label
-              >
+                >ZIP code / city<input name="ZIP code / city" type="text"
+              /></label>
             </div>
           </fieldset>
           <fieldset class="step">
@@ -192,7 +202,10 @@
           </fieldset>
           <fieldset class="step">
             <legend>Your contact details</legend>
-            <p>Skip these fields to preview payment, or use sample details to review your search.</p>
+            <p>
+              Skip these fields to preview payment, or use sample details to
+              review your search.
+            </p>
             <div class="fields">
               <label
                 >Full name *<input
@@ -212,9 +225,11 @@
           <div class="actions">
             <button type="button" id="back" hidden>← Back</button
             ><button type="button" class="btn" id="next" hidden>
-              Continue →</button
+              Continue →
+            </button>
+            <a class="btn" id="checkout" href="payment.html" hidden
+              >Preview Payment →</a
             >
-            <a class="btn" id="checkout" href="payment.html" hidden>Preview Payment →</a>
           </div>
           <div id="confirm">
             <h2 tabindex="-1">Review your search requirements</h2>

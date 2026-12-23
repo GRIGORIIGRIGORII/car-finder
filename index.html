@@ -5,7 +5,9 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Used Car Listing Search &amp; Verification | FindCars</title>
     <link href="css/style.css?v=drive4" rel="stylesheet" />
-    <script defer="" src="js/site.js?v=drive3"></script>
+    <link rel="stylesheet" href="css/live.css?v=1" />
+    <script defer src="js/live.js?v=1"></script>
+    <script defer="" src="js/site.js?v=live1"></script>
   </head>
   <body>
     <header>
@@ -101,6 +103,7 @@
         </details>
       </section>
       <section aria-labelledby="intro-title" class="hero intro" id="services">
+        <figure class="morning" aria-hidden="true"><i></i></figure>
         <div>
           <small>Used car listing search</small>
           <h1 id="intro-title">
@@ -137,6 +140,14 @@
           <a class="terms-link" href="#sample">See a sample report</a>
         </div>
       </section>
+      <div class="stats wrap">
+        <div><strong>3</strong>Verified listings</div>
+        <div><strong>30</strong>Calendar days</div>
+        <div><strong>$299</strong>One-time fee</div>
+        <div>
+          <strong>100%</strong><a href="#guarantee">Money-back guarantee</a>
+        </div>
+      </div>
       <section class="promise" aria-label="Refund guarantee">
         <div class="wrap">
           <svg
@@ -174,6 +185,25 @@
           Illustrations and fictional listings for demonstration only. These
           vehicles aren’t offered for sale.
         </p>
+        <div class="demo">
+          <div>
+            <small>Process simulation</small>
+            <h3>See how we find your car.</h3>
+            <p>
+              Follow a sample search from the first ad to the final shortlist.
+            </p>
+            <button type="button" id="replay">Replay demo ↻</button>
+          </div>
+          <div class="sequence">
+            <div>Search online listings</div>
+            <div>Match your requirements</div>
+            <div>Check price and mileage</div>
+            <div>Call the seller</div>
+            <div>Confirm availability</div>
+            <div>Verify listing details</div>
+            <strong>3 verified listings found</strong>
+          </div>
+        </div>
         <div class="vehicles">
           <div class="vehicle">
             <div
@@ -282,6 +312,16 @@
           <a class="btn" href="request-car.html">Start My Search →</a>
         </div>
       </section>
+      <section class="brands">
+        <h2>We search across all major car brands.</h2>
+        <div class="belt">
+          <div>
+            TOYOTA · HONDA · BMW · MERCEDES-BENZ · FORD · LEXUS · AUDI ·
+            CHEVROLET · TESLA · MAZDA ·
+          </div>
+        </div>
+        <button type="button" id="pause">Pause scrolling</button>
+      </section>
       <section class="compare" id="compare">
         <div class="wrap split feature">
           <div>
@@ -358,7 +398,9 @@
               /></label>
             </div>
             <p>Estimated value of time <strong id="time-value">$600</strong></p>
+            <div class="graph"><i></i></div>
             <p>One-time search fee <strong>$299</strong></p>
+            <div class="graph fee"><i></i></div>
             <output id="difference" for="hours rate">$301 above the fee</output>
             <p class="disclaimer">
               Based on your estimates. Actual time saved varies. This is not a
@@ -366,6 +408,26 @@
             </p>
           </div>
         </div>
+      </section>
+      <section class="weekend wrap feature">
+        <div>
+          <small>Take back your weekend</small>
+          <h2>
+            Spend less time searching.<br /><em>Spend more time living.</em>
+          </h2>
+          <p>
+            Take the kids to the park. Meet a friend for coffee. We’ll sort
+            through the ads and call sellers while you get on with your day.
+          </p>
+          <a class="btn" href="request-car.html">Start My Search →</a>
+        </div>
+        <img
+          loading="lazy"
+          width="1536"
+          height="1024"
+          src="media/live/weekend.webp"
+          alt="A family picnic, a father and son playing soccer, a coffee break and a family road trip"
+        />
       </section>
       <section id="how">
         <h2>How FindCars Works</h2>
@@ -458,6 +520,28 @@
           </p>
         </details>
       </article>
+      <section class="locations">
+        <div class="wrap feature">
+          <div>
+            <small>Sample locations</small>
+            <h2>We search where you need us.</h2>
+            <p>
+              Choose a city to try a sample search or enter your own ZIP code in
+              the request. These examples don’t indicate coverage. We confirm
+              availability before payment.
+            </p>
+            <label>Example city<select id="city"></select></label>
+            <a class="btn" id="near" href="request-car.html"
+              >Start My Search →</a
+            >
+          </div>
+          <div
+            id="map"
+            aria-label="Example search locations"
+            role="group"
+          ></div>
+        </div>
+      </section>
       <article class="pricing">
         <h2>Pricing &amp; Guarantee</h2>
         <p>
@@ -483,7 +567,9 @@
         </p>
         <section class="refund-card" id="guarantee">
           <h2>100% Money-Back Guarantee</h2>
-          <strong>3 verified listings in 30 days <em>or your $299 back.</em></strong>
+          <strong
+            >3 verified listings in 30 days <em>or your $299 back.</em></strong
+          >
           <p>
             If we deliver fewer than three listings that meet your agreed
             requirements by the end of the 30th calendar day, your search ends
@@ -525,11 +611,14 @@
       <section class="outro" id="start-search">
         <div class="wrap">
           <small>Your time. Your choice.</small>
-          <h2>Ready to find<br />your next car?</h2>
-          <p>Let us search the ads and make the calls.</p>
+          <h2>Your next car<br />is out there.</h2>
+          <p>Let us find the listings and make the calls.</p>
           <a class="refund-card" href="#guarantee">
             <div>100% Money-Back Guarantee</div>
-            <strong>3 verified listings in 30 days <em>or your $299 back.</em></strong>
+            <strong
+              >3 verified listings in 30 days
+              <em>or your $299 back.</em></strong
+            >
             <u>Read the guarantee →</u>
           </a>
           <a class="btn" href="request-car.html">Start My Search →</a>

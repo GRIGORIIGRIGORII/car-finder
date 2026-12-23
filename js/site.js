@@ -25,6 +25,7 @@ const form = document.querySelector("form");
 if (form?.elements.Service.value === "Car") {
   for (const [key, name] of Object.entries({
     make: "Make",
+    city: "ZIP code / city",
     budget: "Budget to ($)",
   })) {
     const field = form.elements[name];
@@ -174,6 +175,10 @@ if (byId("car-form")) {
     byId("progress-label").textContent =
       "Step " + (i + 1) + " of " + steps.length;
     form.querySelector("progress").value = i + 1;
+    for (const [j, item] of [...byId("milestones").children].entries()) {
+      item.classList.toggle("passed", j < i);
+      item.classList.toggle("active", j === i);
+    }
     byId("back").hidden = i === 0;
     byId("next").hidden = i >= steps.length - 1;
     byId("checkout").hidden = i !== steps.length - 1;
@@ -192,7 +197,9 @@ if (byId("car-form")) {
   function advance() {
     if (current === steps.length - 1) {
       for (const [index, step] of steps.entries()) {
-        const invalid = [...step.elements].find(field => !field.validity.valid);
+        const invalid = [...step.elements].find(
+          (field) => !field.validity.valid,
+        );
         if (invalid) {
           if (index !== current) show(index);
           invalid.reportValidity();
@@ -233,12 +240,41 @@ if (byId("hours")) {
     currency: "USD",
     minimumFractionDigits: 0,
   });
+  let previousValue, frame;
+  function showValue(value) {
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    const initial = previousValue;
+    const label = byId("time-value");
+    previousValue = value;
+    if (
+      value == null ||
+      initial == null ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      label.textContent = value == null ? "—" : money.format(value);
+      return;
+    }
+    function update(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 180));
+      label.textContent = money.format(
+        t === 1 ? value : Math.round(initial + (value - initial) * t),
+      );
+      if (t < 1) frame = requestAnimationFrame(update);
+    }
+    frame = requestAnimationFrame(update);
+  }
   function calculate() {
     const hours = byId("hours").valueAsNumber,
       rate = byId("rate").valueAsNumber;
     const value = Math.round(hours * rate * 100) / 100;
     const valid = hours >= 0 && rate >= 0 && Number.isFinite(value);
-    byId("time-value").textContent = valid ? money.format(value) : "—";
+    const scale = Math.max(value, 299);
+    document.querySelector(".graph i").style.width =
+      (valid ? (100 * value) / scale : 0) + "%";
+    document.querySelector(".fee i").style.width =
+      (valid ? (100 * 299) / scale : 0) + "%";
+    showValue(valid ? value : null);
     byId("difference").textContent = !valid
       ? "Enter two nonnegative numbers."
       : value === 299
@@ -247,7 +283,27 @@ if (byId("hours")) {
           (value > 299 ? " above" : " below") +
           " the fee";
   }
-  byId("hours").oninput = byId("rate").oninput = calculate;
+  for (const id of ["hours", "rate"]) {
+    const field = byId(id),
+      slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = id === "hours" ? 80 : 200;
+    slider.value = field.value;
+    slider.setAttribute(
+      "aria-label",
+      id === "hours" ? "Adjust hours saved" : "Adjust hourly value",
+    );
+    field.parentElement.after(slider);
+    slider.oninput = () => {
+      field.value = slider.value;
+      calculate();
+    };
+    field.oninput = () => {
+      slider.value = field.value;
+      calculate();
+    };
+  }
   calculate();
 }
 const code = byId("code");
