@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FindCars | Search dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;background:#eff4fa;color:#162d48}
+header,.banner{background:#0b1727;color:white}header>div,main{max-width:1060px;margin:auto;padding:20px}
+header>div,.row{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header a,.banner a{color:white}header strong{font:bold italic 26px Arial;letter-spacing:-1px}
+b,small{color:#ff922d}small{font-weight:bold;letter-spacing:2px}h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-1px;font-style:italic}
+section,article{background:white;padding:clamp(16px,3vw,30px);border-radius:18px;margin-bottom:16px;overflow-wrap:anywhere}
+.banner{background:linear-gradient(120deg,#172f50,#091626)}
+a{color:#164b79;font-weight:bold}
+button,.btn{border:0;border-radius:9px;padding:12px 18px;background:#ff8624;color:#101b29;font:700 16px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+.secondary{background:#dbe8f6}label{display:block;margin:12px 0}
+input:not([type=checkbox]),textarea{display:block;width:100%;border:1px solid #92a7bf;border-radius:8px;padding:12px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.tile{padding:14px;border-radius:12px;background:#eef5fb}.tile strong{display:block;font-size:24px}
+.status{background:#d7f6ec;color:#075e50;border-radius:8px;padding:6px 12px;font-weight:bold}
+hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
+</style></head>
+<body><header><div><a href="/" style="text-decoration:none"><strong><b>///</b> FindCars</strong></a>
+{% if not login %}<a href="/desk/">Dashboard</a>
+<form action="/leave/" method="post">{% csrf_token %}<button class="secondary">Sign out</button></form>{% endif %}</div></header>
+<main><p>Sandbox · Sample data only · No real charges or payouts</p>
+{% for m in messages %}<article role="alert">{{m}}</article>{% endfor %}
+{% if login %}
+<section style="max-width:480px;margin:6vh auto"><h1>My searches</h1>
+<form method="post">{% csrf_token %}
+{% if verify %}<label>Enter the 8-digit code sent to {{verify.0}}. It expires in ten minutes.
+<input name="pin" autocomplete="one-time-code" inputmode="numeric" required pattern="[0-9]{8}"></label><button>Sign in →</button>
+</form><hr><form method="post">{% csrf_token %}{% endif %}
+<label>Email address<input type="email" autocomplete="email" name="email" required></label><button>Send sign-in code</button></form>
+</section>
+{% elif order %}
+<section class="banner"><small>{{order.number}} · {{order.state|upper}}</small>
+<h1>{{order.criteria.Make|default:"Any make"}} {{order.criteria.Model}}</h1>
+<p>{{order.client}} · {{order.submitted}} UTC</p>
+{% if order.started %}<p>{{order.matches.count}} verified · {{order.days}} days left<br>Started {{order.started}} · Ends {{order.deadline}} UTC (exclusive)</p>{% endif %}
+{% if admin and order.reward %}Referral · {{order.reward}} · {{order.referred_by}}{% endif %}</section>
+<section><h2>Search details</h2>
+{% for k,v in order.criteria.items %}<div class="row"><strong>{{k}}</strong><span>{{v}}</span></div>{% endfor %}
+<hr>Agreements accepted · {{order.terms}}
+<form method="post" action="action/">{% csrf_token %}
+{% if order.state == 'Review' and admin %}<p>Confirm local availability and requirements before accepting.</p>
+<button name="action" value="Accept">Accept request</button> <button class="secondary" name="action" value="Decline">Decline</button>
+{% elif order.state == 'Accepted' and not admin %}
+<p>One payment · 30 calendar days · All verified matches. <a href="/pricing.html">Refund policy</a></p>
+<button name="action" value="Pay">{% if demo %}Simulate payment{% else %}Stripe test checkout{% endif %} · $299 →</button>
+{% elif order.state == 'Active' %}
+{% if admin %}
+<hr><h2>Deliver a verified listing</h2>
+<label>VIN<input name="vin" maxlength="17" required></label>
+<label>Listing URL<input type="url" name="url" required placeholder="https://"></label>
+<label>Vehicle, price, mileage, seller contact and call notes<textarea name="details" required rows="5"></textarea></label>
+<label><input type="checkbox" name="verified" required> I checked the mandatory criteria and confirmed price and availability by phone.</label>
+<button name="action" value="Deliver">Publish to account & queue email →</button></form><form method="post" action="action/">{% csrf_token %}
+{% endif %}
+<hr><details><summary>Stop this search</summary>
+<input type="hidden" name="count" value="{{order.matches.count}}">
+<label><input type="checkbox" name="confirm" required>
+{% if order.matches.count %}Stop early without a refund. This ends the 30-day guarantee, subject to applicable law.{% else %}Cancel before the first listing for a full $299 refund.{% endif %}</label>
+<button name="action" value="Stop">Confirm cancellation</button></details>
+{% elif admin and order.reward == 'Eligible' %}
+<p>Check eligibility and duplicate accounts first. No funds will be transferred.</p>
+<button name="action" value="Record">Record $20 test payout</button>
+{% endif %}</form></section>
+<section><h2>Verified listings · {{order.matches.count}}</h2>
+{% for item in order.matches.all %}<hr>{{item.sent}} UTC · {{item.vin}}<p>{{item.details|linebreaksbr}}</p>
+<a href="{{item.url}}" rel="noopener noreferrer" target="_blank">View listing →</a>
+{% empty %}Verified matches will appear here as we find them.{% endfor %}</section>
+<section><h2>Activity</h2>{% for e in order.events.all %}<hr>{{e.created}} UTC · <strong>{{e.title}}</strong>
+{% if admin %} · Email {% if e.sent %}processed{% else %}queued ({{e.attempts}} attempts){% endif %}{% endif %}
+{% if e.title != 'New verified listing' %}<p>{{e.body}}</p>{% endif %}{% endfor %}</section>
+{% else %}
+<section class="banner"><small>FINDCARS / {% if admin %}OPERATIONS{% else %}MY ACCOUNT{% endif %}</small>
+<h1>{% if admin %}Search operations{% else %}My searches{% endif %}</h1>
+{% if admin %}<p>${{gross}} collected before pending refunds · ${{due}} referrals to review</p>
+<a href="/admin/">Support & email queue →</a>
+{% else %}<p>{{customer.email}}</p><div class="row"><a class="btn" href="/request-car.html">Start a search →</a><a href="/contact.html">Contact support</a></div>{% endif %}</section>
+{% if admin %}<article class="grid">{% for k,n in stats.items %}<div class="tile">{{k}}<strong>{{n}}</strong></div>{% endfor %}</article>
+{% for t in tickets %}<article><a href="/admin/desk/ticket/{{t.pk}}/change/">Support · {{t.client}}</a> {{t.message}}</article>{% endfor %}{% endif %}
+<section><h2>Search requests</h2>
+{% for o in orders %}<hr><div class="row"><a href="/desk/{{o.pk}}/">{{o.number}} · {{o.criteria.Make|default:"Any make"}} {{o.criteria.Model}}</a>
+{% if admin %}{{o.client}}{% endif %}<span class="status">{{o.state}}</span>
+<span>{{o.matches.count}} matches · {{o.days}} days left</span></div>
+{% empty %}No requests yet.{% endfor %}</section>
+{% if not admin %}{% for t in tickets %}<article><h2>Support · #{{t.pk}}</h2><p>{{t.message}}</p><strong>{{t.reply|default:"Awaiting reply"}}</strong></article>{% endfor %}
+<section><h2>Share FindCars · $20</h2>
+<p>Earn $20 per eligible first order. Tell friends you may earn a reward. <a href="/referral.html">Referral terms</a></p>
+<label>Your referral link<input readonly value="{{origin}}/?ref={{customer.code}}"></label>
+Eligible and recorded rewards · ${{earned}}</section>{% endif %}
+{% endif %}</main></body></html>

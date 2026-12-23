@@ -55,7 +55,7 @@ if (form) {
     from.onchange = to.onchange = syncYears;
     window.addEventListener("pageshow", syncYears);
   }
-  form.onsubmit = async (event) => {
+  if (!form.hasAttribute("action")) form.onsubmit = async (event) => {
     event.preventDefault();
     const paid = form.elements.Service.value !== "Contact";
     const status = form.querySelector("p[role=status]");
@@ -166,6 +166,7 @@ if (byId("car-form")) {
       const list = confirmPanel.querySelector("dl");
       list.replaceChildren();
       for (const [key, value] of new FormData(form)) {
+        if (key === "token" || key === "csrfmiddlewaretoken") continue;
         if (!String(value).trim()) continue;
         const term = document.createElement("dt"),
           detail = document.createElement("dd");
