@@ -25,17 +25,11 @@ const form = document.querySelector("form");
 if (form?.elements.Service.value === "Car") {
   for (const [key, name] of Object.entries({
     make: "Make",
-    body: "Body type",
     budget: "Budget to ($)",
   })) {
     const field = form.elements[name];
     const value = params.get(key);
-    if (
-      value &&
-      (key !== "body" ||
-        [...field.options].some((option) => option.value === value))
-    )
-      field.value = value;
+    if (value) field.value = value;
   }
 }
 if (form) {
