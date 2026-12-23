@@ -30,17 +30,28 @@
     radial-gradient(ellipse 16% 4% at 66% 9%, #fff8, transparent);
 }
 .morning:after {
+  opacity: 0;
   background:
     radial-gradient(ellipse 7% 4% at 55% 47%, #fff, #ffebba99, transparent),
     radial-gradient(ellipse 2% 5% at 35% 46%, white, transparent);
   mix-blend-mode: screen;
 }
 .morning i,
-.outro:after {
+.road:after {
   background: linear-gradient(110deg, transparent 40%, #fff7, transparent 54%);
   opacity: 0;
 }
-.outro:after {
+.road {
+  overflow: hidden;
+}
+.road:before {
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 3.2% 2.3% at 75.2% 57%, #fff4cd, #ff3421cc 42%, transparent),
+    radial-gradient(ellipse 3.2% 2.3% at 85.5% 57%, #fff4cd, #ff3421cc 42%, transparent);
+}
+.road:before,
+.road:after {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -452,14 +463,11 @@ a.arrow:hover:after {
   }
 }
 @keyframes light {
-  0% {
+  0%, 50%, 100% {
     opacity: 0;
   }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.12;
+  18% {
+    opacity: 0.9;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -477,18 +485,19 @@ a.arrow:hover:after {
     animation-delay: calc(var(--n, 0) * 90ms);
   }
   .morning.arrive,
-  .outro.arrive:before {
+  .outro.arrive .road {
     animation: approach 4.8s ease-out forwards;
   }
   .morning.arrive:before {
     animation: drift 4.8s forwards;
   }
-  .morning.arrive:after {
-    animation: light 2s 0.4s both;
+  .morning.arrive:after,
+  .outro.arrive .road:before {
+    animation: light 3s ease-in-out 0.4s infinite;
   }
   .morning.arrive i,
-  .outro.arrive:after {
-    animation: gleam 3s 0.6s both;
+  .outro.arrive .road:after {
+    animation: gleam 3s ease-in-out 0.6s infinite;
   }
   .promise.arrive path {
     stroke-dasharray: 400;

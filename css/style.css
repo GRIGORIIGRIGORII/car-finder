@@ -832,7 +832,7 @@ dd {
   overflow: hidden;
 }
 .photo,
-.outro:before {
+.outro .road {
   background: url(../search.webp) 0 0/204% 204% no-repeat;
   aspect-ratio: 1.5;
 }
@@ -982,7 +982,7 @@ article :is(.cancel, .invite) h2:not(:first-child) {
   overflow: hidden;
   background: #0b1626;
 }
-.outro:before {
+.outro .road {
   content: "";
   position: absolute;
   width: 68%;
@@ -1058,7 +1058,7 @@ dd {
     display: grid;
     grid-template-columns: 42% 1fr;
   }
-  .outro:before {
+  .outro .road {
     width: 90%;
     right: -22%;
   }
@@ -1074,7 +1074,7 @@ dd {
   .outro {
     padding-bottom: 64vw;
   }
-  .outro:before {
+  .outro .road {
     width: 100%;
     top: auto;
     bottom: 0;
