@@ -245,6 +245,7 @@ if (byId("hours")) {
     const field = byId(id),
       slider = document.createElement("input");
     slider.type = "range";
+    slider.autocomplete = "off";
     slider.min = 0;
     slider.max = id === "hours" ? 80 : 200;
     slider.value = field.value;

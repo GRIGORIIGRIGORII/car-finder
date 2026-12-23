@@ -15,7 +15,7 @@
     <link href="css/style.css?v=lights1" rel="stylesheet" />
     <link rel="stylesheet" href="css/live.css?v=ongoing30" />
     <script defer src="js/live.js?v=ongoing30"></script>
-    <script defer="" src="js/site.js?v=live1"></script>
+    <script defer="" src="js/site.js?v=calc4020"></script>
   </head>
   <body>
     <header>
@@ -349,7 +349,7 @@
               </tbody>
             </table>
           </div>
-          <div class="estimate">
+          <div class="estimate" id="calculator" style="scroll-margin-top: 100px">
             <small>Time calculator</small>
             <h2>What’s your time worth?</h2>
             <p>
@@ -360,6 +360,7 @@
               <label
                 >Hours saved<input
                   id="hours"
+                  autocomplete="off"
                   type="number"
                   min="0"
                   step="any"
@@ -368,6 +369,7 @@
               ><label
                 >Value per hour ($)<input
                   id="rate"
+                  autocomplete="off"
                   type="number"
                   min="0"
                   step="any"
