@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Personalized Used Car Listing Search | FindCars</title>
     <link href="css/style.css?v=drive4" rel="stylesheet" />
-    <script defer="" src="js/site.js?v=drive3"></script>
+    <script defer="" src="js/site.js?v=years1"></script>
   </head>
   <body>
     <header>
@@ -109,12 +109,13 @@
               ><label
                 >Model<input name="Model" list="models" type="text" /></label
               ><label
-                >Year from<input
-                  min="0"
-                  name="Year from"
-                  type="number" /></label
+                >Year from<select name="Year from">
+                  <option value="">Any year</option>
+                </select></label
               ><label
-                >Year to<input min="0" name="Year to" type="number" /></label
+                >Year to<select name="Year to">
+                  <option value="">Any year</option>
+                </select></label
               ><label
                 >Max mileage<input
                   min="0"

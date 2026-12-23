@@ -39,11 +39,26 @@ if (form?.elements.Service.value === "Car") {
   }
 }
 if (form) {
-  for (const label of ["Budget", "Year"]) {
-    const suffix = label === "Budget" ? " ($)" : "";
-    const low = form.elements[label + " from" + suffix];
-    const high = form.elements[label + " to" + suffix];
-    if (low) low.oninput = () => (high.min = Math.max(+low.min, +low.value));
+  const low = form.elements["Budget from ($)"];
+  const high = form.elements["Budget to ($)"];
+  if (low) low.oninput = () => (high.min = Math.max(+low.min, +low.value));
+
+  const from = form.elements["Year from"];
+  const to = form.elements["Year to"];
+  if (from && to) {
+    // Next year's models can already be on the used market.
+    for (let year = new Date().getFullYear() + 1; year >= 1900; year--) {
+      from.add(new Option(year, year));
+      to.add(new Option(year, year));
+    }
+    function syncYears() {
+      for (const option of from.options)
+        option.disabled = !!to.value && +option.value > +to.value;
+      for (const option of to.options)
+        option.disabled = !!option.value && +option.value < +from.value;
+    }
+    from.onchange = to.onchange = syncYears;
+    window.addEventListener("pageshow", syncYears);
   }
   form.onsubmit = async (event) => {
     event.preventDefault();
