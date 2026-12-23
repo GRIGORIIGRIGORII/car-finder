@@ -62,6 +62,10 @@ if (form) {
       !endpoint.startsWith("https://") ||
       (paid && !payment.startsWith("https://"))
     ) {
+      if (paid) {
+        location.assign("payment.html");
+        return;
+      }
       status.textContent =
         "This form is not connected yet. Nothing was sent or charged.";
       return;
