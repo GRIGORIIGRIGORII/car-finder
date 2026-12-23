@@ -176,32 +176,48 @@
   touch-action: pan-y pinch-zoom;
 }
 .brands {
-  text-align: center;
-  overflow: hidden;
-  padding: 25px 0 30px;
-  border-top: 1px solid #dfe6ef;
-}
-.brands h2 {
-  font-size: 17px;
-  letter-spacing: 0;
-  margin: 0 18px 16px;
-}
-.belt {
   display: flex;
+  align-items: center;
+  border-block: 1px solid #dfe6ef;
+  scroll-margin-top: 35vh;
+}
+.brand-track {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.belt, .belt div, .belt span {
+  display: flex;
+  align-items: center;
   width: max-content;
-  font-size: clamp(21px, 2.5vw, 36px);
-  color: #415875;
-  font-style: italic;
-  font-weight: 850;
-  word-spacing: 18px;
 }
 .belt div {
-  white-space: pre;
-  padding-right: 18px;
+  min-width: 100vw;
+  justify-content: space-around;
 }
+.belt span {
+  padding: 0 18px;
+  gap: 9px;
+  color: #243e60;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.belt img {
+  width: 2.1em;
+  height: 2.1em;
+  object-fit: contain;
+}
+.belt img[src$="gmc.png"] { width: 3em; }
 #pause {
-  font-size: 13px;
-  text-decoration: underline;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: bold;
+  border-left: 1px solid #dfe6ef;
 }
 .estimate .pair {
   grid-template-rows: auto auto;
@@ -513,8 +529,7 @@ a.arrow:hover:after {
   .belt {
     animation: scrollBrands 48s linear infinite;
   }
-  .belt.paused,
-  .belt:hover {
+  .belt.paused {
     animation-play-state: paused;
   }
   .btn {
@@ -540,14 +555,10 @@ a.arrow:hover:after {
   #replay {
     display: none;
   }
-  .belt {
-    width: auto;
-    font-size: 17px;
-    word-spacing: 5px;
-    padding: 0 14px;
-  }
-  .belt div {
-    white-space: normal;
+  .brand-track {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-block: 4px;
   }
   .belt div + div {
     display: none;

@@ -67,7 +67,8 @@
     belt.append(duplicate);
     one("#pause").onclick = (e) => {
       const paused = belt.classList.toggle("paused");
-      e.target.textContent = paused ? "Resume scrolling" : "Pause scrolling";
+      e.currentTarget.textContent = paused ? "▶︎" : "Ⅱ";
+      e.currentTarget.setAttribute("aria-label", paused ? "Resume scrolling" : "Pause scrolling");
     };
     many(".photo").forEach((photo, i) => {
       const box = document.createElement("div");

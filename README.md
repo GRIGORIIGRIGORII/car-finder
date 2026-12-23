@@ -29,3 +29,5 @@
 ### Vehicle catalog
 
 `js/vehicles.js` includes make and model names adapted from [US Car Models Data, 1992–2026](https://github.com/abhionlyone/us-car-models-data) by Abhilash Reddy, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Year and body style fields were removed, names normalized and deduplicated, and additional model families and international brands added. Coverage varies by year and market.
+
+Brand strip assets are from [Simple Icons v13](https://github.com/simple-icons/simple-icons/tree/13.0.0) (navy fill) and [Car Logos Dataset](https://github.com/filippofilip95/car-logos-dataset) (GMC). Trademarks belong to their respective owners.
