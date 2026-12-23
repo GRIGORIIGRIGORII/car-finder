@@ -176,7 +176,7 @@ if (byId("car-form")) {
     form.querySelector("progress").value = i + 1;
     byId("back").hidden = i === 0;
     byId("next").hidden = i >= steps.length - 1;
-    byId("review").hidden = i !== steps.length - 1;
+    byId("checkout").hidden = i !== steps.length - 1;
     confirmPanel.hidden = submit.hidden = !final;
     for (const box of confirmPanel.querySelectorAll("input")) {
       box.checked = false;

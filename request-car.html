@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Personalized Used Car Listing Search | FindCars</title>
     <link href="css/style.css?v=drive4" rel="stylesheet" />
-    <script defer="" src="js/site.js?v=checkout1"></script>
+    <script defer="" src="js/site.js?v=checkout2"></script>
   </head>
   <body>
     <header>
@@ -192,8 +192,7 @@
           </fieldset>
           <fieldset class="step">
             <legend>Your contact details</legend>
-            <p><a href="payment.html">Preview the $299 checkout without filling out this form →</a></p>
-            <p>For this preview, use sample details only.</p>
+            <p>Skip these fields to preview payment, or use sample details to review your search.</p>
             <div class="fields">
               <label
                 >Full name *<input
@@ -207,15 +206,15 @@
                 >Referral code<input name="Referral code" type="text"
               /></label>
             </div>
+            <button type="button" id="review"><u>Review My Search</u></button>
           </fieldset>
           <datalist id="makes"></datalist><datalist id="models"></datalist>
           <div class="actions">
             <button type="button" id="back" hidden>← Back</button
             ><button type="button" class="btn" id="next" hidden>
               Continue →</button
-            ><button type="button" class="btn" id="review" hidden>
-              Review My Search →
-            </button>
+            >
+            <a class="btn" id="checkout" href="payment.html" hidden>Preview Payment →</a>
           </div>
           <div id="confirm">
             <h2 tabindex="-1">Review your search requirements</h2>
