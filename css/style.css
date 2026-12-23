@@ -739,14 +739,18 @@ dd {
 }
 
 .showcase .service-name {
+  text-align: center;
+  color: #fff;
   width: min(92%, 1000px);
   margin: 0 auto;
   font-weight: 600;
 }
+.intro .service-name {
+  color: #ffab68;
+}
 .showcase .service-name,
 .intro .service-name {
   margin-bottom: 16px;
-  color: #ffab68;
   font-size: clamp(19px, 1.9vw, 26px);
   line-height: 1.4;
   text-wrap: balance;
