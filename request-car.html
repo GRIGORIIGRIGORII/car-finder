@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Personalized Used Car Listing Search | FindCars</title>
-    <link href="css/style.css?v=auto1" rel="stylesheet" />
-    <script defer="" src="js/site.js?v=auto1"></script>
+    <link href="css/style.css?v=drive3" rel="stylesheet" />
+    <script defer="" src="js/site.js?v=drive3"></script>
   </head>
   <body>
     <header>
@@ -13,7 +13,7 @@
         <a class="logo" href="index.html">FindCars</a>
         <nav id="links">
           <a href="index.html#how">How It Works</a
-          ><a href="index.html#intro-title">Car Search</a
+          ><a href="index.html#sample">Sample Report</a
           ><a href="index.html#verification">Verification Standards</a
           ><a href="pricing.html">Pricing &amp; Guarantee</a
           ><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a>
@@ -44,152 +44,191 @@
         <h1>Personalized Used Car Listing Search</h1>
         <strong>$299 · 3 verified listings in 30 days</strong>
         <p>Minimum vehicle purchase budget <strong>$10,000</strong></p>
-        <h2>What your $299 covers</h2>
-        <ul class="benefits">
-          <li>
-            <strong>Personalized vehicle research</strong> We search public
-            dealer and private seller ads using your agreed requirements.
-          </li>
-          <li>
-            <strong>Price and specification comparison</strong> We compare
-            advertised prices, mileage, model years and features against your
-            must-haves.
-          </li>
-          <li>
-            <strong>Direct seller confirmation</strong> We call to confirm
-            availability, price and key vehicle details.
-          </li>
-          <li>
-            <strong>Vehicle history research</strong> When included in your
-            accepted order, we provide a CARFAX Vehicle History Report for each
-            qualifying vehicle through authorized commercial access. Reports may
-            be incomplete and don’t replace a mechanical inspection.
-          </li>
-          <li>
-            <strong>Three distinct vehicle listings</strong> Compare source
-            links, seller contacts and our verification summaries.
-          </li>
-        </ul>
-        <h2>Important information</h2>
-        <p>
-          We don’t inspect vehicles, establish ownership, certify condition,
-          negotiate prices or arrange financing. Advertised prices may exclude
-          taxes, registration, dealer fees and other charges. Check ownership,
-          title status, vehicle details and condition before buying.
-        </p>
-        <p>
-          If we deliver fewer than three qualifying listings within 30 calendar
-          days, we automatically refund your full $299 service fee.
-          <a href="pricing.html#guarantee">See refund terms</a>.
-        </p>
+        <details>
+          <summary>What your $299 covers</summary>
+          <ul class="benefits">
+            <li>
+              <strong>Personalized vehicle research</strong> We search public
+              dealer and private seller ads using your agreed requirements.
+            </li>
+            <li>
+              <strong>Price and specification comparison</strong> We compare
+              advertised prices, mileage, model years and features against your
+              must-haves.
+            </li>
+            <li>
+              <strong>Direct seller confirmation</strong> We call to confirm
+              availability, price and key vehicle details.
+            </li>
+            <li>
+              <strong>Vehicle history research</strong> When included in your
+              accepted order, we provide a CARFAX Vehicle History Report for
+              each qualifying vehicle through authorized commercial access.
+              Reports may be incomplete and don’t replace a mechanical
+              inspection.
+            </li>
+            <li>
+              <strong>Three distinct vehicle listings</strong> Compare source
+              links, seller contacts and our verification summaries.
+            </li>
+          </ul>
+          <h2>Important information</h2>
+          <p>
+            We don’t inspect vehicles, establish ownership, certify condition,
+            negotiate prices or arrange financing. Advertised prices may exclude
+            taxes, registration, dealer fees and other charges. Check ownership,
+            title status, vehicle details and condition before buying.
+          </p>
+          <p>
+            If we deliver fewer than three qualifying listings within 30
+            calendar days, we automatically refund your full $299 service fee.
+            <a href="pricing.html#guarantee">See refund terms</a>.
+          </p>
+        </details>
         <p class="notice">
           Preview only. We’re not accepting requests or payments yet. Please
           don’t enter personal information.
         </p>
-        <form enctype="multipart/form-data" method="post">
+        <form id="car-form" enctype="multipart/form-data" method="post">
           <input name="Service" type="hidden" value="Car" />
+          <div id="meter" tabindex="-1" hidden>
+            <div role="status" id="progress-label"></div>
+            <progress max="4" value="1" aria-label="Search progress"></progress>
+          </div>
           <p>* Required fields</p>
-          <div class="fields">
-            <label>Email *<input name="Email" required="" type="email" /></label
-            ><label
-              >Full name *<input
-                name="Full name"
-                required=""
-                type="text" /></label
-            ><label>Phone<input name="Phone" type="tel" /></label>
+          <fieldset class="step">
+            <legend>Your vehicle</legend>
+            <p>Choose a suggestion or type any make and model.</p>
+            <div class="fields">
+              <label>Make<input name="Make" list="makes" type="text" /></label
+              ><label
+                >Model<input name="Model" list="models" type="text" /></label
+              ><label
+                >Year from<input
+                  min="0"
+                  name="Year from"
+                  type="number" /></label
+              ><label
+                >Year to<input min="0" name="Year to" type="number" /></label
+              ><label
+                >Max mileage<input
+                  min="0"
+                  name="Max mileage"
+                  type="number" /></label
+              ><label
+                >Body type<select name="Body type">
+                  <option>Any</option>
+                  <option>Sedan</option>
+                  <option>SUV</option>
+                  <option>Truck</option>
+                  <option>Minivan</option>
+                  <option>Coupe</option>
+                  <option>Hatchback</option>
+                  <option>Other</option>
+                </select></label
+              >
+            </div>
+          </fieldset>
+          <fieldset class="step">
+            <legend>Budget & location</legend>
+            <p>The minimum purchase budget is $10,000.</p>
+            <div class="fields">
+              <label
+                >Budget from ($) *<input
+                  min="10000"
+                  name="Budget from ($)"
+                  required=""
+                  type="number" /></label
+              ><label
+                >Budget to ($) *<input
+                  min="10000"
+                  name="Budget to ($)"
+                  required=""
+                  type="number" /></label
+              ><label
+                >ZIP code / city<input
+                  name="ZIP code / city"
+                  type="text" /></label
+              ><label
+                >Search radius<select name="Search radius">
+                  <option>25 miles</option>
+                  <option>50 miles</option>
+                  <option>100 miles</option>
+                  <option>200 miles</option>
+                  <option>Anywhere in the US</option>
+                </select></label
+              >
+            </div>
+          </fieldset>
+          <fieldset class="step">
+            <legend>Features & preferences</legend>
+            <p>
+              List essentials separately from nice-to-haves. Additional
+              preferences are optional.
+            </p>
+            <div class="fields">
+              <label
+                >Colors (comma-separated or Any)<input
+                  name="Colors (comma-separated or Any)"
+                  type="text" /></label
+              ><label
+                >Fuel<select name="Fuel">
+                  <option>Any</option>
+                  <option>Gas</option>
+                  <option>Hybrid</option>
+                  <option>Electric</option>
+                </select></label
+              ><label
+                >Transmission<select name="Transmission">
+                  <option>Any</option>
+                  <option>Automatic</option>
+                  <option>Manual</option>
+                </select></label
+              ><label
+                >Seller type<select name="Seller type">
+                  <option>Any</option>
+                  <option>Dealer</option>
+                  <option>Private</option>
+                </select></label
+              ><label
+                >Must-have features<textarea
+                  name="Must-have features"
+                ></textarea></label
+              ><label
+                >Deal breakers (e.g. no accidents)<textarea
+                  name="Deal breakers (e.g. no accidents)"
+                ></textarea></label
+              ><label
+                >Additional preferences<textarea name="Preferences"></textarea>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="step">
+            <legend>Your contact details</legend>
+            <p>For this preview, use sample details only.</p>
+            <div class="fields">
+              <label
+                >Full name *<input
+                  name="Full name"
+                  required=""
+                  type="text" /></label
+              ><label
+                >Email *<input name="Email" required="" type="email" /></label
+              ><label>Phone<input name="Phone" type="tel" /></label
+              ><label
+                >Referral code<input name="Referral code" type="text"
+              /></label>
+            </div>
+          </fieldset>
+          <datalist id="makes"></datalist><datalist id="models"></datalist>
+          <div class="actions">
+            <button type="button" id="back" hidden>← Back</button
+            ><button type="button" class="btn" id="next" hidden>
+              Continue →</button
+            ><button type="button" class="btn" id="review" hidden>
+              Review My Search →
+            </button>
           </div>
-          <h2>Tell us about your search</h2>
-          <div class="fields">
-            <label
-              >ZIP code / city<input
-                name="ZIP code / city"
-                type="text" /></label
-            ><label
-              >Search radius<select name="Search radius">
-                <option>25 miles</option>
-                <option>50 miles</option>
-                <option>100 miles</option>
-                <option>200 miles</option>
-                <option>Anywhere in the US</option>
-              </select></label
-            ><label>Make<input name="Make" type="text" /></label
-            ><label>Model<input name="Model" type="text" /></label
-            ><label
-              >Year from<input min="0" name="Year from" type="number" /></label
-            ><label>Year to<input min="0" name="Year to" type="number" /></label
-            ><label
-              >Max mileage<input
-                min="0"
-                name="Max mileage"
-                type="number" /></label
-            ><label
-              >Body type<select name="Body type">
-                <option>Any</option>
-                <option>Sedan</option>
-                <option>SUV</option>
-                <option>Truck</option>
-                <option>Minivan</option>
-                <option>Coupe</option>
-                <option>Hatchback</option>
-                <option>Other</option>
-              </select></label
-            ><label
-              >Budget from ($) *<input
-                min="10000"
-                name="Budget from ($)"
-                required=""
-                type="number" /></label
-            ><label
-              >Budget to ($) *<input
-                min="10000"
-                name="Budget to ($)"
-                required=""
-                type="number" /></label
-            ><label
-              >Colors (comma-separated or Any)<input
-                name="Colors (comma-separated or Any)"
-                type="text" /></label
-            ><label
-              >Fuel<select name="Fuel">
-                <option>Any</option>
-                <option>Gas</option>
-                <option>Hybrid</option>
-                <option>Electric</option>
-              </select></label
-            ><label
-              >Transmission<select name="Transmission">
-                <option>Any</option>
-                <option>Automatic</option>
-                <option>Manual</option>
-              </select></label
-            ><label
-              >Seller type<select name="Seller type">
-                <option>Any</option>
-                <option>Dealer</option>
-                <option>Private</option>
-              </select></label
-            ><label
-              >Must-have features<textarea
-                name="Must-have features"
-              ></textarea></label
-            ><label
-              >Deal breakers (e.g. no accidents)<textarea
-                name="Deal breakers (e.g. no accidents)"
-              ></textarea>
-            </label>
-          </div>
-          <label
-            >Additional preferences<textarea name="Preferences"></textarea>
-          </label>
-          <p>We’ll consider these whenever possible. They are optional.</p>
-          <div class="fields">
-            <label
-              >Referral code<input name="Referral code" type="text"
-            /></label>
-          </div>
-          <button class="btn" hidden="" id="review" type="button">
-            Review My Search Request →
-          </button>
           <div id="confirm">
             <h2 tabindex="-1">Review your search requirements</h2>
             <dl></dl>
@@ -232,7 +271,7 @@
               *</label
             ><strong>One-time service fee · $299</strong>
           </div>
-          <button class="btn">Continue to Payment — $299</button>
+          <button type="submit" class="btn">Continue to Payment — $299</button>
           <p role="status"></p>
         </form>
       </article>
@@ -246,6 +285,7 @@
           >
         </p>
         <div class="resources">
+          <a href="index.html#compare">Time Calculator</a>
           <a href="index.html#intro-title">About Our Service</a
           ><a href="index.html#how">How It Works</a
           ><a href="index.html#verification">Verification Standards</a

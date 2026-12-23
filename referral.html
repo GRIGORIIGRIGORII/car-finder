@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Referral Terms | FindCars</title>
-    <link href="css/style.css?v=auto1" rel="stylesheet" />
-    <script defer="" src="js/site.js?v=auto1"></script>
+    <link href="css/style.css?v=drive3" rel="stylesheet" />
+    <script defer="" src="js/site.js?v=drive3"></script>
   </head>
   <body>
     <header>
@@ -13,7 +13,7 @@
         <a class="logo" href="index.html">FindCars</a>
         <nav id="links">
           <a href="index.html#how">How It Works</a
-          ><a href="index.html#intro-title">Car Search</a
+          ><a href="index.html#sample">Sample Report</a
           ><a href="index.html#verification">Verification Standards</a
           ><a href="pricing.html">Pricing &amp; Guarantee</a
           ><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a>
@@ -49,6 +49,28 @@
           their first qualifying paid order. One reward per eligible new
           customer.
         </p>
+        <div id="share" class="cancel">
+          <small>Link builder</small>
+          <h2>Share your referral link</h2>
+          <p>
+            Preview only. Code issuance, order tracking and payouts are not
+            connected yet. Use a sample code to try sharing.
+          </p>
+          <label
+            >Referral code<input
+              id="code"
+              maxlength="64"
+              placeholder="Example: DRIVE20"
+              autocomplete="off"
+          /></label>
+          <label>Your link<input id="share-url" readonly /></label>
+          <div class="actions">
+            <button id="copy" type="button" class="btn">Copy link</button
+            ><button type="button" id="share-native" hidden>Share…</button>
+          </div>
+          <p role="status" id="copy-status"></p>
+          <div class="channels" hidden></div>
+        </div>
         <h2>How it works</h2>
         <p>
           Once you receive your personal code or link, share it with someone who
@@ -70,6 +92,14 @@
         </p>
       </article>
     </main>
+    <aside class="dock" hidden>
+      <div>
+        <strong>$299</strong> · 30 days<br /><a href="pricing.html#guarantee"
+          >Refund guarantee</a
+        >
+      </div>
+      <a class="btn" href="request-car.html">Start My Search →</a>
+    </aside>
     <footer>
       <div>
         <a class="logo" href="index.html">FindCars</a>
@@ -79,6 +109,7 @@
           >
         </p>
         <div class="resources">
+          <a href="index.html#compare">Time Calculator</a>
           <a href="index.html#intro-title">About Our Service</a
           ><a href="index.html#how">How It Works</a
           ><a href="index.html#verification">Verification Standards</a

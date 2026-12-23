@@ -729,8 +729,12 @@ dd {
 
 @media (min-width: 1261px) {
   .hero.intro {
-    background-size: 100% 100%, cover;
-    background-position: center, right center;
+    background-size:
+      100% 100%,
+      cover;
+    background-position:
+      center,
+      right center;
   }
 }
 
@@ -740,4 +744,373 @@ dd {
   font-size: clamp(15px, 1.45vw, 20px);
   line-height: 1.4;
   text-wrap: balance;
+}
+.wrap {
+  width: min(90%, 1160px);
+  margin: auto;
+}
+.feature,
+.outro,
+.promise {
+  padding: clamp(44px, 6vw, 84px) 0;
+}
+.wrap h2 {
+  font-size: clamp(32px, 3.6vw, 50px);
+  letter-spacing: -0.05em;
+  line-height: 1.07;
+  text-align: left;
+  margin: 15px 0 20px;
+  font-weight: 850;
+}
+.promise,
+.estimate,
+.outro {
+  background: #0b1626;
+  color: white;
+}
+.promise {
+  background: linear-gradient(115deg, #142d4d, #0b1626);
+  border-top: 1px solid #ffffff26;
+}
+.promise .wrap {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  max-width: 980px;
+}
+.promise svg {
+  width: 14%;
+  height: auto;
+  flex: none;
+}
+.promise em,
+.estimate output,
+.outro small,
+.promise small {
+  color: #ff923e;
+}
+.promise p,
+.estimate p,
+.outro p {
+  color: #dae6f6;
+}
+.promise a,
+.sample-foot a,
+.invite a,
+.cancel a {
+  font-weight: 750;
+}
+.brief {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.disclaimer {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.vehicles,
+.split,
+.pair {
+  display: grid;
+  gap: 20px;
+}
+.vehicles {
+  margin: 30px 0;
+  align-items: start;
+}
+.vehicle,
+.estimate,
+.cancel,
+.invite,
+#car-form {
+  border-radius: 20px;
+  box-shadow: 0 12px 36px #1732500e;
+  border: 1px solid #dae4ef;
+  min-width: 0;
+}
+.vehicle {
+  overflow: hidden;
+}
+.photo,
+.outro:before {
+  background: url(../search.webp) 0 0/204% 204% no-repeat;
+  aspect-ratio: 1.5;
+}
+.photo2 {
+  background-position: right top;
+}
+.photo3 {
+  background-position: left bottom;
+}
+.photo strong {
+  display: inline-block;
+  background: #0b1626eb;
+  color: white;
+  margin: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.spec {
+  padding: clamp(16px, 1.7vw, 24px);
+}
+.spec h3 {
+  font-size: clamp(19px, 1.65vw, 24px);
+  letter-spacing: -0.04em;
+  margin: 0;
+  line-height: 1.2;
+}
+.spec p {
+  margin: 6px 0 14px;
+}
+.amount {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+.checked {
+  color: #076555;
+  background: #e4f8f1;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.spec details {
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid #dae4ef;
+  box-shadow: none;
+  border-radius: 0;
+  font-size: 15px;
+}
+.spec summary {
+  color: #a94700;
+  font-weight: 750;
+}
+.sample-foot,
+.actions,
+.channels {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sample-foot {
+  justify-content: space-between;
+}
+.sample-foot p {
+  max-width: 660px;
+}
+.compare {
+  background: #f2f6fb;
+}
+.split {
+  align-items: center;
+  gap: 36px;
+}
+.split > * {
+  min-width: 0;
+}
+.compare table {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  width: 100%;
+  font-size: clamp(13px, 1.25vw, 16px);
+}
+.compare :is(td, th) {
+  padding: 15px 2%;
+  text-align: center;
+}
+.compare th:first-child {
+  text-align: left;
+  width: 45%;
+}
+.compare td:last-child {
+  background: #fff2e5;
+  color: #924000;
+  font-weight: 750;
+}
+.estimate,
+.cancel,
+.invite,
+#car-form {
+  padding: clamp(18px, 3vw, 38px);
+}
+.estimate h2 {
+  font-size: 32px;
+}
+.estimate strong {
+  float: right;
+  color: white;
+}
+.estimate input {
+  color: #102540;
+}
+.estimate output {
+  display: block;
+  border-top: 1px solid #ffffff44;
+  padding-top: 12px;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 800;
+}
+.pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+  font-size: 14px;
+}
+.cancel,
+.invite {
+  background: #fff5ea;
+  margin: 36px 0;
+  border-color: #ffd2a8;
+  border-left: 5px solid #ff8126;
+}
+.invite {
+  background: #edf5ff;
+  border-color: #c0d8f5;
+  border-left-color: #1f3a5f;
+}
+article :is(.cancel, .invite) h2:not(:first-child) {
+  margin: 12px 0;
+}
+.outro {
+  position: relative;
+  overflow: hidden;
+  background: #0b1626;
+}
+.outro:before {
+  content: "";
+  position: absolute;
+  width: 68%;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background-position: right bottom;
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+.outro .wrap {
+  position: relative;
+}
+.outro h2 {
+  font-size: clamp(38px, 5vw, 68px);
+  font-style: italic;
+}
+.outro p {
+  font-weight: 600;
+}
+.dock {
+  display: none;
+}
+.step {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.step legend {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+#progress-label {
+  font-weight: 750;
+}
+progress {
+  width: 100%;
+  accent-color: #ff8126;
+}
+#car-form {
+  scroll-margin-top: 15px;
+}
+.actions {
+  margin: 20px 0;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.actions .btn {
+  margin-left: auto;
+}
+#share label {
+  display: block;
+  margin-top: 16px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+dd {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+  .vehicles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .split {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .vehicle {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+  }
+  .outro:before {
+    width: 90%;
+    right: -22%;
+  }
+}
+@media (max-width: 699px) {
+  .promise .wrap {
+    display: block;
+  }
+  .promise svg {
+    width: 60px;
+    margin-bottom: 14px;
+  }
+  .outro {
+    padding-bottom: 64vw;
+  }
+  .outro:before {
+    width: 100%;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    mask-image: linear-gradient(transparent, #000 38%);
+  }
+  .dock {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    background: #0b1626f7;
+    color: white;
+    border-top: 1px solid #ffffff30;
+    padding: 10px 4% calc(10px + env(safe-area-inset-bottom));
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .dock strong {
+    font-size: 18px;
+  }
+  .dock .btn,
+  .actions .btn {
+    font-size: 14px;
+    padding: 13px 12px;
+  }
+  body:has(input:focus, textarea:focus, select:focus) .dock {
+    display: none;
+  }
+  .dock + footer {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: 90px;
+  }
 }

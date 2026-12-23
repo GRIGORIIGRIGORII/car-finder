@@ -48,7 +48,7 @@ if (form) {
   form.onsubmit = async (event) => {
     event.preventDefault();
     const paid = form.elements.Service.value !== "Contact";
-    const status = form.querySelector("[role=status]");
+    const status = form.querySelector("p[role=status]");
     if (
       !endpoint.startsWith("https://") ||
       (paid && !payment.startsWith("https://"))
@@ -57,7 +57,7 @@ if (form) {
         "This form is not connected yet. Nothing was sent or charged.";
       return;
     }
-    const button = form.querySelector("button");
+    const button = form.querySelector("button[type=submit],button:not([type])");
     button.disabled = true;
     status.textContent = "Sending…";
     try {
@@ -104,41 +104,190 @@ if (film) {
   });
 }
 
-// Keep the review local. Changing any search detail requires a fresh review.
-const review = document.getElementById("review");
-if (review) {
-  const confirmation = document.getElementById("confirm");
-  const submit = form.querySelector("button:not(#review)");
-  function editRequest() {
-    review.hidden = false;
-    confirmation.hidden = submit.hidden = true;
-    for (const box of confirmation.querySelectorAll("input")) {
-      box.disabled = true;
+const byId = (id) => document.getElementById(id);
+if (byId("car-form")) {
+  const lineup = new Map(
+    Object.entries({
+      Toyota: [
+        "Grand Highlander",
+        "Highlander",
+        "RAV4",
+        "Camry",
+        "Corolla",
+        "Tacoma",
+        "Tundra",
+        "Prius",
+        "Sienna",
+        "4Runner",
+      ],
+      Honda: ["Pilot", "CR-V", "Accord", "Civic", "Odyssey", "HR-V"],
+      Mazda: ["CX-9", "CX-90", "CX-5", "CX-50", "Mazda3"],
+      Ford: ["F-150", "Escape", "Explorer", "Mustang", "Bronco"],
+      Chevrolet: ["Silverado", "Tahoe", "Equinox", "Suburban"],
+      Nissan: ["Altima", "Rogue", "Pathfinder", "Sentra"],
+      Tesla: ["Model 3", "Model Y", "Model S", "Model X"],
+      Kia: ["Sportage", "Telluride", "Sorento"],
+      Hyundai: ["Tucson", "Santa Fe", "Elantra"],
+      Subaru: ["Outback", "Forester", "Crosstrek"],
+      Jeep: ["Wrangler", "Grand Cherokee", "Compass"],
+      Lexus: ["RX", "NX", "GX"],
+      BMW: ["X3", "X5", "3 Series"],
+    }),
+  );
+  const make = form.elements.Make;
+  const options = (id, values) =>
+    byId(id).replaceChildren(...values.map((v) => new Option(v, v)));
+  options("makes", [...lineup.keys()].sort());
+  function models() {
+    const brand = [...lineup.keys()].find(
+      (k) => k.toLowerCase() === make.value.trim().toLowerCase(),
+    );
+    options("models", lineup.get(brand) || []);
+  }
+  models();
+  make.oninput = () => {
+    form.elements.Model.value = "";
+    models();
+  };
+  const steps = [...form.querySelectorAll(".step")];
+  const submit = form.querySelector("[type=submit]");
+  const confirmPanel = byId("confirm");
+  let current = 0;
+  function show(i, focus = true) {
+    current = i;
+    const final = i === steps.length;
+    steps.forEach((s, j) => (s.hidden = i !== j));
+    byId("meter").hidden = final;
+    byId("progress-label").textContent =
+      "Step " + (i + 1) + " of " + steps.length;
+    form.querySelector("progress").value = i + 1;
+    byId("back").hidden = i === 0;
+    byId("next").hidden = i >= steps.length - 1;
+    byId("review").hidden = i !== steps.length - 1;
+    confirmPanel.hidden = submit.hidden = !final;
+    for (const box of confirmPanel.querySelectorAll("input")) {
       box.checked = false;
+      box.disabled = !final;
+    }
+    form.querySelector("p[role=status]").textContent = "";
+    if (focus) {
+      const target = final ? confirmPanel.querySelector("h2") : byId("meter");
+      target.focus({ preventScroll: true });
+      form.scrollIntoView({ block: "start" });
     }
   }
-  editRequest();
-  form.addEventListener("input", (event) => {
-    if (!confirmation.contains(event.target)) editRequest();
-  });
-  review.onclick = () => {
-    if (!form.reportValidity()) return;
-    const list = confirmation.querySelector("dl");
-    list.replaceChildren();
-    for (const field of form.querySelectorAll(
-      ".fields input, select, textarea",
-    )) {
-      if (!field.value.trim()) continue;
-      const term = document.createElement("dt");
-      const description = document.createElement("dd");
-      term.textContent = field.name;
-      description.textContent = field.value;
-      list.append(term, description);
+  function advance() {
+    for (const field of steps[current].elements)
+      if (!field.reportValidity()) return;
+    if (current === steps.length - 1) {
+      const list = confirmPanel.querySelector("dl");
+      list.replaceChildren();
+      for (const [key, value] of new FormData(form)) {
+        if (!String(value).trim()) continue;
+        const term = document.createElement("dt"),
+          detail = document.createElement("dd");
+        term.textContent = key;
+        detail.textContent = value;
+        list.append(term, detail);
+      }
     }
-    review.hidden = true;
-    confirmation.hidden = submit.hidden = false;
-    for (const box of confirmation.querySelectorAll("input"))
-      box.disabled = false;
-    confirmation.querySelector("h2").focus();
+    show(current + 1);
+  }
+  byId("next").onclick = byId("review").onclick = advance;
+  byId("back").onclick = () => show(current - 1);
+  form.addEventListener("keydown", (e) => {
+    if (
+      current < steps.length &&
+      e.key === "Enter" &&
+      e.target.matches("input") &&
+      !e.isComposing
+    ) {
+      e.preventDefault();
+      advance();
+    }
+  });
+  show(0, false);
+}
+if (byId("hours")) {
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
+  });
+  function calculate() {
+    const hours = byId("hours").valueAsNumber,
+      rate = byId("rate").valueAsNumber;
+    const value = Math.round(hours * rate * 100) / 100;
+    const valid = hours >= 0 && rate >= 0 && Number.isFinite(value);
+    byId("time-value").textContent = valid ? money.format(value) : "—";
+    byId("difference").textContent = !valid
+      ? "Enter two nonnegative numbers."
+      : value === 299
+        ? "Equal to the fee"
+        : money.format(Math.abs(value - 299)) +
+          (value > 299 ? " above" : " below") +
+          " the fee";
+  }
+  byId("hours").oninput = byId("rate").oninput = calculate;
+  calculate();
+}
+const code = byId("code");
+if (code) {
+  const link = byId("share-url"),
+    copy = byId("copy"),
+    share = byId("share-native"),
+    status = byId("copy-status"),
+    channels = document.querySelector(".channels");
+  const invite =
+    "FindCars searches used car listings and calls sellers for you. I may earn $20 if you order through my link.";
+  share.hidden = !navigator.share;
+  code.oninput = () => {
+    const url = new URL("index.html", location.href);
+    url.searchParams.set("ref", code.value.trim());
+    link.value = code.value.trim() ? url.href : "";
+    status.textContent = "";
+    copy.disabled = share.disabled = channels.hidden = !link.value;
+    const message = encodeURIComponent(invite + " " + link.value);
+    channels.replaceChildren();
+    for (const [label, href] of Object.entries({
+      Email: "mailto:?subject=FindCars&body=" + message,
+      WhatsApp: "https://wa.me/?text=" + message,
+      Telegram:
+        "https://t.me/share/url?url=" +
+        encodeURIComponent(link.value) +
+        "&text=" +
+        encodeURIComponent(invite),
+    })) {
+      const a = document.createElement("a");
+      a.textContent = label;
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      channels.append(a);
+    }
+  };
+  code.oninput();
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link.value);
+      status.textContent = "Link copied. Let friends know you may earn $20.";
+    } catch {
+      link.focus();
+      link.select();
+      status.textContent = "Copy the selected link.";
+    }
+  };
+  share.onclick = async () => {
+    try {
+      await navigator.share({ text: invite, url: link.value });
+    } catch (error) {
+      if (error.name !== "AbortError")
+        status.textContent = "Please use Copy link.";
+    }
   };
 }
+const dock = document.querySelector(".dock");
+if (dock)
+  new IntersectionObserver(
+    ([entry]) => (dock.hidden = entry.isIntersecting),
+  ).observe(document.querySelector("header"));
