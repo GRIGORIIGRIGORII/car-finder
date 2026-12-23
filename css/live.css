@@ -171,7 +171,7 @@
 .gallery button:first-of-type {
   left: 8px;
 }
-.gallery button:last-of-type {
+.gallery button:nth-of-type(2) {
   right: 8px;
 }
 .gallery button:hover {
@@ -614,4 +614,25 @@ a.arrow:hover:after {
   #preview .paints {
     margin: 0;
   }
+}
+
+#toyota {
+  grid-template-columns: 1fr;
+  scroll-margin-top: 12vh;
+}
+.gallery .slideshow-control {
+  top: 12px;
+  right: 12px;
+  transform: none;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 0;
+}
+@media (min-width: 900px) {
+  #toyota .vehicle {
+    display: grid;
+    grid-template-columns: 54% 1fr;
+    align-items: center;
+  }
+  #toyota .spec { padding: 30px; }
 }

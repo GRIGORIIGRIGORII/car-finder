@@ -86,6 +86,7 @@
         x,
         y;
       function move(delta) {
+        updatePlayback();
         slide = (slide + delta + 4) % 4;
         photo.style.backgroundImage = slide
           ? 'url("media/live/cabin-' + (3 * i + slide - 1) + '.webp")'
@@ -113,6 +114,28 @@
         if (Math.abs(dx) > Math.max(40, Math.abs(end.clientY - y)))
           move(dx < 0 ? 1 : -1);
       };
+      const toggle = button("Pause slideshow", "Ⅱ");
+      toggle.className = "slideshow-control";
+      box.append(toggle);
+      let timer, visible = false, paused = quiet.matches;
+      function updatePlayback() {
+        clearTimeout(timer);
+        toggle.textContent = paused ? "▶︎" : "Ⅱ";
+        toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+        label.setAttribute("aria-live", paused ? "polite" : "off");
+        if (visible && !paused && !document.hidden) {
+          timer = setTimeout(() => move(1), 2000);
+        }
+      }
+      toggle.onclick = () => {
+        paused = !paused;
+        updatePlayback();
+      };
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        updatePlayback();
+      }).observe(box);
+      document.addEventListener("visibilitychange", updatePlayback);
       move(0);
     });
     const city = one("#city"),
