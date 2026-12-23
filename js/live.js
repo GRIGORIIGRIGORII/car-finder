@@ -37,6 +37,7 @@
     for (const el of many(".stats strong")) {
       const target = parseInt(el.textContent.replace(/\D/g, "")),
         template = el.textContent;
+      if (!Number.isFinite(target)) continue;
       enter(el, () => {
         const start = performance.now();
         function frame(now) {

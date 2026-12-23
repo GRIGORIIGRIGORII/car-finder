@@ -49,7 +49,7 @@ for j in range(3):
  for k in range(5):tone(sound_time(8.56+j*.55+k*.085),60+k,.053,.046,2)
 for t in [4.8,5.15,16.58,16.92,17.95,18.29]:
  for n in [76,81]:tone(sound_time(t),n,.29,.076,3)
-for t in [7.24,11.56,19.95,20.36,20.77,25.95,26.38,26.81,39.6,42.4]:
+for t in [7.24,11.56,19.95,20.36,20.77,26.2,27.05,27.9,39.6,42.4]:
  tone(sound_time(t),83,.48,.091,3);tone(sound_time(t+.127),90,.61,.071,3)
 for j,n in enumerate([67,71,74,78]):tone(sound_time(31.91+j*.57),n,.64,.12)
 for j,n in enumerate([62,69,74,78,81,86]):tone(sound_time(43+j*.115),n,1.55,.091,3)

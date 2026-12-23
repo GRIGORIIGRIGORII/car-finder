@@ -195,7 +195,7 @@ names=['SUV','Sedan','Pickup']
 def opening():
  city(True)
  rect(0,0,W,H,'91E5F4FF')
- title(['Searching for a','used car?'] if P else 'Searching for a used car?',104 if P else 61,60 if P else 55)
+ title(['Tired of searching for a','used car?'] if P else 'Tired of searching for a used car?',104 if P else 61,60 if P else 55)
  y=H*(.49 if P else .546);k=.78 if P else 1.035
  for i in range(3):
   x=M+(i-1)*W*.31
@@ -226,7 +226,7 @@ def opening():
 def request():
  city(True)
  rect(0,0,W,H,'9BEAF7FF')
- title('Tell us about your ideal car.',110 if P else 66,53)
+ title('Tell us what you need.',110 if P else 66,53)
  person(0, M if P else 280,365 if P else 350,1.12 if P else 1.42,'yes')
  if not P:
   rect(0,676,W,60,D);laptop(262,677,1.57)
@@ -240,7 +240,7 @@ def request():
   y=13+51*j;rect(-270,y-22,540,44,L,9);txt(label,-250,y,20,D,170,0,True)
   txt(val[:int(len(val)*ease(8.55+j*.55,.52))],-29,y,21,N,272,0,True)
  rect(-267,161,534,80,G if t>11.45 else O,16)
- txt('Payment received' if t>11.45 else 'One personalized search. $299.',0,200,32,F if t>11.45 else N,530)
+ txt('Payment received' if t>11.45 else 'One payment. $299.',0,200,32,F if t>11.45 else N,530)
  if t<11.58:
   f=ease(8.3,2.4);pointer(-176+285*f,-91+280*f,1-.2*(sin(t*12)**2))
  else:tick(232,200,25*pop(11.45))
@@ -248,8 +248,8 @@ def request():
 def office():
  city(True)
  phase=0 if t<16.4 else 1 if t<19.8 else 2
- pill(M,76 if P else 50,'FINDCARS   /   TEAM',N,300)
- title(['We search.','We call.','We verify listing details.'][phase],168 if P else 123,70 if P else 58)
+ pill(M,76 if P else 50,'30 DAYS OF SEARCH',N,300)
+ title(['We search.','We call sellers.','We verify listing details.'][phase],168 if P else 123,70 if P else 58)
  # Team and moving work queue
  y=375 if P else 344
  for j in range(2):
@@ -280,13 +280,13 @@ def office():
     h=5+19*abs(sin(t*12+i+a*.8));rect(148+10*a,-h/2,6,h,G,3)
   else:oval(176,-7,17,17,B,5);path(B,6,(190,7),(203,20))
   end()
- if phase==2:txt('3 verified car listings per search',0,202,21,A)
+ if phase==2:txt('We keep searching for 30 days.',0,202,21,A)
  else:
   rect(-224,194,448,9,D,5);rect(-224,194,448*ease([13,16.4][phase],3.3),9,O,5)
  end();end()
 def results():
  city();rect(0,0,W,217 if P else 138,'E3F5FAFF')
- title(['3 verified car listings','in 30 days.'] if P else '3 verified car listings in 30 days.',82 if P else 63,55)
+ title(['Matches as we verify them.','No listing limit.'] if P else 'Get each verified match. No listing limit.',82 if P else 63,55)
  for i in range(3):
   x=M+(i-1)*W*.306;y=(553 if P else 363)-ease(25,1)*(142 if P else 78)
   k=(.77 if P else 1.05)
@@ -312,15 +312,16 @@ def results():
    txt(names[i],0,-139,24,F)
    for j in range(3):
     a=-73+j*88;sel=27.1+j*.65+i*.16
+    if t<26.2+j*.85+i*.1:continue
     put(0,a,1+.07*exp(-((t-sel)/.28)**2))
     rect(-119,-40,238,80,F,11);photo(i,-113,-33,72,66,j)
-    txt('Seller',15,-15,16,N,102);txt('555-01%d%d'%(i,j),23,12,15,D,116)
-    tick(92,-12,17*pop(26.2+j*.27+i*.21))
+    txt(['Day 2','Day 9','Day 18'][j],15,-15,18,N,102);txt('Verified',18,12,15,G,116)
+    tick(92,-12,17*pop(26.2+j*.85+i*.1))
     if t>sel and t<sel+.65:rect(-119,-40,238,80,O,11,5)
     end()
    end()
   if t>28:
-   put(M,1089 if P else 675,pop(28));pill(0,0,'Save time. You choose.',N,336);end()
+   put(M,1089 if P else 675,pop(28));pill(0,0,'The search continues.',N,336);end()
 def guarantee():
  grad(0,H,'10213D','1D4167')
  for j in range(6):oval(M,H*.53,240+j*120+t*3,240+j*120+t*3,'122ECFFF',2)
@@ -329,15 +330,15 @@ def guarantee():
  path(N,0,(0,-72),(69,-48),(66,19,57,51,0,81),(-57,51,-66,19,-69,-48))
  path(A,13,(-32,0),(-6,27),(37,-23));end()
  txt('Money-Back Guarantee',M,310 if P else 186,54,F,W-64,1)
- txt('Fewer than 3 qualifying listings after 30 days?',M,387 if P else 252,31,F,W-48)
- txt('We automatically refund your full fee.',M,450 if P else 306,33,Y,W-48)
+ txt('At least 3 qualifying listings in 30 days',M,387 if P else 252,31,F,W-48)
+ txt('or your $299 back automatically.',M,450 if P else 306,33,Y,W-48)
  put(M,725 if P else 476,pop(31.8)*(1.68 if P else 1.25))
  panel(-126,-83,252,166,F)
  rect(-126,-83,252,60,O,17);rect(-126,-48,252,25,O)
  for a in [-84,84]:rect(a-5,-95,10,29,D,5)
  txt('30 days',0,-52,26)
  txt('$299',0,28,54,G);end()
- txt('One search. One 30-day deadline.',M,1000 if P else 655,32,F,W-60)
+ txt('Early cancellation terms apply.',M,1000 if P else 655,32,F,W-60)
 def finale():
  city();rect(0,0,W,H,'50FFFCED')
  y=726 if P else 399

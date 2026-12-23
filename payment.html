@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'"
+    />
     <title>Payment preview | FindCars</title>
     <link rel="stylesheet" href="css/style.css?v=drive4" />
     <link rel="stylesheet" href="css/payment.css" />
@@ -21,12 +24,19 @@
       <aside>
         <small>Order summary</small>
         <h1>Used car listing<br /><em>search &amp; verification</em></h1>
-        <p>We’ll compare listings, call sellers and verify price and availability against your requirements.</p>
+        <p>
+          30 days of monitoring and seller calls. We send each verified match as
+          we find it, with no listing limit.
+        </p>
         <div class="total">One-time fee <strong>$299 USD</strong></div>
         <div class="promise-note">
           <img src="shield.svg" width="40" height="45" alt="" />
-          <div><strong>100% money-back guarantee</strong>
-            <p>3 qualifying listings in 30 days or an automatic $299 refund.</p>
+          <div>
+            <strong>100% money-back guarantee</strong>
+            <p>
+              At least 3 qualifying listings over the full 30 days or an
+              automatic $299 refund.
+            </p>
             <a href="pricing.html#guarantee">Read the guarantee →</a>
           </div>
         </div>
@@ -34,25 +44,64 @@
       <section>
         <small>Demo only</small>
         <h2>Payment details</h2>
-        <p class="warning">Use only the sample details shown below. Never enter real card information. No order will be placed or payment taken.</p>
+        <p>
+          Cancel before your first qualifying listing for a full refund.
+          Voluntary early cancellation after that ends the guarantee without a
+          refund, subject to applicable law.
+          <a href="pricing.html#cancellation">Cancellation terms</a>
+        </p>
+        <p class="warning">
+          Use only the sample details shown below. Never enter real card
+          information. No order will be placed or payment taken.
+        </p>
         <div id="fields">
           <button id="fill" type="button">Fill in sample details ↓</button>
-          <label>Name on card<input placeholder="Alex Morgan" autocomplete="off" /></label>
-          <label>Card number<input placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="off" /></label>
+          <label
+            >Name on card<input placeholder="Alex Morgan" autocomplete="off"
+          /></label>
+          <label
+            >Card number<input
+              placeholder="4242 4242 4242 4242"
+              inputmode="numeric"
+              autocomplete="off"
+          /></label>
           <div class="pair">
-            <label>Expiration (MM/YY)<input placeholder="12/34" inputmode="numeric" autocomplete="off" /></label>
-            <label>Security code<input placeholder="123" inputmode="numeric" autocomplete="off" /></label>
+            <label
+              >Expiration (MM/YY)<input
+                placeholder="12/34"
+                inputmode="numeric"
+                autocomplete="off"
+            /></label>
+            <label
+              >Security code<input
+                placeholder="123"
+                inputmode="numeric"
+                autocomplete="off"
+            /></label>
           </div>
-          <label>Billing ZIP code<input placeholder="10001" inputmode="numeric" autocomplete="off" /></label>
+          <label
+            >Billing ZIP code<input
+              placeholder="10001"
+              inputmode="numeric"
+              autocomplete="off"
+          /></label>
           <p id="error" role="alert"></p>
-          <button class="btn" id="simulate" type="button">Simulate $299 payment →</button>
+          <button class="btn" id="simulate" type="button">
+            Simulate $299 payment →
+          </button>
         </div>
         <div id="done" hidden>
           <h3 tabindex="-1">✓ Demo complete</h3>
-          <p>No money was charged. Your request wasn’t sent and no search has started.</p>
+          <p>
+            No money was charged. Your request wasn’t sent and no search has
+            started.
+          </p>
           <button id="reset" type="button">Try again</button>
         </div>
-        <p class="note">Payment is due only after FindCars accepts your request. Live payments are currently unavailable.</p>
+        <p class="note">
+          Payment is due only after FindCars accepts your request. Live payments
+          are currently unavailable.
+        </p>
       </section>
     </main>
   </body>

@@ -636,3 +636,25 @@ a.arrow:hover:after {
   }
   #toyota .spec { padding: 30px; }
 }
+
+.ongoing {
+  border-left: 5px solid #ff8126;
+  padding: clamp(18px, 3vw, 36px);
+  margin-bottom: clamp(36px, 5vw, 68px);
+  background: linear-gradient(110deg, #fff4e9, #fffaf4);
+  border-radius: 0 18px 18px 0;
+}
+.ongoing p {
+  max-width: 78ch;
+  margin-bottom: 0;
+}
+.ongoing small {
+  letter-spacing: .1em;
+}
+.outro h2 {
+  font-size: clamp(30px, 4vw, 58px);
+}
+.stats strong[aria-hidden] {
+  font-family: system-ui, sans-serif;
+  color: #b24b00;
+}
