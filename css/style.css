@@ -783,20 +783,52 @@ dd {
   border-top: 1px solid #ffffff26;
 }
 .promise .wrap {
+  max-width: 980px;
+}
+.promise {
+  scroll-margin-top: 84px;
+}
+.guarantee-heading {
   display: flex;
   align-items: center;
   gap: 5%;
-  max-width: 980px;
+  margin-bottom: 24px;
 }
-.promise svg {
-  width: 14%;
+.guarantee-heading svg {
   height: auto;
+  width: 27%;
+  max-width: 156px;
   flex: none;
+  filter: drop-shadow(0 8px 10px #02091588);
+}
+.guarantee-heading h2 {
+  margin: 0;
+  font-size: min(8.4vw, 58px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.guarantee-heading strong {
+  display: block;
+  color: #ff963e;
+  font-size: 1.55em;
+  letter-spacing: -.065em;
+}
+.promise h3 {
+  margin: 0 0 16px;
+  color: white;
+  font-size: clamp(23px, 3vw, 38px);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+@media (min-width: 700px) {
+  .guarantee-heading h2 {
+    font-size: min(4.65vw, 51px);
+  }
 }
 .promise em,
 .estimate output,
-.outro small,
-.promise small {
+.outro small {
   color: #ff923e;
 }
 .promise p,
@@ -1074,13 +1106,6 @@ dd {
   }
 }
 @media (max-width: 699px) {
-  .promise .wrap {
-    display: block;
-  }
-  .promise svg {
-    width: 60px;
-    margin-bottom: 14px;
-  }
   .outro {
     padding-bottom: 64vw;
   }
