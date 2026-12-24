@@ -499,7 +499,6 @@ a.arrow:hover:after {
   .outro.arrive .road:after {
     animation: gleam 3s ease-in-out 0.6s infinite;
   }
-  .promise.arrive svg,
   .promise.arrive em,
   .refund-card.arrive em {
     animation: highlight 1.3s 0.9s;
@@ -650,4 +649,15 @@ a.arrow:hover:after {
 .stats strong[aria-hidden] {
   font-family: system-ui, sans-serif;
   color: #b24b00;
+}
+
+@keyframes crest-sweep {
+  0%, 100% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+  12%, 34% { opacity: 1; }
+  48%, 99% { transform: translateX(270px) skewX(-20deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .promise.arrive .crest-glint {
+    animation: crest-sweep 3s linear infinite;
+  }
 }
