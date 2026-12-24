@@ -1218,3 +1218,22 @@ a.refund-card em {
 a.refund-card:is(:hover, :focus-visible) {
   border-color: #ff923e;
 }
+
+.intro .explain,
+.intro .offer,
+.intro .offer + .fine {
+  font-size: clamp(16px, 1.35vw, 20px);
+}
+.intro .benefits {
+  container-type: inline-size;
+  max-width: none;
+}
+.intro .benefits li {
+  font-family: Arial, sans-serif;
+  font-size: min(4.4cqi, 20px);
+  letter-spacing: -0.025em;
+  padding-left: 1.35em;
+}
+.intro .benefits li::before {
+  font-size: 1.1em;
+}
