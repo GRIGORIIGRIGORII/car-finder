@@ -20,8 +20,10 @@ input:not([type=checkbox]),textarea{display:block;width:100%;border:1px solid #9
 .tile{padding:14px;border-radius:12px;background:#eef5fb}.tile strong{display:block;font-size:24px}
 .status{background:#d7f6ec;color:#075e50;border-radius:8px;padding:6px 12px;font-weight:bold}
 hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
-</style></head>
-<body><header><div><a href="/" style="text-decoration:none"><strong><b>///</b> FindCars</strong></a>
+</style>
+<link rel="stylesheet" href="/css/customer.css?v=1">
+<script defer src="/js/customer.js?v=1"></script></head>
+<body data-server {% if admin %}data-staff{% elif customer %}data-member{% endif %}><header><div><a href="/" style="text-decoration:none"><strong><b>///</b> FindCars</strong></a>
 {% if not login %}<a href="/desk/">Dashboard</a>
 <form action="/leave/" method="post">{% csrf_token %}<button class="secondary">Sign out</button></form>{% endif %}</div></header>
 <main><p>Sandbox · Sample data only · No real charges or payouts</p>
@@ -35,11 +37,14 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <label>Email address<input type="email" autocomplete="email" name="email" required></label><button>Send sign-in code</button></form>
 </section>
 {% elif order %}
-<section class="banner"><small>{{order.number}} · {{order.state|upper}}</small>
+<section class="fc-summary"><small>MY GARAGE / {{order.number}} · {{order.state|upper}}</small>
 <h1>{{order.criteria.Make|default:"Any make"}} {{order.criteria.Model}}</h1>
 <p>{{order.client}} · {{order.submitted}} UTC</p>
-{% if order.started %}<p>{{order.matches.count}} verified · {{order.days}} days left<br>Started {{order.started}} · Ends {{order.deadline}} UTC (exclusive)</p>{% endif %}
+<div class="fc-numbers"><div><strong>{{order.state}}</strong>Status</div><div><strong>{{order.days}}</strong>Days left</div><div><strong>{{order.matches.count}}</strong>Verified cars</div></div>
+{% if order.started %}<p>Started {{order.started}} · Ends {{order.deadline}} UTC (exclusive)</p>{% endif %}
 {% if admin and order.reward %}Referral · {{order.reward}} · {{order.referred_by}}{% endif %}</section>
+{% if not admin %}<section class="fc-support"><button data-help type="button">Message our team</button>
+<a href="/pricing.html#cancellation">Cancellation & refund terms →</a></section>{% endif %}
 <section><h2>Search details</h2>
 {% for k,v in order.criteria.items %}<div class="row"><strong>{{k}}</strong><span>{{v}}</span></div>{% endfor %}
 <hr>Agreements accepted · {{order.terms}}
@@ -54,7 +59,13 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <hr><h2>Deliver a verified listing</h2>
 <label>VIN<input name="vin" maxlength="17" required></label>
 <label>Listing URL<input type="url" name="url" required placeholder="https://"></label>
-<label>Vehicle, price, mileage, seller contact and call notes<textarea name="details" required rows="5"></textarea></label>
+<div class="grid">
+<label>Year, make and model<input name="vehicle" required maxlength="100"></label>
+<label>Asking price ($)<input name="price" type="number" min="0" required></label>
+<label>Mileage (mi)<input name="mileage" type="number" min="0" required></label>
+<label>City and state<input name="city" required maxlength="100"></label>
+<label>Seller type<input name="seller" maxlength="100"></label></div>
+<label>Seller contact and call notes<textarea name="details" required rows="5"></textarea></label>
 <label><input type="checkbox" name="verified" required> I checked the mandatory criteria and confirmed price and availability by phone.</label>
 <button name="action" value="Deliver">Publish to account & queue email →</button></form><form method="post" action="action/">{% csrf_token %}
 {% endif %}
@@ -67,9 +78,17 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <p>Check eligibility and duplicate accounts first. No funds will be transferred.</p>
 <button name="action" value="Record">Record $20 test payout</button>
 {% endif %}</form></section>
-<section><h2>Verified listings · {{order.matches.count}}</h2>
-{% for item in order.matches.all %}<hr>{{item.sent}} UTC · {{item.vin}}<p>{{item.details|linebreaksbr}}</p>
-<a href="{{item.url}}" rel="noopener noreferrer" target="_blank">View listing →</a>
+<section {% if not admin %}class="fc-garage"{% endif %}><h2>Verified listings · {{order.matches.count}}</h2>
+{% for item in order.matches.all reversed %}
+<div data-item="{{item.pk}}" data-saved="{{item.saved|yesno:'yes,no'}}"
+ data-vehicle="{{item.specs.vehicle|default:item.vin}}" data-price="{% if item.specs.price %}${{item.specs.price}}{% endif %}"
+ data-mileage="{% if item.specs.mileage %}{{item.specs.mileage}} mi{% endif %}"
+ data-city="{{item.specs.city}}" data-seller="{{item.specs.seller}}" data-day="{{item.sent}} UTC" data-details="{{item.details}}">
+<time>{{item.sent}} UTC · {{item.vin}}</time>
+{% if item.specs.vehicle %}<h3>{{item.specs.vehicle}}</h3>
+<p>${{item.specs.price}} · {{item.specs.mileage}} mi · {{item.specs.city}} · {{item.specs.seller}}</p>{% endif %}
+<p>{{item.details|linebreaksbr}}</p>
+<a href="{{item.url}}" rel="noopener noreferrer" target="_blank">View listing →</a></div>
 {% empty %}Verified matches will appear here as we find them.{% endfor %}</section>
 <section><h2>Activity</h2>{% for e in order.events.all %}<hr>{{e.created}} UTC · <strong>{{e.title}}</strong>
 {% if admin %} · Email {% if e.sent %}processed{% else %}queued ({{e.attempts}} attempts){% endif %}{% endif %}
@@ -78,7 +97,7 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <section class="banner"><small>FINDCARS / {% if admin %}OPERATIONS{% else %}MY ACCOUNT{% endif %}</small>
 <h1>{% if admin %}Search operations{% else %}My searches{% endif %}</h1>
 {% if admin %}<p>${{gross}} collected before pending refunds · ${{due}} referrals to review</p>
-<a href="/admin/">Support & email queue →</a>
+<button type="button" data-help>Client chat</button> <a href="/admin/">Support & email queue →</a>
 {% else %}<p>{{customer.email}}</p><div class="row"><a class="btn" href="/request-car.html">Start a search →</a><a href="/contact.html">Contact support</a></div>{% endif %}</section>
 {% if admin %}<article class="grid">{% for k,n in stats.items %}<div class="tile">{{k}}<strong>{{n}}</strong></div>{% endfor %}</article>
 {% for t in tickets %}<article><a href="/admin/desk/ticket/{{t.pk}}/change/">Support · {{t.client}}</a> {{t.message}}</article>{% endfor %}{% endif %}

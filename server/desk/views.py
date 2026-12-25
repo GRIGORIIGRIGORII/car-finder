@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.core.validators import validate_email, URLValidator
 from django.core.exceptions import ValidationError
-from django.http import HttpResponse, Http404, FileResponse
+from django.http import HttpResponse, Http404, FileResponse, JsonResponse
 from django.shortcuts import redirect, render, get_object_or_404
 from django.db import transaction
 from django.utils import timezone
@@ -15,7 +15,7 @@ from django.views.decorators.http import require_POST
 from django.utils.html import escape
 from django.utils.crypto import salted_hmac
 from django.contrib.auth import logout
-from .models import Order, Listing, Client, Ticket, Attempt
+from .models import Order, Listing, Client, Ticket, Attempt, ChatMessage
 from .service import paid, notify, end
 
 
@@ -235,8 +235,25 @@ def act(r, pk):
         if o.matches.filter(vin=vin).exists() or o.matches.filter(url=url).exists():
             messages.error(r, "Vehicle already delivered.")
         else:
-            Listing.objects.create(order=o, vin=vin, url=url, details=details)
-            notify(o, "New verified listing", f"{details}\nVIN {vin}\n{url}")
+            specs = {
+                k: r.POST.get(k, "").strip()[:100]
+                for k in ["vehicle", "price", "mileage", "city", "seller"]
+            }
+            Listing.objects.create(
+                order=o, vin=vin, url=url, details=details, specs=specs
+            )
+            summary = " · ".join(
+                v
+                for v in [
+                    specs["vehicle"],
+                    "$" + specs["price"] if specs["price"] else "",
+                    specs["mileage"] + " mi" if specs["mileage"] else "",
+                    specs["city"],
+                    specs["seller"],
+                ]
+                if v
+            )
+            notify(o, "New verified listing", f"{summary}\n{details}\nVIN {vin}\n{url}")
     elif a == "Stop" and o.state == "Active" and r.POST.get("confirm"):
         if str(o.matches.count()) != r.POST.get("count"):
             messages.error(r, "Listings changed. Review before stopping.")
@@ -387,10 +404,58 @@ def page(r, name="index"):
         "<head>", '<head><meta name="robots" content="noindex,nofollow">'
     )
     return HttpResponse(
-        html.replace(
-            '<nav id="links">', '<nav id="links"><a href="/desk/">My account</a>'
+        html.replace('href="account.html"', 'href="/desk/"').replace(
+            "<body>", "<body data-server>"
         )
     )
+
+
+@require_POST
+def favorite(r, pk):
+    c = client(r)
+    if not c or staff(r):
+        raise Http404
+    value = r.POST.get("value")
+    if value not in ("yes", "no"):
+        return HttpResponse(status=400)
+    if not Listing.objects.filter(pk=pk, order__client=c).update(saved=value == "yes"):
+        raise Http404
+    return JsonResponse({"saved": value})
+
+
+def chat(r, pk=None):
+    admin = staff(r)
+    c = client(r)
+    if admin:
+        if pk is None:
+            if r.method != "GET":
+                return HttpResponse(status=405)
+            from django.db.models import Max
+
+            threads = (
+                Client.objects.annotate(last=Max("chatmessage__id"))
+                .filter(last__isnull=False)
+                .order_by("-last")
+            )
+            return JsonResponse({"threads": list(threads.values("id", "email"))})
+        c = get_object_or_404(Client, pk=pk)
+    elif not c or pk is not None:
+        raise Http404
+    if r.method == "POST":
+        message = r.POST.get("message", "").strip()
+        if not 0 < len(message) <= 1500:
+            return HttpResponse(status=400)
+        if limit("message" + str(admin) + str(c.pk), 80):
+            return HttpResponse(status=429)
+        ChatMessage.objects.create(client=c, staff=admin, text=message)
+    elif r.method != "GET":
+        return HttpResponse(status=405)
+    rows = (
+        ChatMessage.objects.filter(client=c)
+        .order_by("-pk")
+        .values("id", "staff", "text")[:100]
+    )
+    return JsonResponse({"messages": list(rows)[::-1]})
 
 
 def asset(r, path):

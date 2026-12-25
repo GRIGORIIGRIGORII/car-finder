@@ -4,6 +4,9 @@ from desk import views as v
 from django.views.decorators.cache import never_cache
 
 urlpatterns = [
+    path("favorite/<int:pk>/", v.favorite),
+    path("chat/", never_cache(v.chat)),
+    path("chat/<int:pk>/", never_cache(v.chat)),
     path("admin/", admin.site.urls),
     path("login/", v.login),
     path("leave/", v.leave),

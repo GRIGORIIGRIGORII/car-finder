@@ -166,3 +166,35 @@ class Workflow(TestCase):
         send(29900)
         self.assertEqual(self.o.state, "Active")
         self.assertEqual(self.o.events.count(), 1)
+
+    def test_garage_owner(self):
+        self.start()
+        self.deliver(1)
+        item = self.o.matches.get()
+        url = f"/favorite/{item.pk}/"
+        self.assertEqual(self.client.post(url, {"value": "yes"}).status_code, 200)
+        self.assertContains(self.client.get(f"/desk/{self.o.pk}/"), 'data-saved="yes"')
+        session = self.client.session
+        session["client"] = self.ref.pk
+        session.save()
+        self.assertEqual(self.client.post(url, {"value": "no"}).status_code, 404)
+        item.refresh_from_db()
+        self.assertTrue(item.saved)
+
+    def test_chat_private(self):
+        thread = f"/chat/{self.c.pk}/"
+        self.assertEqual(Browser().get("/chat/").status_code, 404)
+        self.assertEqual(
+            self.client.post("/chat/", {"message": "Hello"}).status_code, 200
+        )
+        self.assertEqual(self.admin.get("/chat/").json()["threads"][0]["id"], self.c.pk)
+        self.admin.post(thread, {"message": "Welcome"})
+        self.assertEqual(
+            self.client.get("/chat/").json()["messages"][-1]["text"], "Welcome"
+        )
+        session = self.client.session
+        session["client"] = self.ref.pk
+        session.save()
+        self.assertEqual(self.client.get(thread).status_code, 404)
+        self.assertEqual(self.client.get("/chat/").json()["messages"], [])
+        self.assertEqual(self.client.post(thread, {"message": "Test"}).status_code, 404)

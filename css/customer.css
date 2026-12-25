@@ -1,0 +1,99 @@
+@media (min-width:1220px) {
+  header #links {gap:clamp(12px,1.2vw,21px);font-size:14px}
+}
+@media (max-width:1219px) {
+  header #links {max-height:75svh;overflow:auto}
+}
+.fc-trust,.fc-summary,.fc-price {
+  color:white;
+  background:radial-gradient(ellipse at top left,#1c405f,transparent 70%),#0b1626;
+}
+.fc-trust {padding:clamp(38px,6vw,82px) 0;scroll-margin-top:80px}
+.fc-trust .wrap {display:grid;grid-template-columns: 4fr 5fr;align-items:center;gap:5%}
+.fc-trust small,.fc-summary small {color:#ffac65}
+.fc-trust em,.fc-summary b {color:#ff942e}
+.fc-trust ul {list-style:none;padding:0;margin:22px 0}
+.fc-trust li {position:relative;padding:7px 0 7px 26px}
+.fc-trust li:before {content:'✓';color:#72e4ce;position:absolute;left:0;font-weight:900}
+.fc-screen {background:white;color:#162e4c;border-radius:22px;padding:clamp(18px,3vw,36px)}
+.fc-screen em,.fc-screen a {color:#a24508}
+.fc-screen a {font-weight:700}
+.fc-screen h2 {font-size:clamp(22px,2vw,32px);margin-top:0}
+.fc-screen li {display:grid;grid-template-columns:46% 1fr;gap:10px;padding:11px 0;border-top:1px solid #dce4ee;font-size:14px}
+.fc-screen li:before {display:none}
+.fc-screen strong {position:relative;display:flex;gap:12px;align-items:center;line-height:1.25}
+.fc-screen svg {width:25px;height:25px;flex:none;stroke:#234363;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fc-screen strong:after {content:'×';position:absolute;left:14px;top:calc(50% + 1px);background:#bc2234;color:white;border:2px solid white;border-radius:50%;width:14px;text-align:center;line-height:14px;font-size:14px}
+.fc-screen span {color:#425772;line-height:1.4}
+.fc-price,.fc-summary,.fc-garage,.fc-support {border-radius:20px;padding:clamp(18px,3vw,36px);margin:20px 0}
+.fc-price div {display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+.fc-price div strong {font:bold italic clamp(44px,6vw,68px)/1 system-ui;letter-spacing:-.06em;color:white}
+.fc-price div b {font:900 clamp(18px,2.2vw,26px)/1.2 system-ui;color:#ff9e4b}
+.fc-price p {color:#deebfb;margin:12px 0 0}
+.fc-price p strong {color:white}
+.fc-account {background:#eef4fa;padding-bottom:56px}
+.fc-account main {max-width:1000px}
+.fc-notice {font-size:14px;margin:20px 0}
+.fc-summary h1 {font-size:clamp(30px,5vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1.1;font-style:italic;margin:14px 0;color:white}
+.fc-numbers {display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 14px;gap:6px}
+.fc-numbers div {font-size:clamp(12px,2vw,16px);color:#d8e6ff}
+.fc-numbers strong {display:block;font-size:clamp(20px,4vw,36px);color:#79ead4}
+.fc-summary progress {width:100%;accent-color:#ff8624}
+.fc-garage,.fc-support {background:white;color:#152e4c;box-shadow:0 8px 32px #122e4a08}
+.fc-garage h2,.fc-support h2 {font-size:26px;margin-top:0}
+.fc-garage [data-item] {border-top:1px solid #d6e1eb;padding:18px 0;overflow-wrap:anywhere}
+.fc-garage h3 {margin:6px 0;color:#142e51;font-size:20px}
+.fc-garage time {color:#136559;font-weight:700;font-size:14px}
+.fc-garage p {margin:8px 0}
+.fc-garage button,.fc-support button,.fc-chat button,.fc-bubble {
+  border:0;background:#ff892b;color:#0a192c;border-radius:10px;cursor:pointer;padding:10px 14px;font:700 14px/1.4 system-ui
+}
+.fc-support button {display:block;margin-top:12px}
+.fc-garage label {display:inline-flex;align-items:center;gap:7px;margin:12px;font:600 15px system-ui}
+.fc-garage input[type=checkbox] {margin:0;width:18px;height:18px;accent-color:#172f51}
+.fc-garage button[aria-pressed=false],.fc-chat button[data-topic] {background:#edf4fb;color:#16375f}
+.fc-garage button:disabled {opacity:.6;cursor:auto}
+.fc-tools {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fc-matrix {display:grid;grid-template-columns:1fr 1fr;gap:0 2px;margin:12px 0}
+.fc-matrix div {min-width:0;padding:10px;background:#eef4fa;overflow-wrap:anywhere}
+.fc-matrix strong {display:block;font-size:13px;color:#516781}
+.fc-bubble {position:fixed;z-index:8;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));background:#0b1626;color:#ff943f;border:1px solid #ff943f;border-radius:32px;display:flex;align-items:center;gap:6px;box-shadow:0 5px 18px #05142a30}
+.fc-bubble svg {width:21px;height:21px}
+.fc-chat {position:fixed;inset:auto 14px 16px auto;width:min(385px,calc(100vw - 28px));max-width:none;max-height:85dvh;margin:0;padding:0;border:0;border-radius:18px;color:#142e4a;background:white;box-shadow:0 12px 64px #0003;font:15px/1.5 system-ui}
+.fc-chat::backdrop {background:#07132965}
+.fc-chat .fc-top {padding:18px;background:#0b1626;color:white;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.fc-chat .fc-top button {background:transparent;color:#ffa460;font-size:22px;padding:0 6px}
+.fc-chat .fc-body {padding:16px}
+.fc-chat button[data-topic] {margin:3px 4px 3px 0}
+.fc-chat p {font-size:14px;color:#354e69;margin:10px 0}
+.fc-chat textarea {display:block;width:100%;margin:10px 0;padding:10px;border-radius:10px;border:1px solid #879ab1;font:16px system-ui}
+.fc-log {overflow:auto;max-height:30dvh;overflow-wrap:anywhere}
+.fc-log p {border-radius:12px;padding:10px;background:#edf4fb}
+.fc-log .fc-mine {background:#fff0de;text-align:right}
+@media(max-width:850px) {
+  .fc-trust .wrap {grid-template-columns:100%;gap:25px}
+  .fc-bubble {padding:11px;right:8px}
+  .fc-bubble span {display:none}
+  body:has(.dock:not([hidden])) .fc-bubble {bottom:calc(85px + env(safe-area-inset-bottom))}
+  body:has(#car-form, #fields) .fc-bubble {top:46%;bottom:auto}
+  body:has(input:focus,textarea:focus,select:focus) .fc-bubble {visibility:hidden}
+}
+@media(max-width:480px) {
+  .fc-screen li {display:block}
+  .fc-screen span {display:block;margin:6px 0 0 37px}
+}
+.fc-summary p {color:#edf4ff}
+.fc-summary .fc-numbers div {overflow-wrap:anywhere}
+.fc-chat .fc-body {overflow-wrap:anywhere}
+.fc-chat a {color:#144e87}
+.fc-chat .fc-body button {max-width:100%;overflow-wrap:anywhere}
+.fc-chat .fc-body hr {margin:14px 0}
+.fc-chat .fc-body button+button {margin:3px}
+.fc-garage .fc-matrix:empty {display:none}
+.fc-garage .fc-matrix div {font-weight:600}
+.fc-garage [data-item] a {display:inline-block;margin-bottom:10px}
+.fc-account .fc-summary small {color:#ffad61}
+@media(max-width:600px) {
+  .fc-account header .btn {font-size:13px}
+  .fc-summary .fc-numbers {grid-template-columns:1.4fr 1fr 1fr}
+}

@@ -48,6 +48,8 @@ class Order(models.Model):
 
 
 class Listing(models.Model):
+    saved = models.BooleanField(default=False)
+    specs = models.JSONField(default=dict, blank=True)
     order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="matches")
     vin = models.CharField(max_length=17)
     url = models.URLField(max_length=1024)
@@ -82,3 +84,10 @@ class Ticket(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     reply = models.TextField(blank=True)
     resolved = models.BooleanField(default=False)
+
+
+class ChatMessage(models.Model):
+    client = models.ForeignKey(Client, on_delete=models.CASCADE)
+    text = models.CharField(max_length=1500)
+    staff = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
