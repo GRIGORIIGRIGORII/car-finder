@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/live.css?v=1">
     <script defer src="js/live.js?v=1"></script>
     <script defer="" src="js/site.js?v=live1"></script>
-    <link rel="stylesheet" href="css/customer.css?v=daily1" />
+    <link rel="stylesheet" href="css/customer.css?v=support1" />
   </head>
   <body>
     <header>
@@ -26,7 +26,7 @@
           ><a href="index.html#sample">Sample Listing</a
           ><a href="index.html#verification">Verification Standards</a
           ><a href="pricing.html">Pricing &amp; Guarantee</a
-          ><a href="faq.html">FAQ</a><a href="contact.html#email-support">Email Support</a>
+          ><a href="faq.html">FAQ</a><a href="mailto:support@findcarsusa.com">Email Support</a>
         </nav>
         <a class="btn" href="request-car.html">Start a Search</a
         ><button
@@ -56,10 +56,15 @@
           Questions about a listing, an active search, a refund or a referral?
           Contact our team.
         </p>
-        <p id="email-support" class="notice">
-          Support email and messaging are not available yet. This form is a
-          preview. Please don’t enter personal information.
-        </p>
+        <section id="email-support" class="support-box">
+          <small>FindCars Support</small>
+          <p><a href="mailto:support@findcarsusa.com">support@findcarsusa.com</a></p>
+          <button type="button" id="copy-email" hidden>Copy email address</button>
+          <span role="status" id="copy-result"></span>
+          <p>To cancel, email us from the address on your request. Include your full name and request number. Review the <a href="pricing.html#cancellation">cancellation terms</a> before sending.</p>
+          <a class="btn cancel-email" href="mailto:support@findcarsusa.com?subject=FindCars%20Cancellation%20Request&amp;body=Please%20cancel%20my%20FindCars%20search.%0D%0AFull%20name%3A%20%0D%0ARequest%20number%3A%20">Request Cancellation</a>
+        </section>
+        <script defer src="js/support.js"></script>
         <details>
           <summary>Company information</summary>
           <dl>
@@ -72,12 +77,13 @@
             <dt>Phone</dt>
             <dd>—</dd>
             <dt>Email</dt>
-            <dd>—</dd>
+            <dd><a href="mailto:support@findcarsusa.com">support@findcarsusa.com</a></dd>
             <dt>Website</dt>
-            <dd>—</dd>
+            <dd><a href="https://findcarsusa.com/">findcarsusa.com</a></dd>
           </dl>
         </details>
-        <h2>Send us a message</h2>
+        <h2>Contact form preview</h2>
+        <p class="notice">This demo form does not send messages. Use the email address above for support. Enter sample details only.</p>
         <form enctype="multipart/form-data" method="post">
           <input name="Service" type="hidden" value="Contact" />
           <p>* Required fields</p>
@@ -109,7 +115,7 @@
             </label>
           </div>
           <button class="btn">
-            Send Message
+            Preview Message
             <svg
               aria-hidden="true"
               fill="none"
@@ -165,6 +171,7 @@
           decisions. Service availability depends on location and applicable
           law.
         </p>
+        <p>Customer support · <a href="mailto:support@findcarsusa.com">support@findcarsusa.com</a></p>
         <p>© 2026 FindCars. All rights reserved.</p>
       </div>
     </footer>

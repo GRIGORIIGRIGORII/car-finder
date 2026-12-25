@@ -62,3 +62,26 @@ b.daily-rate {
 .stats b.daily-rate, article b.daily-rate { color: #a34606; }
 .total b.daily-rate { color: #ffa354; }
 .dock b.daily-rate { font-size: 12px; }
+
+a[href^="mailto:"] {overflow-wrap:anywhere}
+.support-box {
+  margin:24px 0;
+  padding:clamp(16px,4vw,30px);
+  background:linear-gradient(125deg,#183755,#0b1626);
+  border-radius:18px;
+  scroll-margin-top:100px;
+}
+.support-box small {color:#ffac65}
+.support-box p,.support-box p a {color:#edf5ff}
+.support-box p:first-of-type {font-size:clamp(17px,4.7vw,24px);font-weight:750;margin:12px 0}
+#copy-email {
+  background:transparent;
+  color:#ffaf66;
+  border:1px solid #ffaf66;
+  border-radius:8px;
+  font:600 15px system-ui;
+  padding:11px 14px;
+  cursor:pointer;
+}
+#copy-result {color:#77e1ce;font-size:14px}
+a.btn.cancel-email {font-size:16px;padding:13px 16px;max-width:100%;white-space:normal}

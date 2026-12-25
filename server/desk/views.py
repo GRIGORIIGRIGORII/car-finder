@@ -477,20 +477,9 @@ def page(r, name="index"):
         "<head>", '<head><meta name="robots" content="noindex,nofollow">'
     )
     if settings.SUPPORT_EMAIL:
-        html = html.replace(
-            "contact.html#email-support", "mailto:" + escape(settings.SUPPORT_EMAIL)
-        )
-        if name == "contact":
-            html = html.replace(
-                '<p class="notice">',
-                f'<p id="email-support"><a href="mailto:{escape(settings.SUPPORT_EMAIL)}">{escape(settings.SUPPORT_EMAIL)}</a></p><p class="notice">',
-                1,
-            )
-    elif name == "contact":
-        html = html.replace(
-            '<p class="notice">',
-            '<p id="email-support" class="notice">Email support is not connected yet. ',
-        )
+        html = html.replace("support@findcarsusa.com", escape(settings.SUPPORT_EMAIL))
+    if name == "contact":
+        html = html.replace("Preview Message", "Submit test message")
     return HttpResponse(html)
 
 
