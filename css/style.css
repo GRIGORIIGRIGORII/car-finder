@@ -519,43 +519,34 @@ nav a:hover {
   padding: 12px 0 28px;
   border-top: 1px solid #ffffff18;
 }
-.film-bar {
-  display: flex;
-  margin: 0 auto 14px;
-  width: min(92%, 1000px);
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.film-frame {
+  position: relative;
+  width: min(92%, 1000px, 124svh);
+  margin: auto;
+  border-radius: 18px;
+  box-shadow: 0 0 36px #56acff36, 0 12px 36px #030b1880;
+  outline: 1px solid #d9efff55;
+  outline-offset: -1px;
 }
-.film-bar h2 {
-  margin: 0;
-  text-align: left;
-  font-size: clamp(20px, 3vw, 36px);
-  font-style: italic;
-  font-weight: 900;
-}
-.film-bar em {
-  color: var(--fire);
+@media (orientation: portrait) {
+  .film-frame { width: min(88%, 47svh); }
 }
 #sound:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 108px;
-  min-height: 44px;
-  padding: 4px 10px;
-  border-block: 6px solid transparent;
-  border-radius: 22px;
-  background: #000 padding-box;
-  color: var(--fire);
-  white-space: nowrap;
-  font-size: 13px;
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 7px solid transparent;
+  border-radius: 50%;
+  background: #061020cf padding-box;
+  color: #ff923e;
 }
-#sound svg {
-  width: 17px;
-  height: 17px;
-}
+#sound svg { width: 18px; height: 18px; }
 #sound:hover {
   color: #ffb16e;
 }
@@ -565,25 +556,10 @@ nav a:hover {
 }
 #film {
   display: block;
-  margin: auto;
-  max-width: 92%;
-  width: auto;
+  width: 100%;
   height: auto;
-  max-height: 72vh;
-  max-height: calc(100svh - 200px);
-  border-radius: 16px;
-  box-shadow: 0 10px 32px #0004;
+  border-radius: inherit;
   background: #0b1422;
-}
-@media (min-width: 850px) {
-  #film {
-    max-width: min(92%, 1000px);
-  }
-}
-@media (max-height: 540px) {
-  #film {
-    max-height: 84svh;
-  }
 }
 .intro .tagline {
   font-size: min(4.1vw, 18px);
@@ -1245,25 +1221,18 @@ a.refund-card:is(:hover, :focus-visible) {
   text-align: center;
 }
 .film-pitch {
-  padding: clamp(12px, 2vw, 28px) 0;
-  margin-bottom: 16px;
-  border-bottom: 1px solid #ffffff24;
+  padding: clamp(10px, 1.5vw, 20px) 0 12px;
 }
 .film-pitch h2 {
   margin: 0;
-  font: italic 900 clamp(30px, 5vw, 56px)/1.04 system-ui, sans-serif;
+  font: italic 900 clamp(29px, 9vw, 62px)/1.04 system-ui, sans-serif;
   letter-spacing: -.055em;
   color: white;
 }
 .film-pitch em {
+  display: block;
   color: #ff8624;
   white-space: nowrap;
-}
-.film-pitch p {
-  margin: 10px 0 0;
-  color: #edf3ff;
-  font-size: clamp(16px, 1.6vw, 21px);
-  text-wrap: balance;
 }
 .film-perks {
   display: grid;
@@ -1300,7 +1269,6 @@ a.refund-card:is(:hover, :focus-visible) {
   stroke-linejoin: round;
 }
 @media (max-width: 799px) {
-  .film-pitch em { display: block; }
   .film-perks li {
     flex-direction: column;
     justify-content: flex-start;
@@ -1313,4 +1281,35 @@ a.refund-card:is(:hover, :focus-visible) {
 .film-perks b {
   white-space: nowrap;
   font-weight: inherit;
+}
+
+body:has(.showcase):not(.past-film) .fc-bubble {
+  display: none;
+}
+@keyframes film-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes film-glint {
+  0%, 50% { background-position: 100% center; }
+  100% { background-position: 0 center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-pitch h2 { animation: film-arrive .55s ease-out backwards; }
+  .film-pitch em {
+    width: fit-content;
+    margin: auto;
+    padding-inline: .1em;
+    background: linear-gradient(110deg, #ff8624 36%, #ffd097 50%, #ff8624 64%) 100% center / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: film-glint 4s ease-in-out infinite;
+  }
+  .film-perks.in-view li { animation: film-arrive .45s ease-out backwards; }
+  .film-perks li:nth-child(2) { animation-delay: .08s; }
+  .film-perks li:nth-child(3) { animation-delay: .16s; }
+  .film-perks li:nth-child(4) { animation-delay: .24s; }
+}
+
+@media (max-width: 380px) {
+  .showcase .service-name { font-size: 4.75vw; }
 }

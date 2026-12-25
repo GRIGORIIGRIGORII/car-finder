@@ -98,11 +98,27 @@ if (form) {
 
 const film = document.getElementById("film");
 if (film) {
+  const showcase = film.closest(".showcase");
+  const perks = showcase.querySelector(".film-perks");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("past-film", entry.boundingClientRect.bottom <= 0);
+    }).observe(film);
+    const reveal = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        perks.classList.add("in-view");
+        reveal.disconnect();
+      }
+    });
+    reveal.observe(perks);
+  } else {
+    document.body.classList.add("past-film");
+  }
   const sound = document.getElementById("sound");
   function updateSound() {
     const audible = !film.muted && film.volume > 0;
     sound.classList.toggle("playing-sound", audible);
-    sound.querySelector("b").textContent = audible ? "Sound off" : "Sound on";
+    sound.setAttribute("aria-label", audible ? "Mute video" : "Unmute video");
   }
   sound.hidden = false;
   updateSound();
