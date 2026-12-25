@@ -10,7 +10,7 @@ main {
   box-shadow: 0 14px 50px #132e5017;
 }
 aside, section { padding: clamp(20px, 4vw, 42px); min-width: 0; }
-aside { background: linear-gradient(135deg,#1b4e8f,#133e79); color: white; }
+aside { background: linear-gradient(135deg,#103886,#012169); color: white; }
 aside small, em { color: var(--brand-red); }
 aside p { color: #dae6f6; }
 h1, section h2 {

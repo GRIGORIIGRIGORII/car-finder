@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #133e79;
+  background: #012169;
 }
 .morning {
   position: absolute;
@@ -47,8 +47,8 @@
 .road:before {
   opacity: 0;
   background:
-    radial-gradient(ellipse 3.2% 2.3% at 75.2% 57%, #eff5ff, #ff2342cc 42%, transparent),
-    radial-gradient(ellipse 3.2% 2.3% at 85.5% 57%, #eff5ff, #ff2342cc 42%, transparent);
+    radial-gradient(ellipse 3.2% 2.3% at 75.2% 57%, #eff5ff, #e31837cc 42%, transparent),
+    radial-gradient(ellipse 3.2% 2.3% at 85.5% 57%, #eff5ff, #e31837cc 42%, transparent);
 }
 .road:before,
 .road:after {
@@ -99,7 +99,7 @@
 }
 .demo,
 .locations {
-  background: linear-gradient(125deg, #133e79, #1b4e8f);
+  background: linear-gradient(125deg, #012169, #103886);
   color: white;
 }
 .demo {
@@ -155,7 +155,7 @@
 .gallery {
   position: relative;
   overflow: hidden;
-  background: #133e79;
+  background: #012169;
   color: white;
 }
 .gallery .inside {
@@ -168,7 +168,7 @@
   transform: translateY(-50%);
   width: 42px;
   height: 42px;
-  background: #133e79f5;
+  background: #012169f5;
   font: 30px/1 system-ui;
   border-radius: 50%;
   padding: 0 0 5px;
@@ -301,7 +301,7 @@
   border: 2px solid white;
   border-radius: 50%;
   background: var(--brand-red);
-  box-shadow: 0 0 0 5px #ff234230;
+  box-shadow: 0 0 0 5px #e3183730;
 }
 #map button:is(:hover, [aria-pressed="true"]):before {
   background: #9bcaff;
@@ -356,7 +356,7 @@
 }
 .suggestions button:hover,
 .paints [aria-pressed="true"] {
-  background: #133e79;
+  background: #012169;
   color: white;
 }
 #preview {
@@ -464,7 +464,7 @@ a.arrow:hover:after {
 }
 @keyframes highlight {
   50% {
-    filter: drop-shadow(0 0 9px #ff2342aa);
+    filter: drop-shadow(0 0 9px #e31837aa);
   }
 }
 @keyframes light {

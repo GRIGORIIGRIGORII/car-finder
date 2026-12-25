@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 38">
- <path fill="#1857aa" d="M16 1h18L18 37H0z"/>
- <path fill="#ff2342" d="M36 1h9L29 37h-9zM55 1h9L48 37h-9z"/>
- <path fill="white" d="M46 1h8L38 37h-8z"/>
- <path id="star" fill="white" d="m22 4 1.4 4.5H28l-3.8 2.7 1.5 4.5-3.7-2.8-3.8 2.8 1.5-4.5L16 8.5h4.6z"/>
- <use href="#star" x="-7" y="16"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 60">
+  <g fill="#fff" transform="skewX(-10)">
+    <path id="star" d="M32 8l3.6 9.1H46l-8.1 6 3 9.7-8.9-5.9-8.9 5.9 3-9.7-8.1-6h10.4Z"/>
+    <use href="#star" x="30" y="-4"/>
+    <use href="#star" x="60" y="-8"/>
+  </g>
+  <g fill="#e31837">
+    <path d="M15 37l89-10-4 7-89 6Z"/>
+    <path d="M10 44l88-5-4 8-88 1Z"/>
+    <path d="M5 52h87l-5 8H0Z"/>
+  </g>
 </svg>
