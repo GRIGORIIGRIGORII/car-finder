@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #2058a4;
+  background: #133e79;
 }
 .morning {
   position: absolute;
@@ -99,7 +99,7 @@
 }
 .demo,
 .locations {
-  background: linear-gradient(125deg, #2058a4, #3072be);
+  background: linear-gradient(125deg, #133e79, #1b4e8f);
   color: white;
 }
 .demo {
@@ -150,7 +150,7 @@
 .gallery {
   position: relative;
   overflow: hidden;
-  background: #2058a4;
+  background: #133e79;
   color: white;
 }
 .gallery .inside {
@@ -163,7 +163,7 @@
   transform: translateY(-50%);
   width: 42px;
   height: 42px;
-  background: #2058a4f5;
+  background: #133e79f5;
   font: 30px/1 system-ui;
   border-radius: 50%;
   padding: 0 0 5px;
@@ -351,7 +351,7 @@
 }
 .suggestions button:hover,
 .paints [aria-pressed="true"] {
-  background: #2058a4;
+  background: #133e79;
   color: white;
 }
 #preview {

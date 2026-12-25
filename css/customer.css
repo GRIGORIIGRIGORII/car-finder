@@ -6,7 +6,7 @@
 }
 .fc-trust,.fc-summary,.fc-price {
   color:white;
-  background:radial-gradient(ellipse at top left,#3072be,transparent 70%),#2058a4;
+  background:radial-gradient(ellipse at top left,#1b4e8f,transparent 70%),#133e79;
 }
 .fc-trust {padding:clamp(38px,6vw,82px) 0;scroll-margin-top:80px}
 .fc-trust .wrap {display:grid;grid-template-columns: 4fr 5fr;align-items:center;gap:5%}
@@ -42,7 +42,7 @@
 .inbox h2 {font-size:clamp(28px,3.6vw,44px);max-width:25ch}
 .inbox p {max-width:66ch;color:#435a76}
 .inbox a {font-weight:750;color:var(--brand-red)}
-.email-help {position:fixed;right:14px;bottom:18px;z-index:6;background:#2058a4;color: var(--brand-red);border:1px solid var(--brand-red);border-radius:28px;padding:11px 16px;font:700 14px system-ui;text-decoration:none}
+.email-help {position:fixed;right:14px;bottom:18px;z-index:6;background:#133e79;color: var(--brand-red);border:1px solid var(--brand-red);border-radius:28px;padding:11px 16px;font:700 14px system-ui;text-decoration:none}
 .email-help:before {content:"✉";margin-right:7px}
 #email-support {scroll-margin-top:110px}
 body:has(.showcase):not(.past-film) .email-help {display:none}
@@ -67,7 +67,7 @@ a[href^="mailto:"] {overflow-wrap:anywhere}
 .support-box {
   margin:24px 0;
   padding:clamp(16px,4vw,30px);
-  background:linear-gradient(125deg,#3072be,#2058a4);
+  background:linear-gradient(125deg,#1b4e8f,#133e79);
   border-radius:18px;
   scroll-margin-top:100px;
 }
@@ -96,12 +96,21 @@ header > div {width:min(94%,1380px)}
 .btn {color:white;background:var(--brand-red)}
 .btn:hover,.hero:hover .btn {background:var(--brand-red)}
 footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
- background:linear-gradient(#2058a498,#2058a4d9),var(--flag),var(--ink);
+ background:linear-gradient(#133e7998,#133e79d9),var(--flag),var(--ink);
  color:white
 }
 main>article>h1:first-child {border-radius:16px;padding:clamp(22px,4vw,52px) 5%;font-style:italic;font-weight:900;border-bottom:4px solid var(--brand-red)}
 nav a:hover,.hero span,.hero small {color:var(--brand-red)}
-.showcase {background:linear-gradient(#2058a438,#2058a455 25%,#2058a4 60%),url(../stars.webp) top center/100% 60% no-repeat,var(--ink);padding-top:clamp(10px,2vw,28px)}
+.showcase {
+  background:
+    linear-gradient(transparent 22%,var(--ink) 55%),
+    radial-gradient(ellipse at 50% 14%,var(--ink) 8%,transparent 64%),
+    url(../stars.webp) center top/100% 55% no-repeat,
+    var(--ink);
+  background-blend-mode:normal,normal,screen;
+  padding-top:clamp(10px,2vw,28px);
+}
+.showcase .film-pitch,.showcase .service-name {text-shadow:0 2px 5px #041d43}
 .showcase .film-pitch em {animation:none;background:none;color:var(--brand-red)}
 .showcase .service-name {font-weight:500;font-size:clamp(16px,4.6vw,24px);line-height:1.24;margin-bottom:1.2em}
 .film-frame {width:min(94%,820px,110svh)}
@@ -131,7 +140,7 @@ nav a:hover,.hero span,.hero small {color:var(--brand-red)}
 .film-perks b {display:inline}
 .film-perks b.daily-rate {display:inline-block}
 .logo:before {content:"";display:inline-block}
-.showcase,footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
+footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
  background-blend-mode:normal,screen;
 }
 .logo span,.showcase .film-pitch em,#intro-title span {

@@ -286,7 +286,7 @@ label:has(textarea) {
   }
 }
 :root {
-  --ink: #2058a4;
+  --ink: #133e79;
   --brand-red: #ff2342;
 }
 header,
@@ -418,7 +418,7 @@ nav a:hover {
 @media (min-width: 850px) {
   .hero {
     background:
-      linear-gradient(90deg, var(--ink) 17%, #2058a4ed 30%, transparent 60%),
+      linear-gradient(90deg, var(--ink) 17%, #133e79ed 30%, transparent 60%),
       var(--photo) right center/84% auto no-repeat,
       var(--ink);
     padding: 42px 0;
@@ -489,7 +489,7 @@ nav a:hover {
   }
   .intro {
     background-image:
-      linear-gradient(90deg, var(--ink) 18%, #2058a4ef 37%, transparent 61%),
+      linear-gradient(90deg, var(--ink) 18%, #133e79ef 37%, transparent 61%),
       var(--photo);
   }
   .intro p,
@@ -559,7 +559,7 @@ nav a:hover {
   width: 100%;
   height: auto;
   border-radius: inherit;
-  background: #2058a4;
+  background: #133e79;
 }
 .intro .tagline {
   font-size: min(4.1vw, 18px);
@@ -660,8 +660,8 @@ dd {
       linear-gradient(
         90deg,
         var(--ink) 16%,
-        #2058a4f2 36%,
-        #2058a4be 48%,
+        #133e79f2 36%,
+        #133e79be 48%,
         transparent 67%
       ),
       var(--photo);
@@ -751,11 +751,11 @@ dd {
 .promise,
 .estimate,
 .outro {
-  background: #2058a4;
+  background: #133e79;
   color: white;
 }
 .promise {
-  background: linear-gradient(115deg, #3072be, #2058a4);
+  background: linear-gradient(115deg, #1b4e8f, #133e79);
   border-top: 1px solid #ffffff26;
 }
 .promise .wrap {
@@ -862,7 +862,7 @@ dd {
 }
 .photo strong {
   display: inline-block;
-  background: #2058a4eb;
+  background: #133e79eb;
   color: white;
   margin: 14px;
   padding: 6px 12px;
@@ -998,7 +998,7 @@ article :is(.cancel, .invite) h2:not(:first-child) {
 .outro {
   position: relative;
   overflow: hidden;
-  background: #2058a4;
+  background: #133e79;
 }
 .outro .road {
   content: "";
@@ -1099,7 +1099,7 @@ dd {
     left: 0;
     right: 0;
     z-index: 5;
-    background: #2058a4f7;
+    background: #133e79f7;
     color: white;
     border-top: 1px solid #ffffff30;
     padding: 10px 4% calc(10px + env(safe-area-inset-bottom));
@@ -1132,7 +1132,7 @@ dd {
   padding: 22px;
   border: 1px solid #38516e;
   border-radius: 16px;
-  background: linear-gradient(115deg, #3072be, #2058a4);
+  background: linear-gradient(115deg, #1b4e8f, #133e79);
   color: white;
   scroll-margin-top: 20px;
 }
