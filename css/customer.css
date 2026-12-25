@@ -149,13 +149,13 @@ footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
 }
 .film-perks svg {filter:drop-shadow(0 1px 1px #082858)}
 
-.intro .service-name,.hero .benefits li:before,.showcase summary,.email-help,
+.hero .benefits li:before,.showcase summary,.email-help,
 .fc-price div b,.support-box small,.fc-summary b,.fc-trust em,b.daily-rate {
   paint-order:stroke fill;
   -webkit-text-stroke:.055em white;
   text-shadow:0 1px 2px #062659;
 }
-.intro .service-name {font-weight:800}
+.intro .service-name {color:white;text-shadow:none}
 .btn {text-shadow:0 1px 2px #55001899}
 .btn:hover {box-shadow:0 3px 12px #06265955}
 .showcase {padding-bottom:0}
