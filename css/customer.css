@@ -221,3 +221,4 @@ footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
   text-wrap: balance;
 }
 .outro .refund-card strong {text-wrap: balance}
+#services .explain {font-size:min(4vw,clamp(16px,1.35vw,20px));letter-spacing:-.015em}
