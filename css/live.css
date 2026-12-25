@@ -107,8 +107,11 @@
   margin: 26px 0;
   border-radius: 22px;
 }
+.demo small { font-size: clamp(14px, 1.4vw, 16px); letter-spacing: 1.5px; }
+.demo p, #replay { font-size: clamp(18px, 1.8vw, 20px); }
 .demo h3 {
-  font-size: clamp(26px, 3vw, 42px);
+  text-wrap: balance;
+  font-size: clamp(30px, 3.6vw, 48px);
   line-height: 1.08;
   letter-spacing: -0.045em;
   margin: 18px 0;
@@ -132,8 +135,9 @@
   background: #ffffff09;
   padding: 18px;
   line-height: 1.9;
-  font-size: clamp(14px, 1.5vw, 17px);
+  font-size: clamp(17px, 1.8vw, 20px);
 }
+.sequence div { display: flex; line-height: 1.45; padding-block: 4px; }
 .sequence div:before {
   content: "✓";
   color: #9bcaff;
@@ -141,6 +145,7 @@
   margin-right: 12px;
 }
 .sequence strong {
+  line-height: 1.4;
   display: block;
   border-top: 1px solid #ffffff26;
   color: #9bcaff;
