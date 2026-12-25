@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 38">
  <path fill="#1857aa" d="M16 1h18L18 37H0z"/>
- <path fill="#fa1938" d="M36 1h9L29 37h-9zM55 1h9L48 37h-9z"/>
+ <path fill="#ff2342" d="M36 1h9L29 37h-9zM55 1h9L48 37h-9z"/>
  <path fill="white" d="M46 1h8L38 37h-8z"/>
  <path id="star" fill="white" d="m22 4 1.4 4.5H28l-3.8 2.7 1.5 4.5-3.7-2.8-3.8 2.8 1.5-4.5L16 8.5h4.6z"/>
  <use href="#star" x="-7" y="16"/>

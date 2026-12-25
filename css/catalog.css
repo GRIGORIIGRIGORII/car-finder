@@ -83,14 +83,14 @@ body:has(#catalog[open]) {
 }
 #options [aria-pressed="true"] {
   background: #eff5ff;
-  color: #aa1030;
+  color: var(--brand-red);
 }
 #options [aria-pressed="true"]::after {
   content: "✓";
   float: right;
 }
 #custom {
-  color: #aa1030;
+  color: var(--brand-red);
   overflow-wrap: anywhere;
   max-height: 90px;
   overflow: auto;

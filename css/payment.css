@@ -11,7 +11,7 @@ main {
 }
 aside, section { padding: clamp(20px, 4vw, 42px); min-width: 0; }
 aside { background: linear-gradient(135deg,#3072be,#2058a4); color: white; }
-aside small, em { color: #ffe3e7; }
+aside small, em { color: var(--brand-red); }
 aside p { color: #dae6f6; }
 h1, section h2 {
   text-align: left;
@@ -25,11 +25,11 @@ h1, section h2 {
 .total strong { font-size: clamp(21px, 3vw, 28px); }
 .promise-note { align-items: flex-start; font-size: 15px; }
 .promise-note p { margin: 5px 0; }
-.warning { background: #eff5ff; padding: 12px 14px; color: #aa1030; border-radius: 10px; font-size: 14px; }
+.warning { background: #eff5ff; padding: 12px 14px; color: var(--brand-red); border-radius: 10px; font-size: 14px; }
 label { display: block; margin-top: 12px; font-size: 14px; }
-#fill, #reset { color: #aa1030; font-weight: 750; padding: 4px 0; text-decoration: underline; }
+#fill, #reset { color: var(--brand-red); font-weight: 750; padding: 4px 0; text-decoration: underline; }
 #simulate { width: 100%; justify-content: center; }
-#error { color: #a32615; font-size: 14px; }
+#error { color: var(--brand-red); font-size: 14px; }
 .note { font-size: 13px; margin-bottom: 0; }
 #done h3 { color: #00644f; }
 @media(min-width: 800px) { main { grid-template-columns: 45% 55%; } }
