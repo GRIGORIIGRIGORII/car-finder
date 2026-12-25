@@ -51,3 +51,14 @@ body:has(.showcase):not(.past-film) .email-help {display:none}
   .inbox svg {display:block;margin-bottom:14px}
   .email-help {position:static;display:block;width:fit-content;margin:18px auto calc(100px + env(safe-area-inset-bottom))}
 }
+
+b.daily-rate {
+  display: inline-block;
+  color: #ffa354;
+  font-size: .92em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.stats b.daily-rate, article b.daily-rate { color: #a34606; }
+.total b.daily-rate { color: #ffa354; }
+.dock b.daily-rate { font-size: 12px; }

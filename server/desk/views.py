@@ -172,7 +172,7 @@ def act(r, pk):
             o,
             "Request " + o.state.lower(),
             (
-                "Your request was accepted. Use the private payment link below within 48 hours. One-time fee $299."
+                "Your request was accepted. Use the private payment link below within 48 hours. One-time fee $299 (about $9.97/day)."
                 if a == "Accept"
                 else "No payment was taken."
             ),
@@ -181,7 +181,7 @@ def act(r, pk):
         notify(
             o,
             "Request accepted",
-            "Your private payment link is valid for 48 hours. One-time fee $299.",
+            "Your private payment link is valid for 48 hours. One-time fee $299 (about $9.97/day).",
         )
     elif admin and a == "Deliver" and o.state == "Active":
         vin = r.POST.get("vin", "").strip().upper()
@@ -314,7 +314,7 @@ def pay(r, token):
         r,
         "notice.html",
         {
-            "message": f"{o.number} · 30 days of search · One payment of $299",
+            "message": f"{o.number} · 30 days of search · One payment of $299 (about $9.97/day)",
             "pay": True,
             "demo": not settings.STRIPE_KEY,
         },
