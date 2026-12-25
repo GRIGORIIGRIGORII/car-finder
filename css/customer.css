@@ -194,3 +194,13 @@ footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
     background-size: 100% 100%, 100% 76%;
   }
 }
+
+.film-caption {
+  margin: 14px auto 4px;
+  width: 94%;
+  color: white;
+  text-align: center;
+  font-size: clamp(15px, 4.5vw, 23px);
+  font-weight: 600;
+  line-height: 1.35;
+}
