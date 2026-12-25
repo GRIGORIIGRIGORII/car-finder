@@ -9,6 +9,8 @@ class Command(BaseCommand):
 
     def handle(self, **kwargs):
         src = settings.DATABASES["default"]["NAME"]
+        if not src.is_file() or not src.stat().st_size:
+            raise CommandError("Missing or empty database")
         folder = src.parent / "backups"
         folder.mkdir(mode=0o700, exist_ok=True)
         dest = folder / timezone.now().strftime("%Y%m%d-%H%M%S-%f.sqlite3")

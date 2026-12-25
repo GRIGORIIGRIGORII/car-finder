@@ -1,6 +1,5 @@
 from datetime import timedelta
 from django.conf import settings
-from django.db import transaction
 from django.utils import timezone
 from .models import Notice, Order
 
@@ -8,6 +7,16 @@ from .models import Notice, Order
 def notify(order, title, body=""):
     order.save()
     Notice.objects.create(order=order, title=title, body=body)
+
+
+def alert(order, title):
+    if settings.OPS_EMAIL:
+        Notice.objects.create(
+            order=order,
+            title=title,
+            internal=True,
+            body=f"{order.number} · $299 · {order.qualifying} verified listings. Check refund status in Operations.\n{settings.ORIGIN}/desk/{order.pk}/",
+        )
 
 
 def paid(order, intent):
@@ -40,15 +49,17 @@ def end(order, cancel=False):
     expired = timezone.now() >= order.deadline
     if not expired and not cancel:
         return
-    count = order.matches.count()
+    count = order.qualifying
     if count < (3 if expired else 1):
         order.state = "Refund due"
-        order.reward = ""
+        if order.reward != "Recorded":
+            order.reward = ""
         notify(
             order,
             "Full refund due",
             f"Your search ended with {count} verified listings. A $299 refund is due.",
         )
+        alert(order, "Refund triggered")
     elif expired:
         order.state = "Completed"
         if order.reward:
@@ -60,7 +71,8 @@ def end(order, cancel=False):
         )
     else:
         order.state = "Canceled"
-        order.reward = ""
+        if order.reward != "Recorded":
+            order.reward = ""
         notify(
             order,
             "Search stopped early",
@@ -69,6 +81,8 @@ def end(order, cancel=False):
 
 
 def process_refund(order):
+    if order.state != "Refund due":
+        return
     if order.intent.startswith("demo_"):
         order.refund = "demo_" + order.number
         status = "succeeded"
@@ -95,6 +109,7 @@ def process_refund(order):
         )
     elif status in ["failed", "canceled", "requires_action"]:
         order.state = "Refund review"
+        alert(order, "Refund needs review")
         order.save()
     else:
         order.save()

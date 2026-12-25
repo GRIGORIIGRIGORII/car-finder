@@ -4,10 +4,11 @@ from datetime import timedelta
 from django.conf import settings
 from django.contrib import messages
 from django.core import signing
-from django.core.mail import send_mail
+from .emailing import send_update, prepare_photos
+from django.db.models import Q, Count
 from django.core.validators import validate_email, URLValidator
 from django.core.exceptions import ValidationError
-from django.http import HttpResponse, Http404, FileResponse
+from django.http import HttpResponse, Http404
 from django.shortcuts import redirect, render, get_object_or_404
 from django.db import transaction
 from django.utils import timezone
@@ -57,6 +58,7 @@ def desk(r, pk=None):
             for s in [
                 "Review",
                 "Accepted",
+                "Declined",
                 "Active",
                 "Completed",
                 "Refund due",
@@ -73,7 +75,27 @@ def desk(r, pk=None):
     if pk:
         data["order"] = get_object_or_404(orders, pk=pk)
     else:
-        data["orders"] = orders
+        data["refunded"] = 299 * orders.filter(state="Refunded").count()
+        data["outstanding"] = (
+            299 * orders.filter(state__in=["Refund due", "Refund review"]).count()
+        )
+        data["recorded"] = 20 * orders.filter(reward="Recorded").count()
+        data["failed"] = Notice.objects.filter(sent=None, attempts__gte=10).count()
+        q = r.GET.get("q", "").strip()[:100]
+        data["q"] = q
+        state = r.GET.get("state")
+        if state in data["stats"]:
+            orders = orders.filter(state=state)
+            data["state"] = state
+        if q:
+            match = Q(client__email__icontains=q) | Q(referred_by__email__icontains=q)
+            num = q.upper().removeprefix("FC-")
+            if num.isdecimal() and len(num) < 16:
+                match |= Q(pk=int(num))
+            orders = orders.filter(match)
+        data["orders"] = orders.annotate(
+            total=Count("matches", filter=Q(matches__exclusion=""))
+        ).select_related("referred_by")
     return render(r, "portal.html", data)
 
 
@@ -88,12 +110,13 @@ def submit(r):
         return HttpResponse("Check your email address.", status=400)
     if limit("submit-ip" + r.META["REMOTE_ADDR"], 20) or limit("submit" + email, 8):
         return HttpResponse(status=429)
-    c = Client.objects.get_or_create(email=email)[0]
+    if len(email) > 254 or p.get("website") or any(len(v) > 2000 for v in p.values()):
+        return HttpResponse("Please check the length of your answers.", status=400)
     if p.get("Service") == "Contact":
         if not p.get("Message", "").strip():
             return HttpResponse(status=400)
         Ticket.objects.create(
-            client=c,
+            client=Client.objects.get_or_create(email=email)[0],
             message=" · ".join(
                 p.get(k, "") for k in ["Subject", "Request number", "Message"]
             ),
@@ -131,12 +154,19 @@ def submit(r):
     try:
         if not (
             10000 <= int(d["Budget from ($)"]) <= int(d["Budget to ($)"])
-            and d["Full name"]
+            and len(d["Full name"]) <= 120
+            and int(d.get("Max mileage", 0)) >= 0
+            and all(
+                1900 <= int(d[k]) <= timezone.now().year + 1
+                for k in ("Year from", "Year to")
+                if k in d
+            )
             and int(d.get("Year from", 0)) <= int(d.get("Year to", 9999))
         ):
             raise ValueError
     except (ValueError, KeyError):
         return HttpResponse("Check name, budget and years.", status=400)
+    c = Client.objects.get_or_create(email=email)[0]
     ref = (
         Client.objects.exclude(pk=c.pk)
         .filter(code=p.get("Referral code", "").strip().upper())
@@ -205,7 +235,19 @@ def act(r, pk):
                 k: r.POST.get(k, "").strip()[:100]
                 for k in ["vehicle", "price", "mileage", "city", "seller"]
             }
-            Listing.objects.create(
+            if not (
+                specs["vehicle"]
+                and specs["city"]
+                and all(
+                    re.fullmatch(r"[0-9]{1,9}", specs[k]) for k in ("price", "mileage")
+                )
+            ):
+                return HttpResponse("Check car, city, price and mileage.", status=400)
+            try:
+                photos = prepare_photos(r.FILES.getlist("photos"))
+            except ValidationError as exc:
+                return HttpResponse(exc.messages[0], status=400)
+            listing = Listing.objects.create(
                 order=o, vin=vin, url=url, details=details, specs=specs
             )
             summary = " · ".join(
@@ -219,13 +261,10 @@ def act(r, pk):
                 ]
                 if v
             )
-            body = f"{summary}\n{details}\nVIN {vin}\n{url}\n\nVerified by phone at {timezone.now():%Y-%m-%d %H:%M} UTC. Price and availability can change.\nListings sent: {o.matches.count()} · Days left: {o.days}"
+            body = f"{summary}\n{details}\nVIN {vin}\n{url}\n\nVerified by phone at {timezone.now():%Y-%m-%d %H:%M} UTC. Price and availability can change.\nListings sent: {o.qualifying} · Days left: {o.days}"
             try:
-                sent = send_mail(
-                    f"[FindCars sandbox] {o.number} · New verified listing",
-                    body,
-                    settings.DEFAULT_FROM_EMAIL,
-                    [o.client.email],
+                sent = send_update(
+                    o, "New verified listing", body, listing=listing, photos=photos
                 )
             except (OSError, SMTPException):
                 sent = 0
@@ -241,14 +280,31 @@ def act(r, pk):
                 sent=timezone.now(),
                 attempts=1,
             )
+    elif a == "Exclude" and o.state in ("Active", "Completed", "Canceled"):
+        reason = r.POST.get("reason", "").strip()
+        if not 1 <= len(reason) <= 250:
+            return HttpResponse("Document the reason for exclusion.", status=400)
+        match = get_object_or_404(o.matches, pk=r.POST.get("listing"), exclusion="")
+        match.exclusion = reason
+        match.save(update_fields=["exclusion"])
+        notify(
+            o,
+            "Listing count corrected",
+            f"We removed VIN {match.vin} from your count. {o.qualifying} qualifying listings remain.",
+        )
+        if (o.state == "Completed" and o.qualifying < 3) or (
+            o.state == "Canceled" and not o.qualifying
+        ):
+            o.state = "Active"
+            end(o, cancel=True)
     elif a == "Stop" and o.state == "Active" and r.POST.get("confirm"):
-        if str(o.matches.count()) != r.POST.get("count"):
+        if str(o.qualifying) != r.POST.get("count"):
             messages.error(r, "Listings changed. Review before stopping.")
         else:
             end(o, True)
     elif admin and a == "Record" and o.reward == "Eligible":
         o.reward = "Recorded"
-        notify(o, "Referral recorded")
+        o.save(update_fields=["reward"])
     return redirect("order", pk=pk)
 
 
@@ -259,6 +315,14 @@ def pay(r, token):
     except signing.BadSignature:
         return HttpResponse("Invalid or expired link. Contact support.", status=400)
     o = get_object_or_404(Order, pk=pk)
+    if o.state == "Active" and o.checkout:
+        return render(
+            r,
+            "notice.html",
+            {
+                "message": "Payment received. Your search is active. Check your email for your start date and deadline."
+            },
+        )
     if o.state != "Accepted":
         return render(
             r, "notice.html", {"message": "This order is not awaiting payment."}
@@ -316,6 +380,7 @@ def pay(r, token):
         {
             "message": f"{o.number} · 30 days of search · One payment of $299 (about $9.97/day)",
             "pay": True,
+            "order": o,
             "demo": not settings.STRIPE_KEY,
         },
     )
@@ -396,7 +461,7 @@ def page(r, name="index"):
         )
         html = html.replace(
             'method="post">',
-            f'method="post" action="/submit/"><input type="hidden" name="token" value="{token}"><input type="hidden" name="csrfmiddlewaretoken" value="{get_token(r)}">',
+            f'method="post" action="/submit/"><input hidden name="website" autocomplete="off"><input type="hidden" name="token" value="{token}"><input type="hidden" name="csrfmiddlewaretoken" value="{get_token(r)}">',
         )
         html = html.replace("Preview Payment — $299", "Submit for review →").replace(
             'id="review"', 'class="btn" id="review"'
@@ -439,7 +504,15 @@ def asset(r, path):
         not in [".css", ".js", ".svg", ".webp", ".mp4", ".png", ".jpg", ".woff2"]
     ):
         raise Http404
-    return FileResponse(file.open("rb"))
+    from django.views.static import serve
+
+    response = serve(r, path, document_root=root)
+    response["Cache-Control"] = (
+        "public, max-age=86400"
+        if file.suffix in (".webp", ".woff2", ".svg", ".mp4")
+        else "public, max-age=300"
+    )
+    return response
 
 
 class Gate:

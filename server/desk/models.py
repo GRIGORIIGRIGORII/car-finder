@@ -8,6 +8,7 @@ def code():
 
 
 class Client(models.Model):
+    notes = models.TextField(blank=True, max_length=2000)
     email = models.EmailField(unique=True)
     code = models.CharField(max_length=12, unique=True, default=code)
 
@@ -36,6 +37,10 @@ class Order(models.Model):
         return f"FC-{self.pk:06d}"
 
     @property
+    def qualifying(self):
+        return self.matches.filter(exclusion="").count()
+
+    @property
     def days(self):
         return (
             max(0, (self.deadline.date() - timezone.now().date()).days)
@@ -48,6 +53,7 @@ class Order(models.Model):
 
 
 class Listing(models.Model):
+    exclusion = models.CharField(max_length=250, blank=True)
     saved = models.BooleanField(default=False)
     specs = models.JSONField(default=dict, blank=True)
     order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="matches")
@@ -64,6 +70,7 @@ class Listing(models.Model):
 
 
 class Notice(models.Model):
+    internal = models.BooleanField(default=False)
     order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="events")
     title = models.CharField(max_length=120)
     body = models.TextField()

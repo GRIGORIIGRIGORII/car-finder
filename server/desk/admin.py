@@ -1,5 +1,7 @@
+from urllib.parse import urlencode
+from django.utils.html import format_html
 from django.contrib import admin
-from .models import Ticket, Notice
+from .models import Client, Ticket, Notice
 
 admin.site.site_header = "FindCars · Operations"
 admin.site.site_url = "/desk/"
@@ -28,4 +30,29 @@ class Mail(admin.ModelAdmin):
         return False
 
     def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Client)
+class Customers(admin.ModelAdmin):
+    list_display = ["email", "code", "history", "invited"]
+    search_fields = ["email", "code"]
+    readonly_fields = ["email", "code", "history", "invited"]
+
+    def history(self, obj):
+        return format_html(
+            '<a href="/desk/?{}">Searches and referrals</a>',
+            urlencode({"q": obj.email}),
+        )
+
+    def invited(self, obj):
+        return obj.invites.count()
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_delete_permission(self, request, obj=None):
         return False

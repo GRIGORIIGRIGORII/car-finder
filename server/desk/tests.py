@@ -45,6 +45,10 @@ class Workflow(TestCase):
                 vin=str(n).zfill(17),
                 url=f"https://example.org/car/{n}",
                 details="Toyota 2022",
+                vehicle="Toyota",
+                city="Dallas",
+                price="29900",
+                mileage="45000",
                 verified="on",
             ),
         )
@@ -82,7 +86,7 @@ class Workflow(TestCase):
         )
         paid(other, "demo_2")
         self.assertFalse(other.reward)
-        self.assertContains(self.admin.get("/desk/"), "$20 referrals")
+        self.assertContains(self.admin.get("/desk/"), "Referrals due<strong>$20")
         self.assertEqual(self.client.get("/desk/").status_code, 302)
 
     def test_cancel(self):
@@ -201,7 +205,7 @@ class Workflow(TestCase):
         from unittest.mock import patch
 
         self.start()
-        with patch("desk.views.send_mail", return_value=0):
+        with patch("desk.views.send_update", return_value=0):
             self.deliver(1)
         self.assertFalse(self.o.matches.exists())
         self.deliver(1)
@@ -209,3 +213,139 @@ class Workflow(TestCase):
         self.assertIn("https://example.org/car/1", mail.outbox[-1].body)
         self.assertEqual(mail.outbox[-1].to, [self.c.email])
         self.assertNotIn("/desk/", mail.outbox[-1].body)
+
+    def test_photos(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from io import BytesIO
+        from PIL import Image
+
+        self.start()
+        fields = dict(
+            action="Deliver",
+            vin="2" * 17,
+            url="https://example.org/listing",
+            details="<b>test</b>",
+            vehicle="Toyota",
+            price="20000",
+            mileage="500",
+            city="Dallas",
+            verified="on",
+        )
+        fields["photos"] = SimpleUploadedFile("bad.jpg", b"invalid")
+        self.assertEqual(self.admin.post(self.url, fields).status_code, 400)
+        self.assertFalse(self.o.matches.exists())
+        buf = BytesIO()
+        Image.new("RGB", (40, 30)).save(buf, "PNG")
+        fields["photos"] = [
+            SimpleUploadedFile("test.png", buf.getvalue()) for _ in range(2)
+        ]
+        self.assertEqual(self.admin.post(self.url, fields).status_code, 302)
+        letter = mail.outbox[-1]
+        self.assertEqual(len(letter.attachments), 2)
+        self.assertEqual(letter.attachments[0].mimetype, "image/jpeg")
+        self.assertIn("&lt;b&gt;test", letter.alternatives[0].content)
+        self.assertIn("View listing", letter.alternatives[0].content)
+
+    @override_settings(OPS_EMAIL="operations@example.org")
+    def test_correction(self):
+        self.start()
+        for n in range(3):
+            self.deliver(n)
+        self.expire()
+        self.assertEqual(self.o.state, "Completed")
+        self.admin.post(
+            self.url,
+            {
+                "action": "Exclude",
+                "listing": self.o.matches.first().pk,
+                "reason": "Incorrect model",
+            },
+        )
+        call_command("process")
+        self.o.refresh_from_db()
+        self.assertEqual(self.o.state, "Refunded")
+        self.assertEqual(self.o.qualifying, 2)
+        self.assertEqual(
+            len([m for m in mail.outbox if m.to == ["operations@example.org"]]), 1
+        )
+        self.assertContains(
+            self.admin.get("/desk/?state=Refunded&q=FC-000001"), "Refunded<strong>$299"
+        )
+
+    def test_payout(self):
+        self.start()
+        call_command("process")
+        self.assertIn("?ref=" + self.c.code, mail.outbox[-1].body)
+        for n in range(3):
+            self.deliver(n)
+        self.expire()
+        before = len(mail.outbox)
+        for _ in range(2):
+            self.admin.post(self.url, {"action": "Record"})
+        call_command("process")
+        self.assertEqual(before, len(mail.outbox))
+        self.assertContains(self.admin.get("/desk/"), "recorded · $20")
+        self.assertContains(self.admin.get("/admin/desk/client/"), self.c.email)
+
+    @override_settings(STRIPE_KEY="sk_test_mock")
+    def test_refund_reconciliation(self):
+        from unittest.mock import patch
+        from desk.service import process_refund
+        from types import SimpleNamespace
+
+        self.o.state = "Refund due"
+        self.o.intent = "pi_test"
+        self.o.save()
+        with patch("stripe.StripeClient") as client:
+            api = client.return_value.v1.refunds
+            api.create.return_value = SimpleNamespace(id="re_test", status="pending")
+            api.retrieve.return_value = SimpleNamespace(
+                id="re_test", status="succeeded"
+            )
+            for _ in range(3):
+                process_refund(self.o)
+            api.create.assert_called_once_with(
+                {"amount": 29900, "payment_intent": "pi_test"},
+                options={"idempotency_key": "refund-pi_test"},
+            )
+            api.retrieve.assert_called_once_with("re_test")
+            self.assertEqual(self.o.state, "Refunded")
+
+    def test_spam(self):
+        for _ in range(8):
+            self.assertEqual(
+                self.client.post(
+                    "/submit/", {"Email": "spam@example.org", "website": "bot"}
+                ).status_code,
+                400,
+            )
+        self.assertEqual(
+            self.client.post("/submit/", {"Email": "spam@example.org"}).status_code, 429
+        )
+        self.assertFalse(Client.objects.filter(email="spam@example.org").exists())
+
+    @override_settings(STRIPE_KEY="sk_test_mock")
+    def test_checkout_reuses_session(self):
+        from unittest.mock import patch
+        from django.core import signing
+        from types import SimpleNamespace
+
+        self.admin.post(self.url, {"action": "Accept"})
+        url = "/pay/" + signing.dumps(self.o.pk, salt="checkout") + "/"
+        with patch("stripe.StripeClient") as mock:
+            api = mock.return_value.v1.checkout.sessions
+            api.create.return_value = api.retrieve.return_value = SimpleNamespace(
+                status="open", id="cs_test", url="https://checkout.stripe.com/test"
+            )
+            for _ in range(2):
+                self.assertEqual(self.client.post(url).url, api.create.return_value.url)
+            api.create.assert_called_once()
+            self.assertEqual(
+                api.create.call_args.args[0]["line_items"][0]["price_data"][
+                    "unit_amount"
+                ],
+                29900,
+            )
+            api.retrieve.assert_called_once_with("cs_test")
+        self.o.refresh_from_db()
+        self.assertEqual(self.o.state, "Accepted")

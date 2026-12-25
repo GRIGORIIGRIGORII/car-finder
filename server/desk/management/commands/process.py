@@ -2,7 +2,7 @@ from django.core import signing
 from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from django.core.mail import send_mail
+from desk.emailing import send_update
 from django.conf import settings
 from django.utils import timezone
 from desk.models import Order, Notice
@@ -40,22 +40,26 @@ class Command(BaseCommand):
                 n.save()
             o = n.order
             body = n.body
+            link = ""
             if n.title == "Request accepted":
                 if o.state != "Accepted":
+                    n.delete()
                     continue
                 token = signing.dumps(o.pk, salt="checkout")
-                body += f"\n\n{settings.ORIGIN}/pay/{token}/"
+                link = f"{settings.ORIGIN}/pay/{token}/"
+                body += f"\n\n{link}"
             if n.title.startswith("Payment confirmed"):
                 body += f"\n\nYour referral code: {o.client.code}\n{settings.ORIGIN}/?ref={o.client.code}\nYou may earn $20 per qualifying referral. Disclose this reward when sharing."
             if settings.SUPPORT_EMAIL:
-                body += f"\n\nSupport: {settings.SUPPORT_EMAIL}"
+                body = f"Support: {settings.SUPPORT_EMAIL}\n\n{body}"
             try:
-                if send_mail(
-                    f"[FindCars sandbox] {o.number} · {n.title}",
-                    body,
-                    settings.DEFAULT_FROM_EMAIL,
-                    [o.client.email],
-                ):
+                recipient = None
+                if n.internal:
+                    if not settings.OPS_EMAIL:
+                        self.stderr.write("Set FC_OPS_EMAIL for staff alerts")
+                        continue
+                    recipient = settings.OPS_EMAIL
+                if send_update(o, n.title, body, link=link, recipient=recipient):
                     n.sent = timezone.now()
                     n.save()
             except Exception as e:

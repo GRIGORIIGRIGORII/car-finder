@@ -37,6 +37,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.gzip.GZipMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -160,3 +161,6 @@ if STRIPE_KEY and (
 MIDDLEWARE.append("desk.views.Gate")
 STATIC_ROOT = db_path.parent / "static"
 SUPPORT_EMAIL = os.getenv("FC_SUPPORT_EMAIL", "")
+
+OPS_EMAIL = os.getenv("FC_OPS_EMAIL", "")
+DATA_UPLOAD_MAX_NUMBER_FILES = 4
