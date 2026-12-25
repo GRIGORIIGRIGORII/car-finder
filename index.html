@@ -13,8 +13,8 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "FindCarsUSA", "url": "https://findcarsusa.com/", "offers":{"@type":"Offer","price":"299.00","priceCurrency":"USD","url":"https://findcarsusa.com/pricing.html"},"serviceType": "Used car listing research and verification", "description": "Save time on your used car search. FindCarsUSA checks listings and calls sellers for 30 days. Get every verified match for one $299 fee."}</script>
     <title>Used Car Listing Search &amp; Verification | FindCarsUSA</title>
     <link href="css/style.css?v=stars6" rel="stylesheet" />
-    <link rel="stylesheet" href="css/live.css?v=stars6" />
-    <script defer src="js/live.js?v=ongoing30"></script>
+    <link rel="stylesheet" href="css/live.css?v=cap9" />
+    <script defer src="js/live.js?v=cap9"></script>
     <script defer="" src="js/site.js?v=auto8"></script>
     <link rel="stylesheet" href="css/customer.css?v=auto8" />
   </head>
@@ -614,26 +614,27 @@
           </p>
         </details>
       </article>
-      <section class="locations">
+      <section class="locations" id="locations">
         <div class="wrap feature">
           <div>
-            <small>Sample locations</small>
+            <small>Nationwide search</small>
             <h2>We search where you need us.</h2>
             <p>
-              Choose a city to try a sample search or enter your own ZIP code in
-              the request. These examples don’t indicate coverage. We confirm
-              availability before payment.
+              We review listings from <strong>more than 10,000 used car dealers</strong>
+              across the United States.
             </p>
-            <label>Example city<select id="city"></select></label>
+            <p>Choose a city below or enter your ZIP code in the request.
+              We confirm local availability before payment.</p>
+            <label>Search location<select id="city"></select></label>
             <a class="btn" id="near" href="request-car.html"
               >Start My Search →</a
             >
           </div>
-          <div
-            id="map"
-            aria-label="Example search locations"
-            role="group"
-          ></div>
+          <div class="capital-map">
+            <div id="map" aria-label="State capitals" role="group"></div>
+            <p>All 50 state capitals · Select a marker or use the list.</p>
+            <output id="map-city" for="city"></output>
+          </div>
         </div>
       </section>
       <article class="pricing">

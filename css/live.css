@@ -286,28 +286,35 @@
   background: url(../media/live/usa.svg) center/contain no-repeat;
   aspect-ratio: 103/62;
 }
+.capital-map {text-align:center}
+.capital-map p {font-size:14px;margin:12px 0 4px}
+#map-city {font-weight:750;font-size:18px}
+#map {container-type:inline-size}
 #map button {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  height: 40px;
-  width: 40px;
-  display: grid;
-  place-items: center;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:1.2cqw;
+  height:1.2cqw;
+  padding:0;
+  display:grid;
+  place-content:center;
 }
+#map .other-city[aria-pressed="false"] {display:none}
 #map button:before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: var(--brand-red);
-  box-shadow: 0 0 0 5px #e3183730;
+  content:"";
+  box-sizing:border-box;
+  width:clamp(6px,2cqw,12px);
+  aspect-ratio:1;
+  border:1px solid white;
+  border-radius:50%;
+  background:var(--brand-red);
 }
-#map button:is(:hover, [aria-pressed="true"]):before {
-  background: #9bcaff;
-  box-shadow: 0 0 0 8px #9bcaff55;
-  scale: 1.3;
+#map button:is(:hover,:focus-visible,[aria-pressed="true"]):before {
+  background:#9bcaff;
+  box-shadow:0 0 0 3px #9bcaff66;
 }
+#map button:is(:hover,:focus-visible) {z-index:1}
+#near {max-width:100%}
 #milestones {
   display: flex;
   justify-content: space-between;

@@ -142,7 +142,58 @@
     const city = one("#city"),
       map = one("#map"),
       link = one("#near");
+    // Albers USA percentages for usa.svg (scale 1300, translate [487.5,305]).
     const cities = [
+      ["Montgomery, AL", 72.09, 71.00, "Alabama"],
+      ["Juneau, AK", 23.00, 89.69, "Alaska"],
+      ["Phoenix, AZ", 24.98, 64.47, "Arizona"],
+      ["Little Rock, AR", 60.83, 63.57, "Arkansas"],
+      ["Sacramento, CA", 11.23, 40.02, "California"],
+      ["Denver, CO", 39.13, 44.17, "Colorado"],
+      ["Hartford, CT", 91.83, 30.19, "Connecticut"],
+      ["Dover, DE", 88.56, 41.32, "Delaware"],
+      ["Tallahassee, FL", 76.34, 77.38, "Florida"],
+      ["Atlanta, GA", 75.24, 65.34, "Georgia"],
+      ["Honolulu, HI", 31.74, 88.57, "Hawaii"],
+      ["Boise, ID", 22.35, 25.41, "Idaho"],
+      ["Springfield, IL", 64.82, 44.54, "Illinois"],
+      ["Indianapolis, IN", 70.65, 43.83, "Indiana"],
+      ["Des Moines, IA", 58.07, 38.45, "Iowa"],
+      ["Topeka, KS", 54.72, 47.90, "Kansas"],
+      ["Frankfort, KY", 73.21, 49.19, "Kentucky"],
+      ["Baton Rouge, LA", 63.38, 79.22, "Louisiana"],
+      ["Augusta, ME", 94.86, 19.14, "Maine"],
+      ["Annapolis, MD", 87.03, 42.54, "Maryland"],
+      ["Boston, MA", 94.04, 26.95, "Massachusetts"],
+      ["Lansing, MI", 72.55, 32.49, "Michigan"],
+      ["Saint Paul, MN", 58.71, 26.06, "Minnesota"],
+      ["Jackson, MS", 64.95, 72.27, "Mississippi"],
+      ["Jefferson City, MO", 60.71, 49.42, "Missouri"],
+      ["Helena, MT", 29.93, 16.77, "Montana"],
+      ["Lincoln, NE", 53.05, 41.40, "Nebraska"],
+      ["Carson City, NV", 14.38, 39.19, "Nevada"],
+      ["Concord, NH", 92.81, 24.26, "New Hampshire"],
+      ["Trenton, NJ", 89.29, 37.04, "New Jersey"],
+      ["Santa Fe, NM", 36.59, 58.79, "New Mexico"],
+      ["Albany, NY", 89.66, 27.69, "New York"],
+      ["Raleigh, NC", 84.75, 55.34, "North Carolina"],
+      ["Bismarck, ND", 46.94, 19.07, "North Dakota"],
+      ["Columbus, OH", 75.86, 42.08, "Ohio"],
+      ["Oklahoma City, OK", 51.47, 61.10, "Oklahoma"],
+      ["Salem, OR", 12.66, 16.33, "Oregon"],
+      ["Harrisburg, PA", 85.81, 38.09, "Pennsylvania"],
+      ["Providence, RI", 93.80, 29.12, "Rhode Island"],
+      ["Columbia, SC", 81.20, 63.01, "South Carolina"],
+      ["Pierre, SD", 47.35, 28.04, "South Dakota"],
+      ["Nashville, TN", 70.40, 57.28, "Tennessee"],
+      ["Austin, TX", 50.87, 80.22, "Texas"],
+      ["Salt Lake City, UT", 28.01, 37.95, "Utah"],
+      ["Montpelier, VT", 90.64, 21.20, "Vermont"],
+      ["Richmond, VA", 86.08, 48.29, "Virginia"],
+      ["Olympia, WA", 14.14, 9.06, "Washington"],
+      ["Charleston, WV", 78.67, 47.41, "West Virginia"],
+      ["Madison, WI", 64.76, 32.46, "Wisconsin"],
+      ["Cheyenne, WY", 39.68, 39.07, "Wyoming"],
       ["Seattle, WA", 15.3, 7.5],
       ["Los Angeles, CA", 14.2, 58.8],
       ["Dallas, TX", 52.7, 71],
@@ -150,9 +201,16 @@
       ["Miami, FL", 85.7, 92.4],
       ["New York, NY", 90.3, 34.8],
     ];
-    for (const [name, x, y] of cities) {
+    const groups = ["State capitals", "Other cities"].map((label) => {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      city.append(group);
+      return group;
+    });
+    for (const [name, x, y, state] of cities) {
       const pin = button(name, "");
       pin.title = name;
+      if (!state) pin.className = "other-city";
       pin.style.left = x + "%";
       pin.style.top = y + "%";
       pin.onclick = () => {
@@ -160,17 +218,38 @@
         city.onchange();
       };
       map.append(pin);
-      city.add(new Option(name, name));
+      const label = state ? state + " — " + name.split(",")[0] : name;
+      groups[state ? 0 : 1].append(new Option(label, name));
     }
+    // Let a tap just outside a small marker pick the nearest visible capital.
+    map.addEventListener("click", (event) => {
+      if (event.target !== map) return;
+      let nearest;
+      let radius = 18;
+      for (const pin of map.children) {
+        const box = pin.getBoundingClientRect();
+        if (!box.width) continue;
+        const distance = Math.hypot(
+          event.clientX - box.left - box.width / 2,
+          event.clientY - box.top - box.height / 2,
+        );
+        if (distance < radius) {
+          radius = distance;
+          nearest = pin;
+        }
+      }
+      nearest?.click();
+    });
     city.onchange = () => {
       const url = new URL(link.href);
       url.searchParams.set("city", city.value);
       link.href = url.href;
       link.textContent = "Search in " + city.value.split(",")[0] + " ";
+      one("#map-city").value = city.selectedOptions[0].text;
       for (const pin of map.children)
         pin.setAttribute("aria-pressed", String(pin.title === city.value));
     };
-    city.value = "Dallas, TX";
+    city.value = "Austin, TX";
     city.onchange();
   }
   if (one("#car-form")) {
