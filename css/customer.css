@@ -15,10 +15,11 @@
 .fc-trust ul {list-style:none;padding:0;margin:22px 0}
 .fc-trust li {position:relative;padding:7px 0 7px 26px}
 .fc-trust li:before {content:'✓';color:#9bcaff;position:absolute;left:0;font-weight:900}
-.fc-screen {background:white;color:#162e4c;border-radius:22px;padding:clamp(18px,3vw,36px)}
+.fc-screen {container-type:inline-size;background:white;color:#162e4c;border-radius:22px;padding:clamp(18px,3vw,36px)}
 .fc-screen em,.fc-screen a {color:var(--brand-red)}
 .fc-screen a {font-weight:700}
-.fc-screen h2 {font-size:clamp(22px,2vw,32px);margin-top:0}
+.fc-screen h2 {font-size:min(8cqw,32px);margin-top:0}
+.fc-screen h2 em {display:block}
 .fc-screen li {display:grid;grid-template-columns:46% 1fr;gap:10px;padding:11px 0;border-top:1px solid #dce4ee;font-size:14px}
 .fc-screen li:before {display:none}
 .fc-screen strong {position:relative;display:flex;gap:12px;align-items:center;line-height:1.25}
