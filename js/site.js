@@ -120,6 +120,13 @@ if (film) {
     sound.classList.toggle("playing-sound", audible);
     sound.setAttribute("aria-label", audible ? "Mute video" : "Unmute video");
   }
+  const preview = document.getElementById("film-preview");
+  preview.hidden = false;
+  preview.addEventListener("click", () => {
+    film.muted = false;
+    film.play().catch(() => { preview.hidden = true; });
+  });
+  film.addEventListener("playing", () => { preview.hidden = true; });
   sound.hidden = false;
   updateSound();
   film.addEventListener("volumechange", updateSound);
@@ -289,7 +296,7 @@ if (code) {
     status = byId("copy-status"),
     channels = document.querySelector(".channels");
   const invite =
-    "FindCars searches used car listings and calls sellers for you. I may earn $20 if you order through my link.";
+    "FindCarsUSA searches used car listings and calls sellers for you. I may earn $20 if you order through my link.";
   share.hidden = !navigator.share;
   code.oninput = () => {
     const url = new URL("index.html", location.href);
@@ -300,7 +307,7 @@ if (code) {
     const message = encodeURIComponent(invite + " " + link.value);
     channels.replaceChildren();
     for (const [label, href] of Object.entries({
-      Email: "mailto:?subject=FindCars&body=" + message,
+      Email: "mailto:?subject=FindCarsUSA&body=" + message,
       WhatsApp: "https://wa.me/?text=" + message,
       Telegram:
         "https://t.me/share/url?url=" +

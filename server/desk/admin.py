@@ -3,7 +3,7 @@ from django.utils.html import format_html
 from django.contrib import admin
 from .models import Client, Ticket, Notice
 
-admin.site.site_header = "FindCars · Operations"
+admin.site.site_header = "FindCarsUSA · Operations"
 admin.site.site_url = "/desk/"
 
 

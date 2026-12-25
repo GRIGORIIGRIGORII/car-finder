@@ -352,7 +352,7 @@ def pay(r, token):
                                     currency="usd",
                                     unit_amount=29900,
                                     product_data={
-                                        "name": "FindCars · 30-day listing search"
+                                        "name": "FindCarsUSA · 30-day listing search"
                                     },
                                 ),
                             )

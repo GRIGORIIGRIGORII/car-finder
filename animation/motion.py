@@ -6,7 +6,7 @@ from PIL import Image
 P=sys.argv[1]=='v'
 W,H=(720,1280) if P else (1280,720)
 M=W/2
-N='10223D';D='213E62';O='FF872E';Y='FFCA55';G='008563';R='D74054';B='2875DF';L='EBF5FF';F='FFFFFF';A='64DAC6'
+N='10223D';D='213E62';O='F02340';Y='96CFFF';G='008563';R='D74054';B='2875DF';L='EBF5FF';F='FFFFFF';A='64DAC6'
 col=lambda v:int(v if len(v)==8 else 'FF'+v,16)
 @lru_cache(None)
 def paint(v,w=0):
@@ -38,8 +38,8 @@ def txt(t,x,y,z,v=N,limit=999,i=0,left=False):
 def logo(x,y,k=1):
  put(x,y,k)
  for j in range(3):
-  a=-151+14*j;path([Y,O,'FF6821'][j],0,(a,-14),(a+10,-14),(a-11,15),(a-21,15))
- txt('FindCars',21,0,48,F,280,1);end()
+  a=-151+14*j;path([B,F,O][j],0,(a,-14),(a+10,-14),(a-11,15),(a-21,15))
+ txt('FindCars',-34,0,41,F,192,1);txt('USA',108,0,41,O,92,1);end()
 def ease(a,d=.45):
  q=max(0,min(1,(t-a)/d));return q*q*(3-2*q)
 def pop(a,d=.5):

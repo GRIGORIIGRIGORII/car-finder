@@ -82,15 +82,15 @@ body:has(#catalog[open]) {
   background: #edf5ff;
 }
 #options [aria-pressed="true"] {
-  background: #fff1e4;
-  color: #993e00;
+  background: #eff5ff;
+  color: #aa1030;
 }
 #options [aria-pressed="true"]::after {
   content: "✓";
   float: right;
 }
 #custom {
-  color: #a94400;
+  color: #aa1030;
   overflow-wrap: anywhere;
   max-height: 90px;
   overflow: auto;

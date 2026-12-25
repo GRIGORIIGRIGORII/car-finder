@@ -10,8 +10,8 @@ main {
   box-shadow: 0 14px 50px #132e5017;
 }
 aside, section { padding: clamp(20px, 4vw, 42px); min-width: 0; }
-aside { background: linear-gradient(135deg,#18365b,#091422); color: white; }
-aside small, em { color: #ff933d; }
+aside { background: linear-gradient(135deg,#18365b,#010e24); color: white; }
+aside small, em { color: #ff7584; }
 aside p { color: #dae6f6; }
 h1, section h2 {
   text-align: left;
@@ -25,9 +25,9 @@ h1, section h2 {
 .total strong { font-size: clamp(21px, 3vw, 28px); }
 .promise-note { align-items: flex-start; font-size: 15px; }
 .promise-note p { margin: 5px 0; }
-.warning { background: #fff3e6; padding: 12px 14px; color: #703709; border-radius: 10px; font-size: 14px; }
+.warning { background: #eff5ff; padding: 12px 14px; color: #aa1030; border-radius: 10px; font-size: 14px; }
 label { display: block; margin-top: 12px; font-size: 14px; }
-#fill, #reset { color: #984300; font-weight: 750; padding: 4px 0; text-decoration: underline; }
+#fill, #reset { color: #aa1030; font-weight: 750; padding: 4px 0; text-decoration: underline; }
 #simulate { width: 100%; justify-content: center; }
 #error { color: #a32615; font-size: 14px; }
 .note { font-size: 13px; margin-bottom: 0; }

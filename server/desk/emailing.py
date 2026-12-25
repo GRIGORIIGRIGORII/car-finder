@@ -31,7 +31,7 @@ def send_update(
     order, title, body, *, listing=None, photos=(), link="", recipient=None
 ):
     message = EmailMultiAlternatives(
-        f"[FindCars sandbox] {order.number} · {title}",
+        f"[FindCarsUSA sandbox] {order.number} · {title}",
         body,
         settings.DEFAULT_FROM_EMAIL,
         [recipient or order.client.email],

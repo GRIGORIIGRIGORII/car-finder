@@ -2,7 +2,7 @@
 <html lang="en"><body style="margin:0;background:#edf3fa;font:16px/1.6 Arial,sans-serif;color:#172e48">
 <div style="max-width:580px;margin:auto;background:white">
 <div style="padding:24px;background:#0b192c;color:white">
-<b style="font:bold italic 25px Arial"><span style="color:#ff912f">///</span> FindCars</b>
+<b style="font:bold italic 25px Arial"><span style="color:#ff7187">///</span> FindCarsUSA</b>
 <div style="color:#abc8e6;font-size:13px;margin-top:14px">TEST MESSAGE &nbsp; / &nbsp; {{order.number}}</div>
 <h1 style="font-size:26px;line-height:1.2;margin:10px 0">{{title}}</h1></div>
 <div style="padding:24px;overflow-wrap:anywhere">
@@ -12,12 +12,12 @@
 <b>Seller contact &amp; call notes</b><p>{{listing.details|linebreaksbr}}</p>
 <p>VIN {{listing.vin}}<br>Verified by phone on {{listing.sent|date:"M j, Y H:i"}} UTC. Price and availability may change.</p>
 {% if count %}<p>{{count}} vehicle photo{{count|pluralize}} attached</p>{% endif %}
-<a style="display:inline-block;padding:12px 18px;background:#ff8826;color:#0b192c;border-radius:8px;text-decoration:none;font-weight:bold" href="{{listing.url}}">View listing →</a>
+<a style="display:inline-block;padding:12px 18px;background:#d80d30;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold" href="{{listing.url}}">View listing →</a>
 <p>{{order.qualifying}} sent · {{order.days}} days left</p>
 {% else %}
 {{body|urlize|linebreaks}}
-{% if link %}<a href="{{link}}" style="background:#ff8826;color:#101e33;padding:12px 18px;display:inline-block;border-radius:8px;font-weight:bold">Review payment →</a>{% endif %}
+{% if link %}<a href="{{link}}" style="background:#d80d30;color:#fff;padding:12px 18px;display:inline-block;border-radius:8px;font-weight:bold">Review payment →</a>{% endif %}
 {% endif %}
 <hr style="border:0;border-top:1px solid #dee6ef">
-<p style="font-size:14px;color:#516780">FindCars · Used car listing research<br>Reference {{order.number}} when contacting us.{% if support %} <a href="mailto:{{support}}">{{support}}</a>{% endif %}</p>
+<p style="font-size:14px;color:#516780">FindCarsUSA · Used car listing research<br>Reference {{order.number}} when contacting us.{% if support %} <a href="mailto:{{support}}">{{support}}</a>{% endif %}</p>
 </div></div></body></html>
