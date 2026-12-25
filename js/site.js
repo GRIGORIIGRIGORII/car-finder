@@ -121,16 +121,25 @@ if (film) {
     sound.setAttribute("aria-label", audible ? "Mute video" : "Unmute video");
   }
   const preview = document.getElementById("film-preview");
+  film.muted = true;
   preview.hidden = false;
+  const startTimer = window.setTimeout(() => {
+    // Keep the play button available if the browser blocks autoplay.
+    film.play().catch(() => {});
+  }, 3000);
   preview.addEventListener("click", () => {
-    film.muted = false;
+    clearTimeout(startTimer);
     film.play().catch(() => { preview.hidden = true; });
   });
-  film.addEventListener("playing", () => { preview.hidden = true; });
+  film.addEventListener("playing", () => {
+    clearTimeout(startTimer);
+    preview.hidden = true;
+  });
   sound.hidden = false;
   updateSound();
   film.addEventListener("volumechange", updateSound);
   sound.addEventListener("click", () => {
+    clearTimeout(startTimer);
     const enable = film.muted || film.volume === 0;
     if (enable && film.volume === 0) film.volume = 1;
     film.muted = !enable;

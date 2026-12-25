@@ -115,7 +115,7 @@ nav a:hover,.hero span,.hero small {color:var(--brand-red)}
 .showcase .service-name {font-weight:750;font-size:clamp(14px,3.65vw,24px);line-height:1.24;margin-bottom:1.2em}
 .film-frame {width:min(94%,820px,110svh)}
 #film {aspect-ratio:16/9;object-fit:contain}
-.film-frame:has(#film-preview:not([hidden])) #film {pointer-events:none;visibility:hidden}
+.film-frame:has(#film-preview:not([hidden])) #film {pointer-events:none}
 #film-preview:not([hidden]) {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;background:linear-gradient(#deefff9c,transparent 49%),url(../freeway.webp) center/cover;color:#012169;display:flex;align-items:flex-start;justify-content:center;padding:4% 0;font:italic 950 clamp(19px,5.9vw,44px)/1.03 system-ui;letter-spacing:-.055em}
 #film-preview:after {content:"";position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;background:#ffffffeb;box-shadow:0 3px 18px #00142d55}
 #film-preview:before {content:"";position:absolute;z-index:1;left:48%;top:48%;width:5.5%;height:10%;background:#012169;clip-path:polygon(0 0,100% 50%,0 100%)}
