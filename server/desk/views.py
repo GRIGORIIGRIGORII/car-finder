@@ -1,11 +1,13 @@
-import secrets, time, re
+from smtplib import SMTPException
+import secrets, re
 from datetime import timedelta
 from django.conf import settings
 from django.contrib import messages
+from django.core import signing
 from django.core.mail import send_mail
 from django.core.validators import validate_email, URLValidator
 from django.core.exceptions import ValidationError
-from django.http import HttpResponse, Http404, FileResponse, JsonResponse
+from django.http import HttpResponse, Http404, FileResponse
 from django.shortcuts import redirect, render, get_object_or_404
 from django.db import transaction
 from django.utils import timezone
@@ -15,16 +17,12 @@ from django.views.decorators.http import require_POST
 from django.utils.html import escape
 from django.utils.crypto import salted_hmac
 from django.contrib.auth import logout
-from .models import Order, Listing, Client, Ticket, Attempt, ChatMessage
+from .models import Order, Listing, Client, Ticket, Attempt, Notice
 from .service import paid, notify, end
 
 
 def staff(r):
     return r.user.is_active and r.user.is_superuser
-
-
-def client(r):
-    return Client.objects.filter(pk=r.session.get("client")).first()
 
 
 @transaction.atomic
@@ -37,45 +35,6 @@ def limit(key, max_count):
     return False
 
 
-def login(r):
-    if r.method == "POST":
-        email = r.POST.get("email", "").strip().lower()
-        if limit("login" + r.META["REMOTE_ADDR"], 20):
-            return HttpResponse("Try again in ten minutes.", status=429)
-        if email:
-            try:
-                validate_email(email)
-            except ValidationError:
-                return HttpResponse("Invalid email.", status=400)
-            if limit(email, 4):
-                return HttpResponse("Try again in ten minutes.", status=429)
-            pin = str(secrets.randbelow(10**8)).zfill(8)
-            r.session["auth"] = [
-                email,
-                salted_hmac(email, pin).hexdigest(),
-                time.time() + 600,
-            ]
-            send_mail(
-                "FindCars sandbox sign-in",
-                f"Your code is {pin}. It expires in ten minutes. Never share it.",
-                settings.DEFAULT_FROM_EMAIL,
-                [email],
-            )
-            return redirect("/login/")
-        email, digest, expiry = r.session.get("auth", ["", "", 0])
-        if expiry > time.time() and secrets.compare_digest(
-            digest, salted_hmac(email, r.POST.get("pin", "")).hexdigest()
-        ):
-            dest = r.session.get("after_login", "/desk/")
-            ref = r.session.get("ref", "")
-            r.session.flush()
-            r.session["ref"] = ref
-            r.session["client"] = Client.objects.get_or_create(email=email)[0].pk
-            return redirect(dest)
-        messages.error(r, "Incorrect or expired code.")
-    return render(r, "portal.html", {"login": True, "verify": r.session.get("auth")})
-
-
 @require_POST
 def leave(r):
     logout(r)
@@ -83,24 +42,16 @@ def leave(r):
 
 
 def desk(r, pk=None):
-    c = client(r)
-    admin = staff(r)
-    if not admin and not c:
-        return redirect("/login/")
+    if not staff(r):
+        return redirect("/admin/login/?next=/desk/")
+    admin = True
     orders = Order.objects.select_related("client").order_by("-id")
     data = {
         "admin": admin,
-        "customer": c,
         "origin": settings.ORIGIN,
         "demo": not settings.STRIPE_KEY,
     }
-    if not admin:
-        orders = orders.filter(client=c)
-        data["tickets"] = Ticket.objects.filter(client=c).order_by("-pk")
-        data["earned"] = (
-            20 * c.invites.filter(reward__in=["Eligible", "Recorded"]).count()
-        )
-    else:
+    if admin:
         data["stats"] = {
             s: orders.filter(state=s).count()
             for s in [
@@ -129,12 +80,15 @@ def desk(r, pk=None):
 @require_POST
 @transaction.atomic
 def submit(r):
-    c = client(r)
-    if not c:
-        return redirect("/login/")
     p = r.POST
-    if limit("submit" + c.email, 15):
+    email = p.get("Email", "").strip().lower()
+    try:
+        validate_email(email)
+    except ValidationError:
+        return HttpResponse("Check your email address.", status=400)
+    if limit("submit-ip" + r.META["REMOTE_ADDR"], 20) or limit("submit" + email, 8):
         return HttpResponse(status=429)
+    c = Client.objects.get_or_create(email=email)[0]
     if p.get("Service") == "Contact":
         if not p.get("Message", "").strip():
             return HttpResponse(status=400)
@@ -144,8 +98,9 @@ def submit(r):
                 p.get(k, "") for k in ["Subject", "Request number", "Message"]
             ),
         )
-        messages.success(r, "Message received.")
-        return redirect("/desk/")
+        return render(
+            r, "notice.html", {"message": "Your sample message was received."}
+        )
     if not all(
         p.get(k) == "on"
         for k in ["Accuracy", "Scope", "Completion", "Agreement", "Privacy"]
@@ -193,17 +148,22 @@ def submit(r):
         "Request received",
         "We’ll review your requirements and availability before payment.",
     )
-    return redirect("order", pk=o.pk)
+    return render(
+        r,
+        "notice.html",
+        {
+            "message": f"Request {o.number} received. After approval, we’ll email a payment link. No account needed."
+        },
+    )
 
 
 @require_POST
 @transaction.atomic
 def act(r, pk):
     admin = staff(r)
-    c = client(r)
-    if not admin and not c:
+    if not admin:
         raise Http404
-    o = get_object_or_404(Order, pk=pk, **({} if admin else {"client": c}))
+    o = get_object_or_404(Order, pk=pk)
     a = r.POST.get("action")
     end(o)
     if admin and a in ["Accept", "Decline"] and o.state == "Review":
@@ -212,10 +172,16 @@ def act(r, pk):
             o,
             "Request " + o.state.lower(),
             (
-                "Open your account for payment."
+                "Your request was accepted. Use the private payment link below within 48 hours. One-time fee $299."
                 if a == "Accept"
                 else "No payment was taken."
             ),
+        )
+    elif a == "Resend" and o.state == "Accepted":
+        notify(
+            o,
+            "Request accepted",
+            "Your private payment link is valid for 48 hours. One-time fee $299.",
         )
     elif admin and a == "Deliver" and o.state == "Active":
         vin = r.POST.get("vin", "").strip().upper()
@@ -253,7 +219,28 @@ def act(r, pk):
                 ]
                 if v
             )
-            notify(o, "New verified listing", f"{summary}\n{details}\nVIN {vin}\n{url}")
+            body = f"{summary}\n{details}\nVIN {vin}\n{url}\n\nVerified by phone at {timezone.now():%Y-%m-%d %H:%M} UTC. Price and availability can change.\nListings sent: {o.matches.count()} · Days left: {o.days}"
+            try:
+                sent = send_mail(
+                    f"[FindCars sandbox] {o.number} · New verified listing",
+                    body,
+                    settings.DEFAULT_FROM_EMAIL,
+                    [o.client.email],
+                )
+            except (OSError, SMTPException):
+                sent = 0
+            if not sent:
+                transaction.set_rollback(True)
+                return HttpResponse(
+                    "Email failed. Listing not counted. Please retry.", status=502
+                )
+            Notice.objects.create(
+                order=o,
+                title="New verified listing",
+                body=body,
+                sent=timezone.now(),
+                attempts=1,
+            )
     elif a == "Stop" and o.state == "Active" and r.POST.get("confirm"):
         if str(o.matches.count()) != r.POST.get("count"):
             messages.error(r, "Listings changed. Review before stopping.")
@@ -262,7 +249,22 @@ def act(r, pk):
     elif admin and a == "Record" and o.reward == "Eligible":
         o.reward = "Recorded"
         notify(o, "Referral recorded")
-    elif not admin and a == "Pay" and o.state == "Accepted":
+    return redirect("order", pk=pk)
+
+
+@transaction.atomic
+def pay(r, token):
+    try:
+        pk = signing.loads(token, salt="checkout", max_age=48 * 3600)
+    except signing.BadSignature:
+        return HttpResponse("Invalid or expired link. Contact support.", status=400)
+    o = get_object_or_404(Order, pk=pk)
+    if o.state != "Accepted":
+        return render(
+            r, "notice.html", {"message": "This order is not awaiting payment."}
+        )
+    if r.method == "POST":
+        c = o.client
         if not settings.STRIPE_KEY:
             paid(o, "demo_" + o.number)
         else:
@@ -270,7 +272,7 @@ def act(r, pk):
 
             api = StripeClient(settings.STRIPE_KEY).v1.checkout.sessions
             session = api.retrieve(o.checkout) if o.checkout else None
-            back = settings.ORIGIN + f"/desk/{pk}/"
+            back = settings.ORIGIN + r.path
             if not session or session.status == "expired":
                 session = api.create(
                     dict(
@@ -298,8 +300,25 @@ def act(r, pk):
                 o.save()
             if session.url:
                 return redirect(session.url)
-            messages.info(r, "Awaiting signed payment confirmation.")
-    return redirect("order", pk=pk)
+            return render(
+                r,
+                "notice.html",
+                {"message": "Awaiting payment confirmation. Check your email."},
+            )
+        return render(
+            r,
+            "notice.html",
+            {"message": "Simulated payment complete. Updates will be sent by email."},
+        )
+    return render(
+        r,
+        "notice.html",
+        {
+            "message": f"{o.number} · 30 days of search · One payment of $299",
+            "pay": True,
+            "demo": not settings.STRIPE_KEY,
+        },
+    )
 
 
 @csrf_exempt
@@ -355,36 +374,25 @@ def page(r, name="index"):
     if name == "referral":
         html = re.sub(
             "Preview only.*?try sharing.",
-            "Sandbox · Use your account code. No real payouts.",
+            "Sandbox · Use the code from your email. No real payouts.",
             html,
             flags=re.S,
         )
-        c = client(r)
-        if c:
-            html = html.replace('id="code"', f'id="code" value="{c.code}"')
     if name in ["request-car", "contact"]:
-        c = client(r)
-        if not c:
-            r.session["after_login"] = "/" + name + ".html"
-            messages.info(r, "Sign in to start your search or contact support.")
-            return redirect("/login/")
         token = secrets.token_hex(16)
         if name == "request-car":
             r.session["request_id"] = token
         html = re.sub(
-            r'<p class="notice">.*?</p>',
+            r'<p(?: id="email-support")? class="notice">.*?</p>',
             '<p class="notice">Sandbox · Use sample details only. No real charges.</p>',
             html,
             flags=re.S,
         )
         html = re.sub(
             r"Skip these fields.*?review your search.",
-            "Your verified email will receive listing updates.",
+            "Use a sample email address for this preview.",
             html,
             flags=re.S,
-        )
-        html = html.replace(
-            'name="Email"', f'name="Email" readonly value="{escape(c.email)}"'
         )
         html = html.replace(
             'method="post">',
@@ -403,59 +411,22 @@ def page(r, name="index"):
     html = html.replace(
         "<head>", '<head><meta name="robots" content="noindex,nofollow">'
     )
-    return HttpResponse(
-        html.replace('href="account.html"', 'href="/desk/"').replace(
-            "<body>", "<body data-server>"
+    if settings.SUPPORT_EMAIL:
+        html = html.replace(
+            "contact.html#email-support", "mailto:" + escape(settings.SUPPORT_EMAIL)
         )
-    )
-
-
-@require_POST
-def favorite(r, pk):
-    c = client(r)
-    if not c or staff(r):
-        raise Http404
-    value = r.POST.get("value")
-    if value not in ("yes", "no"):
-        return HttpResponse(status=400)
-    if not Listing.objects.filter(pk=pk, order__client=c).update(saved=value == "yes"):
-        raise Http404
-    return JsonResponse({"saved": value})
-
-
-def chat(r, pk=None):
-    admin = staff(r)
-    c = client(r)
-    if admin:
-        if pk is None:
-            if r.method != "GET":
-                return HttpResponse(status=405)
-            from django.db.models import Max
-
-            threads = (
-                Client.objects.annotate(last=Max("chatmessage__id"))
-                .filter(last__isnull=False)
-                .order_by("-last")
+        if name == "contact":
+            html = html.replace(
+                '<p class="notice">',
+                f'<p id="email-support"><a href="mailto:{escape(settings.SUPPORT_EMAIL)}">{escape(settings.SUPPORT_EMAIL)}</a></p><p class="notice">',
+                1,
             )
-            return JsonResponse({"threads": list(threads.values("id", "email"))})
-        c = get_object_or_404(Client, pk=pk)
-    elif not c or pk is not None:
-        raise Http404
-    if r.method == "POST":
-        message = r.POST.get("message", "").strip()
-        if not 0 < len(message) <= 1500:
-            return HttpResponse(status=400)
-        if limit("message" + str(admin) + str(c.pk), 80):
-            return HttpResponse(status=429)
-        ChatMessage.objects.create(client=c, staff=admin, text=message)
-    elif r.method != "GET":
-        return HttpResponse(status=405)
-    rows = (
-        ChatMessage.objects.filter(client=c)
-        .order_by("-pk")
-        .values("id", "staff", "text")[:100]
-    )
-    return JsonResponse({"messages": list(rows)[::-1]})
+    elif name == "contact":
+        html = html.replace(
+            '<p class="notice">',
+            '<p id="email-support" class="notice">Email support is not connected yet. ',
+        )
+    return HttpResponse(html)
 
 
 def asset(r, path):
@@ -484,6 +455,6 @@ class Gate:
         ):
             return HttpResponse("Try again in ten minutes.", status=429)
         response = self.get_response(r)
-        if r.path.startswith(("/desk/", "/login/", "/submit/", "/admin/")):
+        if r.path.startswith(("/desk/", "/pay/", "/submit/", "/admin/")):
             response["Cache-Control"] = "private, no-store"
         return response

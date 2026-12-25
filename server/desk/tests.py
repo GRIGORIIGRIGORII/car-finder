@@ -18,9 +18,6 @@ class Workflow(TestCase):
         )
         self.admin = Browser()
         self.admin.force_login(User.objects.create_superuser("staff"))
-        session = self.client.session
-        session["client"] = self.c.pk
-        session.save()
         self.url = f"/desk/{self.o.pk}/action/"
 
     def start(self):
@@ -28,7 +25,14 @@ class Workflow(TestCase):
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Review")
         self.admin.post(self.url, {"action": "Accept"})
-        self.client.post(self.url, {"action": "Pay"})
+        call_command("process")
+        from urllib.parse import urlsplit
+
+        pay = urlsplit(mail.outbox[-1].body.split()[-1]).path
+        self.assertTrue(pay.startswith("/pay/"))
+        self.assertContains(self.client.get(pay), "Simulate payment")
+        self.client.post(pay)
+        self.assertContains(self.client.post(pay), "not awaiting payment")
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Active")
         self.assertEqual((self.o.deadline.date() - self.o.started.date()).days, 30)
@@ -79,11 +83,11 @@ class Workflow(TestCase):
         paid(other, "demo_2")
         self.assertFalse(other.reward)
         self.assertContains(self.admin.get("/desk/"), "$20 referrals")
-        self.assertContains(self.client.get("/desk/"), "My searches")
+        self.assertEqual(self.client.get("/desk/").status_code, 302)
 
     def test_cancel(self):
         self.start()
-        self.client.post(self.url, dict(action="Stop", confirm="on", count="0"))
+        self.admin.post(self.url, dict(action="Stop", confirm="on", count="0"))
         call_command("process")
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Refunded")
@@ -91,10 +95,10 @@ class Workflow(TestCase):
     def test_cancel_after(self):
         self.start()
         self.deliver(1)
-        self.client.post(self.url, dict(action="Stop", confirm="on", count="0"))
+        self.admin.post(self.url, dict(action="Stop", confirm="on", count="0"))
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Active")
-        self.client.post(self.url, dict(action="Stop", confirm="on", count="1"))
+        self.admin.post(self.url, dict(action="Stop", confirm="on", count="1"))
         self.expire()
         self.assertEqual(self.o.state, "Canceled")
         self.assertFalse(self.o.reward)
@@ -104,7 +108,7 @@ class Workflow(TestCase):
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Review")
         other = Order.objects.create(client=self.ref, criteria={})
-        self.assertEqual(self.client.get(f"/desk/{other.pk}/").status_code, 404)
+        self.assertEqual(self.client.get(f"/desk/{other.pk}/").status_code, 302)
         self.assertEqual(
             self.client.post(
                 f"/desk/{other.pk}/action/", {"action": "Pay"}
@@ -167,34 +171,41 @@ class Workflow(TestCase):
         self.assertEqual(self.o.state, "Active")
         self.assertEqual(self.o.events.count(), 1)
 
-    def test_garage_owner(self):
-        self.start()
-        self.deliver(1)
-        item = self.o.matches.get()
-        url = f"/favorite/{item.pk}/"
-        self.assertEqual(self.client.post(url, {"value": "yes"}).status_code, 200)
-        self.assertContains(self.client.get(f"/desk/{self.o.pk}/"), 'data-saved="yes"')
-        session = self.client.session
-        session["client"] = self.ref.pk
-        session.save()
-        self.assertEqual(self.client.post(url, {"value": "no"}).status_code, 404)
-        item.refresh_from_db()
-        self.assertTrue(item.saved)
+    def test_no_account(self):
+        import re
 
-    def test_chat_private(self):
-        thread = f"/chat/{self.c.pk}/"
-        self.assertEqual(Browser().get("/chat/").status_code, 404)
-        self.assertEqual(
-            self.client.post("/chat/", {"message": "Hello"}).status_code, 200
+        for path in ["/chat/", "/login/", "/account.html", "/favorite/1/"]:
+            self.assertEqual(self.client.get(path).status_code, 404)
+        r = self.client.get("/request-car.html")
+        self.assertContains(r, 'name="Email" required')
+        data = dict.fromkeys(
+            ["Accuracy", "Scope", "Completion", "Agreement", "Privacy"], "on"
         )
-        self.assertEqual(self.admin.get("/chat/").json()["threads"][0]["id"], self.c.pk)
-        self.admin.post(thread, {"message": "Welcome"})
-        self.assertEqual(
-            self.client.get("/chat/").json()["messages"][-1]["text"], "Welcome"
+        data.update(
+            {
+                "Email": "new@example.org",
+                "Full name": "Sample",
+                "Budget from ($)": 10000,
+                "Budget to ($)": 20000,
+                "token": re.search('name="token" value="(.*?)"', r.content.decode())[1],
+            }
         )
-        session = self.client.session
-        session["client"] = self.ref.pk
-        session.save()
-        self.assertEqual(self.client.get(thread).status_code, 404)
-        self.assertEqual(self.client.get("/chat/").json()["messages"], [])
-        self.assertEqual(self.client.post(thread, {"message": "Test"}).status_code, 404)
+        self.assertContains(self.client.post("/submit/", data), "No account needed")
+        self.assertEqual(
+            Order.objects.get(client__email="new@example.org").state, "Review"
+        )
+        self.assertContains(self.admin.get(f"/desk/{self.o.pk}/"), self.o.number)
+        self.assertEqual(self.client.get("/pay/invalid/").status_code, 400)
+
+    def test_delivery(self):
+        from unittest.mock import patch
+
+        self.start()
+        with patch("desk.views.send_mail", return_value=0):
+            self.deliver(1)
+        self.assertFalse(self.o.matches.exists())
+        self.deliver(1)
+        self.assertEqual(self.o.matches.count(), 1)
+        self.assertIn("https://example.org/car/1", mail.outbox[-1].body)
+        self.assertEqual(mail.outbox[-1].to, [self.c.email])
+        self.assertNotIn("/desk/", mail.outbox[-1].body)

@@ -159,3 +159,4 @@ if STRIPE_KEY and (
     raise ValueError("Sandbox keys only")
 MIDDLEWARE.append("desk.views.Gate")
 STATIC_ROOT = db_path.parent / "static"
+SUPPORT_EMAIL = os.getenv("FC_SUPPORT_EMAIL", "")

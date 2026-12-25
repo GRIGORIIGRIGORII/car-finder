@@ -1283,9 +1283,6 @@ a.refund-card:is(:hover, :focus-visible) {
   font-weight: inherit;
 }
 
-body:has(.showcase):not(.past-film) .fc-bubble {
-  display: none;
-}
 @keyframes film-arrive {
   from { opacity: 0; transform: translateY(10px); }
 }

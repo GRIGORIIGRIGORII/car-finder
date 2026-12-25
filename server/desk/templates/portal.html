@@ -22,38 +22,26 @@ input:not([type=checkbox]),textarea{display:block;width:100%;border:1px solid #9
 hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 </style>
 <link rel="stylesheet" href="/css/customer.css?v=1">
-<script defer src="/js/customer.js?v=1"></script></head>
-<body data-server {% if admin %}data-staff{% elif customer %}data-member{% endif %}><header><div><a href="/" style="text-decoration:none"><strong><b>///</b> FindCars</strong></a>
+</head>
+<body><header><div><a href="/" style="text-decoration:none"><strong><b>///</b> FindCars</strong></a>
 {% if not login %}<a href="/desk/">Dashboard</a>
 <form action="/leave/" method="post">{% csrf_token %}<button class="secondary">Sign out</button></form>{% endif %}</div></header>
 <main><p>Sandbox · Sample data only · No real charges or payouts</p>
 {% for m in messages %}<article role="alert">{{m}}</article>{% endfor %}
-{% if login %}
-<section style="max-width:480px;margin:6vh auto"><h1>My searches</h1>
-<form method="post">{% csrf_token %}
-{% if verify %}<label>Enter the 8-digit code sent to {{verify.0}}. It expires in ten minutes.
-<input name="pin" autocomplete="one-time-code" inputmode="numeric" required pattern="[0-9]{8}"></label><button>Sign in →</button>
-</form><hr><form method="post">{% csrf_token %}{% endif %}
-<label>Email address<input type="email" autocomplete="email" name="email" required></label><button>Send sign-in code</button></form>
-</section>
-{% elif order %}
-<section class="fc-summary"><small>MY GARAGE / {{order.number}} · {{order.state|upper}}</small>
+{% if order %}
+<section class="fc-summary"><small>REQUEST / {{order.number}} · {{order.state|upper}}</small>
 <h1>{{order.criteria.Make|default:"Any make"}} {{order.criteria.Model}}</h1>
 <p>{{order.client}} · {{order.submitted}} UTC</p>
 <div class="fc-numbers"><div><strong>{{order.state}}</strong>Status</div><div><strong>{{order.days}}</strong>Days left</div><div><strong>{{order.matches.count}}</strong>Verified cars</div></div>
 {% if order.started %}<p>Started {{order.started}} · Ends {{order.deadline}} UTC (exclusive)</p>{% endif %}
 {% if admin and order.reward %}Referral · {{order.reward}} · {{order.referred_by}}{% endif %}</section>
-{% if not admin %}<section class="fc-support"><button data-help type="button">Message our team</button>
-<a href="/pricing.html#cancellation">Cancellation & refund terms →</a></section>{% endif %}
 <section><h2>Search details</h2>
 {% for k,v in order.criteria.items %}<div class="row"><strong>{{k}}</strong><span>{{v}}</span></div>{% endfor %}
 <hr>Agreements accepted · {{order.terms}}
 <form method="post" action="action/">{% csrf_token %}
 {% if order.state == 'Review' and admin %}<p>Confirm local availability and requirements before accepting.</p>
 <button name="action" value="Accept">Accept request</button> <button class="secondary" name="action" value="Decline">Decline</button>
-{% elif order.state == 'Accepted' and not admin %}
-<p>One payment · 30 calendar days · All verified matches. <a href="/pricing.html">Refund policy</a></p>
-<button name="action" value="Pay">{% if demo %}Simulate payment{% else %}Stripe test checkout{% endif %} · $299 →</button>
+{% elif order.state == 'Accepted' %}<button name="action" value="Resend">Resend payment email</button>
 {% elif order.state == 'Active' %}
 {% if admin %}
 <hr><h2>Deliver a verified listing</h2>
@@ -67,7 +55,7 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <label>Seller type<input name="seller" maxlength="100"></label></div>
 <label>Seller contact and call notes<textarea name="details" required rows="5"></textarea></label>
 <label><input type="checkbox" name="verified" required> I checked the mandatory criteria and confirmed price and availability by phone.</label>
-<button name="action" value="Deliver">Publish to account & queue email →</button></form><form method="post" action="action/">{% csrf_token %}
+<button name="action" value="Deliver">Email listing →</button></form><form method="post" action="action/">{% csrf_token %}
 {% endif %}
 <hr><details><summary>Stop this search</summary>
 <input type="hidden" name="count" value="{{order.matches.count}}">
@@ -97,8 +85,8 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <section class="banner"><small>FINDCARS / {% if admin %}OPERATIONS{% else %}MY ACCOUNT{% endif %}</small>
 <h1>{% if admin %}Search operations{% else %}My searches{% endif %}</h1>
 {% if admin %}<p>${{gross}} collected before pending refunds · ${{due}} referrals to review</p>
-<button type="button" data-help>Client chat</button> <a href="/admin/">Support & email queue →</a>
-{% else %}<p>{{customer.email}}</p><div class="row"><a class="btn" href="/request-car.html">Start a search →</a><a href="/contact.html">Contact support</a></div>{% endif %}</section>
+<a href="/admin/">Support & email queue →</a>
+{% endif %}</section>
 {% if admin %}<article class="grid">{% for k,n in stats.items %}<div class="tile">{{k}}<strong>{{n}}</strong></div>{% endfor %}</article>
 {% for t in tickets %}<article><a href="/admin/desk/ticket/{{t.pk}}/change/">Support · {{t.client}}</a> {{t.message}}</article>{% endfor %}{% endif %}
 <section><h2>Search requests</h2>
@@ -106,9 +94,4 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 {% if admin %}{{o.client}}{% endif %}<span class="status">{{o.state}}</span>
 <span>{{o.matches.count}} matches · {{o.days}} days left</span></div>
 {% empty %}No requests yet.{% endfor %}</section>
-{% if not admin %}{% for t in tickets %}<article><h2>Support · #{{t.pk}}</h2><p>{{t.message}}</p><strong>{{t.reply|default:"Awaiting reply"}}</strong></article>{% endfor %}
-<section><h2>Share FindCars · $20</h2>
-<p>Earn $20 per eligible first order. Tell friends you may earn a reward. <a href="/referral.html">Referral terms</a></p>
-<label>Your referral link<input readonly value="{{origin}}/?ref={{customer.code}}"></label>
-Eligible and recorded rewards · ${{earned}}</section>{% endif %}
 {% endif %}</main></body></html>

@@ -4,16 +4,13 @@ from desk import views as v
 from django.views.decorators.cache import never_cache
 
 urlpatterns = [
-    path("favorite/<int:pk>/", v.favorite),
-    path("chat/", never_cache(v.chat)),
-    path("chat/<int:pk>/", never_cache(v.chat)),
     path("admin/", admin.site.urls),
-    path("login/", v.login),
     path("leave/", v.leave),
     path("desk/", v.desk),
     path("desk/<int:pk>/", v.desk, name="order"),
     path("desk/<int:pk>/action/", v.act),
     path("submit/", v.submit),
+    path("pay/<str:token>/", never_cache(v.pay)),
     path("stripe/", v.webhook),
     path("", never_cache(v.page)),
     re_path(r"^(?P<name>[a-z-]+)\.html$", never_cache(v.page)),

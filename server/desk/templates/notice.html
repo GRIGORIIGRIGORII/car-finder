@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>FindCars · Request</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><header><div><a class="logo" href="/">FindCars</a></div></header>
+<main><article><small>Sandbox · No real charges</small><h1>{{message}}</h1>
+{% if pay %}<p>All verified listings will arrive separately by email. <a href="/pricing.html#cancellation">Refund and cancellation terms</a></p>
+<form method="post">{% csrf_token %}<button class="btn">{% if demo %}Simulate payment{% else %}Stripe test checkout{% endif %} · $299</button></form>{% endif %}
+<p><a href="/contact.html">Contact support</a> · <a href="/">Home</a></p></article></main></body></html>
