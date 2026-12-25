@@ -6,12 +6,12 @@
 }
 .fc-trust,.fc-summary,.fc-price {
   color:white;
-  background:radial-gradient(ellipse at top left,#1c405f,transparent 70%),#010e24;
+  background:radial-gradient(ellipse at top left,#3072be,transparent 70%),#2058a4;
 }
 .fc-trust {padding:clamp(38px,6vw,82px) 0;scroll-margin-top:80px}
 .fc-trust .wrap {display:grid;grid-template-columns: 4fr 5fr;align-items:center;gap:5%}
-.fc-trust small,.fc-summary small {color:#ff7584}
-.fc-trust em,.fc-summary b {color:#ff7584}
+.fc-trust small,.fc-summary small {color: #ffe3e7}
+.fc-trust em,.fc-summary b {color: #ffe3e7}
 .fc-trust ul {list-style:none;padding:0;margin:22px 0}
 .fc-trust li {position:relative;padding:7px 0 7px 26px}
 .fc-trust li:before {content:'✓';color:#9bcaff;position:absolute;left:0;font-weight:900}
@@ -28,7 +28,7 @@
 .fc-price,.fc-summary {border-radius:20px;padding:clamp(18px,3vw,36px);margin:20px 0}
 .fc-price div {display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
 .fc-price div strong {font:bold italic clamp(44px,6vw,68px)/1 system-ui;letter-spacing:-.06em;color:white}
-.fc-price div b {font:900 clamp(18px,2.2vw,26px)/1.2 system-ui;color:#ff7584}
+.fc-price div b {font:900 clamp(18px,2.2vw,26px)/1.2 system-ui;color: #ffe3e7}
 .fc-price p {color:#deebfb;margin:12px 0 0}
 .fc-price p strong {color:white}
 @media(max-width:850px) {
@@ -42,7 +42,7 @@
 .inbox h2 {font-size:clamp(28px,3.6vw,44px);max-width:25ch}
 .inbox p {max-width:66ch;color:#435a76}
 .inbox a {font-weight:750;color:#aa1030}
-.email-help {position:fixed;right:14px;bottom:18px;z-index:6;background:#010e24;color:#ff7584;border:1px solid #ff7584;border-radius:28px;padding:11px 16px;font:700 14px system-ui;text-decoration:none}
+.email-help {position:fixed;right:14px;bottom:18px;z-index:6;background:#2058a4;color: #ffe3e7;border:1px solid #ff7584;border-radius:28px;padding:11px 16px;font:700 14px system-ui;text-decoration:none}
 .email-help:before {content:"✉";margin-right:7px}
 #email-support {scroll-margin-top:110px}
 body:has(.showcase):not(.past-film) .email-help {display:none}
@@ -54,29 +54,29 @@ body:has(.showcase):not(.past-film) .email-help {display:none}
 
 b.daily-rate {
   display: inline-block;
-  color: #ff7584;
+  color: #ffe3e7;
   font-size: .92em;
   font-weight: 800;
   white-space: nowrap;
 }
 .stats b.daily-rate, article b.daily-rate { color: #aa1030; }
-.total b.daily-rate { color: #ff7584; }
+.total b.daily-rate { color: #ffe3e7; }
 .dock b.daily-rate { font-size: 12px; }
 
 a[href^="mailto:"] {overflow-wrap:anywhere}
 .support-box {
   margin:24px 0;
   padding:clamp(16px,4vw,30px);
-  background:linear-gradient(125deg,#183755,#010e24);
+  background:linear-gradient(125deg,#3072be,#2058a4);
   border-radius:18px;
   scroll-margin-top:100px;
 }
-.support-box small {color:#ff7584}
+.support-box small {color: #ffe3e7}
 .support-box p,.support-box p a {color:#edf5ff}
 .support-box p:first-of-type {font-size:clamp(17px,4.7vw,24px);font-weight:750;margin:12px 0}
 #copy-email {
   background:transparent;
-  color:#ff7584;
+  color: #ffe3e7;
   border:1px solid #ff7584;
   border-radius:8px;
   font:600 15px system-ui;
@@ -96,12 +96,12 @@ header > div {width:min(94%,1380px)}
 .btn {color:white;background:var(--fire)}
 .btn:hover,.hero:hover .btn {background:#b50826}
 footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
- background:linear-gradient(#010e24a8,#010e24da),var(--flag),var(--ink);
+ background:linear-gradient(#2058a498,#2058a4d9),var(--flag),var(--ink);
  color:white
 }
 main>article>h1:first-child {border-radius:16px;padding:clamp(22px,4vw,52px) 5%;font-style:italic;font-weight:900;border-bottom:4px solid var(--fire)}
-nav a:hover,.hero span,.hero small {color:#ff8190}
-.showcase {background:linear-gradient(#010e2440,#010e2466 25%,#010e24 60%),url(../stars.webp) top center/100% 60% no-repeat,var(--ink);padding-top:clamp(10px,2vw,28px)}
+nav a:hover,.hero span,.hero small {color:#ffe3e7}
+.showcase {background:linear-gradient(#2058a438,#2058a455 25%,#2058a4 60%),url(../stars.webp) top center/100% 60% no-repeat,var(--ink);padding-top:clamp(10px,2vw,28px)}
 .showcase .film-pitch em {animation:none;background:none;color:var(--stripe)}
 .showcase .service-name {font-weight:500;font-size:clamp(16px,4.6vw,24px);line-height:1.24;margin-bottom:1.2em}
 .film-frame {width:min(94%,820px,110svh)}
@@ -131,3 +131,11 @@ nav a:hover,.hero span,.hero small {color:#ff8190}
 .film-perks b {display:inline}
 .film-perks b.daily-rate {display:inline-block}
 .logo:before {content:"";display:inline-block}
+.showcase,footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
+ background-blend-mode:normal,screen;
+}
+.logo span,.showcase .film-pitch em {
+ text-shadow:0 2px 3px #062659;
+ -webkit-text-stroke:.022em white;
+}
+.film-perks svg {filter:drop-shadow(0 1px 1px #082858)}
