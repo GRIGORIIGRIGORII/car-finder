@@ -30,6 +30,7 @@ def paid(order, intent):
         ).exists()
     ):
         order.reward = "Pending"
+    order.received_usd = 299
     order.intent = intent
     order.started = now
     order.deadline = now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(
@@ -62,7 +63,7 @@ def end(order, cancel=False):
         alert(order, "Refund triggered")
     elif expired:
         order.state = "Completed"
-        if order.reward:
+        if order.reward == "Pending":
             order.reward = "Eligible"
         notify(
             order,
@@ -83,6 +84,11 @@ def end(order, cancel=False):
 def process_refund(order):
     if order.state != "Refund due":
         return
+    if not order.intent or order.received_usd != 299 or order.refunded_usd:
+        order.state = "Refund review"
+        order.save(update_fields=["state"])
+        alert(order, "Check original payment")
+        return
     if order.intent.startswith("demo_"):
         order.refund = "demo_" + order.number
         status = "succeeded"
@@ -94,13 +100,15 @@ def process_refund(order):
             api.retrieve(order.refund)
             if order.refund
             else api.create(
-                {"payment_intent": order.intent, "amount": 29900},
+                {"payment_intent": order.intent, "amount": order.received_usd * 100},
                 options={"idempotency_key": "refund-" + order.intent},
             )
         )
         order.refund = result.id
         status = result.status
     if status == "succeeded":
+        order.refunded_usd = order.received_usd
+        order.refunded_at = timezone.now()
         order.state = "Refunded"
         notify(
             order,

@@ -5,7 +5,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core import signing
 from .emailing import send_update, prepare_photos
-from django.db.models import Q, Count
+from django.db.models import Q, Count, Sum
 from django.core.validators import validate_email, URLValidator
 from django.core.exceptions import ValidationError
 from django.http import HttpResponse, Http404
@@ -68,20 +68,22 @@ def desk(r, pk=None):
             ]
         }
         data["tickets"] = Ticket.objects.filter(resolved=False)
-        data["gross"] = (
-            299 * orders.filter(started__isnull=False).exclude(state="Refunded").count()
-        )
+        data["gross"] = orders.aggregate(
+            value=Sum("received_usd", default=0) - Sum("refunded_usd", default=0)
+        )["value"]
         data["due"] = 20 * orders.filter(reward="Eligible").count()
     if pk:
         data["order"] = get_object_or_404(orders, pk=pk)
     else:
-        data["refunded"] = 299 * orders.filter(state="Refunded").count()
+        data["refunded"] = orders.aggregate(value=Sum("refunded_usd", default=0))[
+            "value"
+        ]
         data["outstanding"] = (
             299 * orders.filter(state__in=["Refund due", "Refund review"]).count()
         )
-        data["recorded"] = 20 * orders.filter(reward="Recorded").count()
+        data["recorded"] = orders.aggregate(value=Sum("bonus_usd", default=0))["value"]
         data["failed"] = Notice.objects.filter(sent=None, attempts__gte=10).count()
-        q = r.GET.get("q", "").strip()[:100]
+        q = r.GET.get("q", "").strip()[:280]
         data["q"] = q
         state = r.GET.get("state")
         if state in data["stats"]:
@@ -92,6 +94,14 @@ def desk(r, pk=None):
             num = q.upper().removeprefix("FC-")
             if num.isdecimal() and len(num) < 16:
                 match |= Q(pk=int(num))
+            parts = q.split()
+            if len(parts) == 2:
+                key = parts[0].upper().removeprefix("FC-")
+                match = (
+                    Q(pk=int(key), client__email=parts[1].lower())
+                    if key.isdecimal() and len(key) < 16
+                    else Q(pk__in=[])
+                )
             orders = orders.filter(match)
         data["orders"] = orders.annotate(
             total=Count("matches", filter=Q(matches__exclusion=""))
@@ -115,6 +125,17 @@ def submit(r):
     if p.get("Service") == "Contact":
         if not p.get("Message", "").strip():
             return HttpResponse(status=400)
+        number = p.get("Request number", "").strip().upper()
+        if number:
+            pk = number.removeprefix("FC-")
+            if not (
+                pk.isdecimal()
+                and len(pk) < 16
+                and Order.objects.filter(pk=int(pk), client__email=email).exists()
+            ):
+                return HttpResponse(
+                    "Check the request number and email together.", status=400
+                )
         Ticket.objects.create(
             client=Client.objects.get_or_create(email=email)[0],
             message=" · ".join(
@@ -172,7 +193,14 @@ def submit(r):
         .filter(code=p.get("Referral code", "").strip().upper())
         .first()
     )
-    o = Order(client=c, criteria=d, referred_by=ref)
+    o, created = Order.objects.get_or_create(
+        client=c, defaults={"criteria": d, "referred_by": ref}
+    )
+    if not created:
+        return HttpResponse(
+            "Use a different email for each search request. For an existing request, contact support from its original email.",
+            status=409,
+        )
     notify(
         o,
         "Request received",
@@ -193,8 +221,10 @@ def act(r, pk):
     admin = staff(r)
     if not admin:
         raise Http404
-    o = get_object_or_404(Order, pk=pk)
+    o = get_object_or_404(Order.objects.select_for_update(), pk=pk)
     a = r.POST.get("action")
+    if a in {"Stop", "Exclude", "Record"} and not o.matches_identity(r.POST):
+        return HttpResponse("Check the request number and email together.", status=400)
     end(o)
     if admin and a in ["Accept", "Decline"] and o.state == "Review":
         o.state = "Accepted" if a == "Accept" else "Declined"
@@ -232,7 +262,7 @@ def act(r, pk):
             messages.error(r, "Vehicle already delivered.")
         else:
             specs = {
-                k: r.POST.get(k, "").strip()[:100]
+                k: r.POST.get(k, "").strip()[:280]
                 for k in ["vehicle", "price", "mileage", "city", "seller"]
             }
             if not (
@@ -302,9 +332,19 @@ def act(r, pk):
             messages.error(r, "Listings changed. Review before stopping.")
         else:
             end(o, True)
-    elif admin and a == "Record" and o.reward == "Eligible":
+    elif (
+        admin
+        and a == "Record"
+        and o.reward == "Eligible"
+        and o.referred_by_id
+        and o.state == "Completed"
+        and not o.bonus_usd
+        and o.received_usd == 299
+    ):
         o.reward = "Recorded"
-        o.save(update_fields=["reward"])
+        o.bonus_usd = 20
+        o.bonus_recorded_at = timezone.now()
+        o.save(update_fields=["reward", "bonus_usd", "bonus_recorded_at"])
     return redirect("order", pk=pk)
 
 
@@ -314,7 +354,7 @@ def pay(r, token):
         pk = signing.loads(token, salt="checkout", max_age=48 * 3600)
     except signing.BadSignature:
         return HttpResponse("Invalid or expired link. Contact support.", status=400)
-    o = get_object_or_404(Order, pk=pk)
+    o = get_object_or_404(Order.objects.select_for_update(), pk=pk)
     if o.state == "Active" and o.checkout:
         return render(
             r,
@@ -412,8 +452,12 @@ def webhook(r):
             and s.mode == "payment"
             and s.payment_intent
         ):
-            o = Order.objects.filter(checkout=s.id).first()
+            o = Order.objects.select_for_update().filter(checkout=s.id).first()
             if o and s.metadata.order == str(o.pk):
+                if (
+                    getattr(s, "customer_email", "") or ""
+                ).strip().lower() != o.client.email:
+                    return HttpResponse("Checkout email mismatch", status=400)
                 paid(o, s.payment_intent)
     return HttpResponse("ok")
 

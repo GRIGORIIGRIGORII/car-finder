@@ -6,7 +6,7 @@ from django.core.management import call_command
 from django.core import mail
 from django.utils import timezone
 from .models import Client, Order
-from .service import paid
+from django.db import IntegrityError, transaction
 
 
 class Workflow(TestCase):
@@ -16,6 +16,7 @@ class Workflow(TestCase):
         self.o = Order.objects.create(
             client=self.c, criteria={"Make": "Toyota"}, referred_by=self.ref
         )
+        self.pair = dict(request_number=self.o.number, request_email=self.c.email)
         self.admin = Browser()
         self.admin.force_login(User.objects.create_superuser("staff"))
         self.url = f"/desk/{self.o.pk}/action/"
@@ -81,17 +82,16 @@ class Workflow(TestCase):
         self.assertEqual(self.o.matches.count(), 4)
         self.assertEqual(self.o.state, "Completed")
         self.assertEqual(self.o.reward, "Eligible")
-        other = Order.objects.create(
-            client=self.c, criteria={}, state="Accepted", referred_by=self.ref
-        )
-        paid(other, "demo_2")
-        self.assertFalse(other.reward)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Order.objects.create(client=self.c, criteria={})
         self.assertContains(self.admin.get("/desk/"), "Referrals due<strong>$20")
         self.assertEqual(self.client.get("/desk/").status_code, 302)
 
     def test_cancel(self):
         self.start()
-        self.admin.post(self.url, dict(action="Stop", confirm="on", count="0"))
+        self.admin.post(
+            self.url, dict(**self.pair, action="Stop", confirm="on", count="0")
+        )
         call_command("process")
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Refunded")
@@ -99,10 +99,14 @@ class Workflow(TestCase):
     def test_cancel_after(self):
         self.start()
         self.deliver(1)
-        self.admin.post(self.url, dict(action="Stop", confirm="on", count="0"))
+        self.admin.post(
+            self.url, dict(**self.pair, action="Stop", confirm="on", count="0")
+        )
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Active")
-        self.admin.post(self.url, dict(action="Stop", confirm="on", count="1"))
+        self.admin.post(
+            self.url, dict(**self.pair, action="Stop", confirm="on", count="1")
+        )
         self.expire()
         self.assertEqual(self.o.state, "Canceled")
         self.assertFalse(self.o.reward)
@@ -130,7 +134,7 @@ class Workflow(TestCase):
         self.o.checkout = "cs_test"
         self.o.save()
 
-        def send(amount):
+        def send(amount, email=self.c.email):
             body = json.dumps(
                 dict(
                     object="event",
@@ -141,6 +145,7 @@ class Workflow(TestCase):
                             object="checkout.session",
                             id="cs_test",
                             metadata=dict(order=str(self.o.pk)),
+                            customer_email=email,
                             mode="payment",
                             payment_intent="pi_1",
                             payment_status="paid",
@@ -168,6 +173,8 @@ class Workflow(TestCase):
             ).status_code,
             400,
         )
+        send(29900, self.ref.email)
+        self.assertEqual(self.o.state, "Accepted")
         send(100)
         self.assertEqual(self.o.state, "Accepted")
         send(29900)
@@ -195,6 +202,11 @@ class Workflow(TestCase):
             }
         )
         self.assertContains(self.client.post("/submit/", data), "No account needed")
+        data["token"] = self.client.get("/request-car.html").wsgi_request.session[
+            "request_id"
+        ]
+        data["Email"] = " NEW@Example.ORG "
+        self.assertEqual(self.client.post("/submit/", data).status_code, 409)
         self.assertEqual(
             Order.objects.get(client__email="new@example.org").state, "Review"
         )
@@ -256,6 +268,7 @@ class Workflow(TestCase):
         self.admin.post(
             self.url,
             {
+                **self.pair,
                 "action": "Exclude",
                 "listing": self.o.matches.first().pk,
                 "reason": "Incorrect model",
@@ -281,9 +294,13 @@ class Workflow(TestCase):
         self.expire()
         before = len(mail.outbox)
         for _ in range(2):
-            self.admin.post(self.url, {"action": "Record"})
+            self.admin.post(self.url, {**self.pair, "action": "Record"})
         call_command("process")
         self.assertEqual(before, len(mail.outbox))
+        self.o.refresh_from_db()
+        self.assertEqual(
+            (self.o.received_usd, self.o.bonus_usd, self.o.balance_usd), (299, 20, 279)
+        )
         self.assertContains(self.admin.get("/desk/"), "recorded · $20")
         self.assertContains(self.admin.get("/admin/desk/client/"), self.c.email)
 
@@ -294,6 +311,7 @@ class Workflow(TestCase):
         from types import SimpleNamespace
 
         self.o.state = "Refund due"
+        self.o.received_usd = 299
         self.o.intent = "pi_test"
         self.o.save()
         with patch("stripe.StripeClient") as client:
@@ -349,3 +367,67 @@ class Workflow(TestCase):
             api.retrieve.assert_called_once_with("cs_test")
         self.o.refresh_from_db()
         self.assertEqual(self.o.state, "Accepted")
+
+    def test_pair_required(self):
+        self.start()
+        for mismatch in [
+            dict(request_number="FC-999999"),
+            dict(request_email=self.ref.email),
+        ]:
+            post = {
+                **self.pair,
+                **mismatch,
+                "action": "Stop",
+                "confirm": "on",
+                "count": "0",
+            }
+            self.assertEqual(self.admin.post(self.url, post).status_code, 400)
+        self.o.refresh_from_db()
+        self.assertEqual(self.o.state, "Active")
+        self.assertIsNone(self.o.refund)
+
+    def test_bonus_preserved_after_refund(self):
+        self.start()
+        for i in range(3):
+            self.deliver(i)
+        self.expire()
+        self.admin.post(self.url, {**self.pair, "action": "Record"})
+        self.admin.post(
+            self.url,
+            {
+                **self.pair,
+                "action": "Exclude",
+                "listing": self.o.matches.first().pk,
+                "reason": "Incorrect model",
+            },
+        )
+        call_command("process")
+        self.o.refresh_from_db()
+        self.assertEqual(
+            (
+                self.o.received_usd,
+                self.o.refunded_usd,
+                self.o.bonus_usd,
+                self.o.balance_usd,
+            ),
+            (299, 299, 20, -20),
+        )
+        self.assertIsNotNone(self.o.refunded_at)
+        self.assertIsNotNone(self.o.bonus_recorded_at)
+
+    def test_pair_search_and_support(self):
+        for email, valid in [(self.c.email, True), (self.ref.email, False)]:
+            response = self.admin.get("/desk/", {"q": self.o.number + " " + email})
+            self.assertEqual(
+                list(response.context["orders"]), [self.o] if valid else []
+            )
+            response = self.client.post(
+                "/submit/",
+                {
+                    "Service": "Contact",
+                    "Email": email,
+                    "Request number": self.o.number,
+                    "Message": "Question",
+                },
+            )
+            self.assertEqual(response.status_code, 200 if valid else 400)

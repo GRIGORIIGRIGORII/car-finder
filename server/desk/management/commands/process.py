@@ -17,11 +17,11 @@ class Command(BaseCommand):
             state="Active", deadline__lte=timezone.now()
         ).values_list("pk", flat=True):
             with transaction.atomic():
-                end(Order.objects.get(pk=pk))
+                end(Order.objects.select_for_update().get(pk=pk))
         for pk in Order.objects.filter(state="Refund due").values_list("pk", flat=True):
             try:
                 with transaction.atomic():
-                    o = Order.objects.get(pk=pk)
+                    o = Order.objects.select_for_update().get(pk=pk)
                     if o.state == "Refund due":
                         process_refund(o)
             except Exception as e:

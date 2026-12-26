@@ -44,6 +44,16 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <div class="fc-numbers"><div><strong>{{order.state}}</strong>Status</div><div><strong>{{order.days}}</strong>Days left</div><div><strong>{{order.qualifying}}</strong>Verified cars</div></div>
 {% if order.started %}<p>Started {{order.started}} · Ends {{order.deadline}} UTC (exclusive)</p>{% endif %}
 {% if admin and order.reward %}Referral · {{order.reward}} · {{order.referred_by}}{% endif %}</section>
+<section><h2>Request finances · USD</h2>
+<p>{{order.number}} · {{order.client.email}}</p>
+<div class="row"><strong>Received</strong><span>${{order.received_usd}} {% if order.started %}· {{order.started}} UTC{% endif %}</span></div>
+{% if order.intent %}<p>Payment ID · {{order.intent}}</p>{% endif %}
+<div class="row"><strong>Referral paid</strong><span>${{order.bonus_usd}} {% if order.bonus_recorded_at %}· {{order.bonus_recorded_at}} UTC{% endif %}</span></div>
+<div class="row"><strong>Refunded</strong><span>${{order.refunded_usd}} {% if order.refunded_at %}· {{order.refunded_at}} UTC{% endif %}</span></div>
+{% if order.refund %}<p>Refund ID · {{order.refund}}</p>{% endif %}
+<div class="row"><strong>Balance before fees</strong><span>${{order.balance_usd}}</span></div>
+<p>Test records only. Refunds go back to the original payment. Recording a bonus does not transfer funds.</p>
+</section>
 <section><h2>Search details</h2>
 {% for k,v in order.criteria.items %}<div class="row"><strong>{{k}}</strong><span>{{v}}</span></div>{% endfor %}
 <hr>Agreements accepted · {{order.terms}}
@@ -70,9 +80,11 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <input type="hidden" name="count" value="{{order.qualifying}}">
 <label><input type="checkbox" name="confirm" required>
 {% if order.qualifying %}Stop early without a refund. This ends the 30-day guarantee, subject to applicable law.{% else %}Cancel before the first listing for a full $299 refund.{% endif %}</label>
+{% include "confirm_request.html" %}
 <button name="action" value="Stop">Confirm cancellation</button></details>
 {% elif admin and order.reward == 'Eligible' %}
 <p>Check eligibility and duplicate accounts first. No funds will be transferred.</p>
+{% include "confirm_request.html" %}
 <button name="action" value="Record">Record $20 test payout</button>
 {% endif %}</form></section>
 <section {% if not admin %}class="fc-garage"{% endif %}><h2>Verified listings · {{order.qualifying}}</h2>
@@ -92,6 +104,7 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 <form action="action/" method="post">{% csrf_token %}<input type="hidden" name="listing" value="{{item.pk}}">
 <label>Internal reason<input name="reason" required maxlength="250"></label>
 <p>This removes the listing from the guarantee count and can trigger a full refund.</p>
+{% include "confirm_request.html" %}
 <button name="action" value="Exclude">Exclude and recheck guarantee</button></form></details>
 {% endif %}</div>
 {% empty %}Verified matches will appear here as we find them.{% endfor %}</section>
@@ -115,7 +128,7 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 {% for t in tickets %}<article><a href="/admin/desk/ticket/{{t.pk}}/change/">Support · {{t.client}}</a> {{t.message}}</article>{% endfor %}{% endif %}
 <section><h2>Search requests</h2>
 <form method="get" class="grid">
-<input aria-label="Request number or email" name="q" value="{{q}}" placeholder="FC-000001 or email">
+<input aria-label="Request number, email, or both" name="q" value="{{q}}" placeholder="FC-000001 name@example.com">
 <select name="state" aria-label="Status" style="padding:12px;border-radius:8px;font:inherit"><option value="">All statuses</option>{% for k in stats %}<option {% if k == state %}selected{% endif %}>{{k}}</option>{% endfor %}</select>
 <button>Filter requests</button></form>
 {% for o in orders %}<hr><div class="row"><a href="/desk/{{o.pk}}/">{{o.number}} · {{o.criteria.Make|default:"Any make"}} {{o.criteria.Model}}</a>

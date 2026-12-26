@@ -12,6 +12,18 @@ class Client(models.Model):
     email = models.EmailField(unique=True)
     code = models.CharField(max_length=12, unique=True, default=code)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                models.functions.Lower(models.functions.Trim("email")),
+                name="client_email_normalized",
+            )
+        ]
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.email
 
@@ -31,6 +43,27 @@ class Order(models.Model):
     intent = models.CharField(max_length=120, unique=True, null=True)
     checkout = models.CharField(max_length=120, null=True)
     refund = models.CharField(max_length=120, null=True)
+
+    received_usd = models.PositiveIntegerField(default=0)
+    refunded_usd = models.PositiveIntegerField(default=0)
+    bonus_usd = models.PositiveIntegerField(default=0)
+    bonus_recorded_at = models.DateTimeField(null=True)
+    refunded_at = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["client"], name="one_search_per_client")
+        ]
+
+    @property
+    def balance_usd(self):
+        return self.received_usd - self.refunded_usd - self.bonus_usd
+
+    def matches_identity(self, data):
+        return (
+            data.get("request_number", "").strip().upper() == self.number
+            and data.get("request_email", "").strip().lower() == self.client.email
+        )
 
     @property
     def number(self):
