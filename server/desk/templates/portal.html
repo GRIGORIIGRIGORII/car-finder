@@ -30,9 +30,9 @@ hr{border:none;border-top:1px solid #d7e1ee;margin:16px 0}
 .metrics .attention{background:#fff1df;color:#943903}
 @media(max-width:600px){header>div{padding:13px;gap:6px;font-size:14px}header strong{font-size:21px}header button{padding:9px;font-size:14px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px}.metrics .tile{padding:7px;font-size:12px}.tile strong{font-size:19px}}
 </style>
-<link rel="stylesheet" href="/css/customer.css?v=stars6">
+<link rel="stylesheet" href="/css/customer.css?v=domain16">
 </head>
-<body><header><div><a href="/" style="text-decoration:none"><strong class="logo">FindCars<span>USA</span></strong></a>
+<body><header><div><a href="/" style="text-decoration:none"><strong class="logo">FindCars<span>USA</span><i class="logo-domain">.com</i></strong></a>
 {% if not login %}{% if order %}<a href="/desk/">All orders</a>{% endif %}
 <form action="/leave/" method="post">{% csrf_token %}<button class="secondary">Sign out</button></form>{% endif %}</div></header>
 <main><p>Sandbox · Sample data only · No real charges or payouts</p>

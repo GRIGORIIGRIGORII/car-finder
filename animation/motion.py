@@ -42,7 +42,8 @@ def logo(x,y,k=1):
   path(F,0,*[(a+r*sin(i*pi/5),-8-j-r*cos(i*pi/5)) for i in range(10) for r in [8 if i%2==0 else 3.6]])
   b=-174-4*j
   path(O,0,(b,3+6*j),(b+49,0+7*j),(b+46,5+7*j),(b-3,7+6*j))
- txt('FindCars',-34,0,41,F,192,1);txt('USA',108,0,41,O,92,1);end()
+ txt('FindCars',-34,0,41,F,192,1);txt('USA',108,0,41,O,92,1)
+ txt('.com',130,24,17,F,47,1);end()
 def ease(a,d=.45):
  q=max(0,min(1,(t-a)/d));return q*q*(3-2*q)
 def pop(a,d=.5):

@@ -94,6 +94,8 @@ header > div {width:min(94%,1380px)}
 .logo {display:inline-flex;gap:0;color:white;font-weight:950;letter-spacing:-.065em;white-space:nowrap}
 .logo:before {margin:0 .13em 0 0;width:1.68em;height:.96em;background:url(../crest.svg?v=stars6) center/contain no-repeat;transform:none}
 .logo span {color:var(--brand-red)}
+.logo {position:relative;top:-.13em}
+.logo-domain {position:absolute;right:0;top:calc(50% + .82em);color:white;font:italic 750 .45em/1 system-ui,sans-serif;letter-spacing:.01em}
 .btn {color:white;background:var(--brand-red)}
 .btn:hover,.hero:hover .btn {background:var(--brand-red)}
 footer,.fc-summary,.fc-price,main>article>h1:first-child,aside:has(#total) {
