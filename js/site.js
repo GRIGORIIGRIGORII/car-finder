@@ -26,7 +26,6 @@ if (form?.elements.Service?.value === "Car") {
   for (const [key, name] of Object.entries({
     make: "Make",
     city: "ZIP code / city",
-    budget: "Budget to ($)",
   })) {
     const field = form.elements[name];
     const value = params.get(key);
@@ -48,7 +47,29 @@ if (form) {
   }
   const low = form.elements["Budget from ($)"];
   const high = form.elements["Budget to ($)"];
-  if (low) low.oninput = () => (high.min = Math.max(+low.min, +low.value));
+  if (low && high && low.tagName === "SELECT") {
+    const dollars = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", maximumFractionDigits: 0,
+    });
+    for (let amount = 10000; amount <= 100000; amount += 1000) {
+      for (const field of [low, high]) {
+        field.add(new Option(dollars.format(amount), String(amount)));
+      }
+    }
+    const budget = params.get("budget");
+    if (budget && [...high.options].some(option => option.value === budget)) {
+      high.value = budget;
+    }
+    function syncBudget() {
+      if (high.value && +high.value < +low.value) high.value = "";
+      for (const option of high.options) {
+        option.disabled = !!option.value && +option.value < +low.value;
+      }
+    }
+    low.addEventListener("change", syncBudget);
+    window.addEventListener("pageshow", syncBudget);
+    syncBudget();
+  }
 
   const from = form.elements["Year from"];
   const to = form.elements["Year to"];
@@ -215,7 +236,9 @@ if (byId("car-form")) {
         const term = document.createElement("dt"),
           detail = document.createElement("dd");
         term.textContent = key;
-        detail.textContent = value;
+        detail.textContent = key === "Budget from ($)" || key === "Budget to ($)"
+          ? form.elements[key].selectedOptions[0].textContent
+          : value;
         list.append(term, detail);
       }
     }
