@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/live.css?v=stars6" />
     <script defer src="js/analytics.js"></script>
     <script defer src="js/live.js?v=catalog1"></script>
-    <script defer="" src="js/site.js?v=flag1"></script>
+    <script defer="" src="js/site.js?v=area2"></script>
     <link rel="stylesheet" href="css/catalog.css?v=stars6" />
     <script defer src="js/vehicles.js"></script>
     <script defer src="js/catalog.js"></script>
@@ -197,8 +197,9 @@
                   required=""
                   type="number" /></label
               ><label
-                >ZIP code / city<input name="ZIP code / city" type="text"
-              /></label>
+                >ZIP code or city<input name="ZIP code / city" maxlength="100" autocomplete="postal-code" type="text" /></label>
+              <label>State (two letters)<input name="State" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}" placeholder="NY" /></label>
+              <label>Search radius (miles)<input name="Radius (miles)" type="number" min="1" max="5000" placeholder="e.g. 50" /></label>
             </div>
           </fieldset>
           <fieldset class="step">
@@ -246,7 +247,7 @@
           </fieldset>
           <fieldset class="step">
             <legend>Your contact details</legend>
-            <p>No sign-up required. Use a different email address for each search request. We’ll send all updates and verified listings for this request to that address.</p>
+            <p>No sign-up required. You can reuse this email once your search is completed or your full refund is confirmed. We’ll send all updates and verified listings for this request to that address.</p>
             <p>
               Skip these fields to preview payment, or use sample details to
               review your search.

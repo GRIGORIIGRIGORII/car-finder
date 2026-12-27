@@ -22,7 +22,7 @@ if (ref) {
 }
 const params = new URLSearchParams(location.search);
 const form = document.querySelector("form");
-if (form?.elements.Service.value === "Car") {
+if (form?.elements.Service?.value === "Car") {
   for (const [key, name] of Object.entries({
     make: "Make",
     city: "ZIP code / city",
@@ -34,6 +34,18 @@ if (form?.elements.Service.value === "Car") {
   }
 }
 if (form) {
+  const radius = form.elements["Radius (miles)"];
+  const area = form.elements["ZIP code / city"];
+  const state = form.elements.State;
+  if (radius && area && state) {
+    const codes = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP".split(" ");
+    function validateArea() {
+      area.setCustomValidity(radius.value && !area.value.trim() ? "Enter the ZIP code or city to measure from." : "");
+      state.setCustomValidity(state.value && !codes.includes(state.value.toUpperCase()) ? "Enter a US state abbreviation, such as NY." : "");
+    }
+    for (const input of [area, radius, state]) input.addEventListener("input", validateArea);
+    validateArea();
+  }
   const low = form.elements["Budget from ($)"];
   const high = form.elements["Budget to ($)"];
   if (low) low.oninput = () => (high.min = Math.max(+low.min, +low.value));
