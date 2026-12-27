@@ -255,8 +255,7 @@
   if (one("#car-form")) {
     const form = one("#car-form"),
       make = form.elements.Make,
-      model = form.elements.Model,
-      color = form.querySelector('[name^="Colors"]');
+      model = form.elements.Model;
     const icons = [
       "M3 16V9l3-5h12l3 5v7H3ZM3 9h18M6 13h2m8 0h2M5 16v3m14-3v3",
       "M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6",
@@ -274,7 +273,6 @@
       )
       .join("");
     const preview = one("#preview"),
-      colors = ["White", "Blue", "Silver"],
       cars = [
         "Toyota Grand Highlander",
         "Toyota Highlander",
@@ -289,29 +287,10 @@
       );
       preview.hidden = index < 0;
       if (index < 0) return;
-      const selected = colors.findIndex(
-        (c) => c.toLowerCase() === color.value.trim().toLowerCase(),
-      );
-      const shade = Math.max(selected, 0);
-      one("#preview img").src =
-        "media/live/paint-" + (index * 3 + shade) + ".webp";
-      one("#preview img").alt =
-        colors[shade] + " " + cars[index] + " illustration";
+      one("#preview img").src = "media/live/paint-" + index * 3 + ".webp";
+      one("#preview img").alt = cars[index] + " illustration";
       one("#preview strong").textContent = cars[index];
-      for (const btn of one(".paints").children)
-        btn.setAttribute(
-          "aria-pressed",
-          String(btn.textContent === colors[selected]),
-        );
     }
-    colors.forEach((name) => {
-      const btn = button(name, name);
-      btn.onclick = () => {
-        color.value = color.value === name ? "" : name;
-        render();
-      };
-      one(".paints").append(btn);
-    });
     form.addEventListener("input", render);
     form.addEventListener("change", render);
     window.addEventListener("pageshow", render);

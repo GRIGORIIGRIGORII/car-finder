@@ -33,15 +33,6 @@ if (form?.elements.Service?.value === "Car") {
   }
 }
 if (form) {
-  const radius = form.elements["Radius (miles)"];
-  const area = form.elements["ZIP code / city"];
-  if (radius && area) {
-    function validateArea() {
-      area.setCustomValidity(radius.value && !area.value.trim() ? "Enter the ZIP code or city to measure from." : "");
-    }
-    for (const input of [area, radius]) input.addEventListener("input", validateArea);
-    validateArea();
-  }
   const low = form.elements["Budget from ($)"];
   const high = form.elements["Budget to ($)"];
   if (low && high && low.tagName === "SELECT") {
