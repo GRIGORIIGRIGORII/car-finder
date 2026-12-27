@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="description" content="Compare two dealer quotes with taxes, fees, add-ons and discounts. See how a lower advertised price can lead to a higher total." />
+    <link rel="canonical" href="https://findcarsusa.com/car-price-calculator.html" />
+    <meta property="og:title" content="Used car out-the-door price calculator | FindCarsUSA" />
+    <meta property="og:description" content="Compare two dealer quotes with taxes, fees, add-ons and discounts. See how a lower advertised price can lead to a higher total." />
+    <meta property="og:image" content="https://findcarsusa.com/search.webp" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://findcarsusa.com/car-price-calculator.html" />
+    <title>Used car out-the-door price calculator | FindCarsUSA</title>
+    <link href="css/style.css?v=stars6" rel="stylesheet" />
+    <link rel="stylesheet" href="css/live.css?v=stars6" />
+    <script defer src="js/live.js?v=1"></script>
+    <script defer="" src="js/site.js?v=flag1"></script>
+    <link rel="stylesheet" href="css/customer.css?v=domain16" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Used car out-the-door price calculator", "description": "Compare two dealer quotes with taxes, fees, add-ons and discounts. See how a lower advertised price can lead to a higher total.", "url": "https://findcarsusa.com/car-price-calculator.html"}</script>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta property="og:site_name" content="FindCarsUSA" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="logo" href="index.html">FindCars<span>USA</span><i class="logo-domain">.com</i></a>
+        <nav id="links">
+          <a href="index.html#how">How It Works</a
+          ><a href="index.html#sample">Sample Listing</a
+          ><a href="index.html#verification">Verification Standards</a
+          ><a href="pricing.html">Pricing &amp; Guarantee</a
+          ><a href="faq.html">FAQ</a><a href="mailto:support@findcarsusa.com">Email Support</a>
+        </nav>
+        <a class="btn" href="request-car.html">Start a Search</a
+        ><button
+          aria-controls="links"
+          aria-expanded="false"
+          aria-label="Menu"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <article>
+        <h1>Used car out-the-door price calculator</h1>
+        <p>Which dealer has the better offer? Replace the example amounts with two written quotes. Enter dollar amounts before financing, trade-in or down payment. All calculations stay on this device.</p>
+        <style>
+          #quotes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+          #quotes fieldset{display:grid;gap:10px;padding:18px;min-width:0;border:1px solid #bbcce2;border-radius:16px}
+          #quotes legend{color:#012169;font-size:22px;font-weight:800}
+          #quotes input{display:block;width:100%;min-height:44px;padding:8px;border:1px solid #8296b5;border-radius:6px;font-size:17px}
+          #quotes output{background:#012169;color:white;padding:12px;font-weight:bold;border-radius:8px}
+        </style>
+        <div id="quotes">
+<fieldset><legend>Dealer A</legend><label>Advertised price<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="14900" required></label><label>Dealer fees<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="300" required></label><label>Required add-ons<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="1200" required></label><label>Sales tax from quote<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="1312" required></label><label>Title and registration<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="180" required></label><label>Discounts not yet included<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="0" required></label><output></output></fieldset><fieldset><legend>Dealer B</legend><label>Advertised price<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="15500" required></label><label>Dealer fees<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="250" required></label><label>Required add-ons<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="0" required></label><label>Sales tax from quote<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="1260" required></label><label>Title and registration<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="180" required></label><label>Discounts not yet included<input type="number" min="0" max="9999999" step="0.01" inputmode="decimal" value="0" required></label><output></output></fieldset>
+        </div>
+        <p class="notice" id="comparison" aria-live="polite"></p>
+        <script>
+          const quotes = document.getElementById("quotes");
+          const dollars = cents => (cents/100).toLocaleString("en-US",{style:"currency",currency:"USD"});
+          function compareQuotes(){
+            const [a,b] = Array.from(quotes.querySelectorAll("fieldset"), box => {
+              const fields = [...box.querySelectorAll("input")];
+              const total = fields.reduce((sum,field,i) => sum + (i===5?-1:1)*Math.round(field.valueAsNumber*100),0);
+              const valid = fields.every(field => field.validity.valid) && total >= 0;
+              box.querySelector("output").textContent = valid ? "Total " + dollars(total) : "Check amounts";
+              return valid ? total : NaN;
+            });
+            document.getElementById("comparison").textContent = !Number.isFinite(a+b) ? "Fill every field with a valid amount. Use zero if a fee does not apply." : a===b ? "Both quotes total the same." : "Dealer " + (a<b?"A":"B") + " costs " + dollars(Math.abs(a-b)) + " less.";
+          }
+          quotes.addEventListener("input",compareQuotes);
+          compareQuotes();
+        </script>
+        <h2>What changes the total?</h2>
+        <p>In the example, dealer A advertises a car for $600 less but requires a $1,200 package. After all listed charges, dealer B is $702 cheaper. Request a revised quote without optional extras before choosing.</p>
+        <p>Use the tax amount quoted for your registration address. Count each fee once. If the seller offers a financing discount, compare total loan costs separately. This calculator excludes interest, insurance and future repairs.</p>
+        <p><a href="used-car-seller-questions.html">Ask for a written quote</a> · <a href="used-car-search.html">Set your search budget</a></p>
+      </article>
+    </main>
+    <aside class="dock" hidden>
+      <div>
+        <strong>$299</strong> · <b class="daily-rate">$9.97/day</b><br /><a href="pricing.html#guarantee"
+          >Refund guarantee</a
+        >
+      </div>
+      <a class="btn" href="request-car.html">Start My Search →</a>
+    </aside>
+    <footer>
+      <div>
+        <a class="logo" href="index.html">FindCars<span>USA</span><i class="logo-domain">.com</i></a>
+        <p>
+          Personalized Used Car Listing Research and Verification Service<br /><strong
+            >We search. We verify. You choose.</strong
+          >
+        </p>
+        <div class="resources">
+          <a href="video.html">How It Works Video</a>
+          <a href="used-car-search.html">Used Car Buying Guides</a>
+          <a href="index.html#compare">Time Calculator</a>
+          <a href="index.html#intro-title">About Our Service</a
+          ><a href="index.html#how">How It Works</a
+          ><a href="index.html#verification">Verification Standards</a
+          ><a href="pricing.html">Pricing &amp; Guarantee</a
+          ><a href="agreement.html">Service Agreement</a
+          ><a href="terms.html">Terms of Service</a
+          ><a href="privacy.html">Privacy Policy</a
+          ><a href="pricing.html#cancellation">Refund Policy</a
+          ><a href="referral.html">Referral Terms</a
+          ><a href="contact.html">Contact Us</a>
+        </div>
+        <p>
+          FindCarsUSA researches and checks used car listings. We don’t sell
+          vehicles, broker sales, negotiate deals or guarantee third-party
+          decisions. Service availability depends on location and applicable
+          law.
+        </p>
+        <p>Customer support · <a href="mailto:support@findcarsusa.com">support@findcarsusa.com</a></p>
+        <p>© 2026 FindCarsUSA. All rights reserved.</p>
+      </div>
+    </footer>
+    <a class="email-help" href="mailto:support@findcarsusa.com">Email support</a>
+  </body>
+</html>

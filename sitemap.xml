@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://findcarsusa.com/</loc></url>
   <url><loc>https://findcarsusa.com/pricing.html</loc></url>
   <url><loc>https://findcarsusa.com/faq.html</loc></url>
@@ -9,4 +9,16 @@
   <url><loc>https://findcarsusa.com/used-car-search.html</loc></url>
   <url><loc>https://findcarsusa.com/used-car-seller-questions.html</loc></url>
   <url><loc>https://findcarsusa.com/used-car-vin-check.html</loc></url>
+  <url><loc>https://findcarsusa.com/car-price-calculator.html</loc></url>
+  <url>
+    <loc>https://findcarsusa.com/video.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://findcarsusa.com/media/search-video.jpg</video:thumbnail_loc>
+      <video:title>How FindCarsUSA verifies used car listings</video:title>
+      <video:description>Watch a 30-second walkthrough of a used car search, from setting a budget to seller calls, emailed matches and the refund guarantee.</video:description>
+      <video:content_loc>https://findcarsusa.com/media/FindCars-h.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-26T00:45:54Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
