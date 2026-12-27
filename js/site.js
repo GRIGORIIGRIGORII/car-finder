@@ -51,7 +51,7 @@ if (form) {
     const dollars = new Intl.NumberFormat("en-US", {
       style: "currency", currency: "USD", maximumFractionDigits: 0,
     });
-    for (let amount = 10000; amount <= 100000; amount += 1000) {
+    for (let amount = 10000; amount <= 100000; amount += 5000) {
       for (const field of [low, high]) {
         field.add(new Option(dollars.format(amount), String(amount)));
       }
