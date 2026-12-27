@@ -17,8 +17,8 @@
     <script defer src="js/live.js?v=catalog1"></script>
     <script defer="" src="js/site.js?v=area2"></script>
     <link rel="stylesheet" href="css/catalog.css?v=stars6" />
-    <script defer src="js/vehicles.js"></script>
-    <script defer src="js/catalog.js"></script>
+    <script defer src="js/vehicles.js?v=models2"></script>
+    <script defer src="js/catalog.js?v=models2"></script>
     <link rel="stylesheet" href="css/customer.css?v=domain16" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -132,7 +132,7 @@
           </p>
           <fieldset class="step">
             <legend>Your vehicle</legend>
-            <p>Choose a make to see its models. You can also enter your own.</p>
+            <p>Choose a make, then pick a model from its list or enter your own.</p>
             <div class="fields">
               <div>
                 <label for="choose-make">Make</label>
@@ -153,9 +153,8 @@
                   type="button"
                   id="choose-model"
                   aria-haspopup="dialog"
-                  disabled
                 >
-                  Choose a make first
+                  Choose make &amp; model
                 </button>
                 <input type="hidden" name="Model" />
               </div>

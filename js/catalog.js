@@ -25,16 +25,20 @@
   function refresh() {
     make.value = canonical(make.value);
     makeButton.textContent = make.value || "Any make";
-    modelButton.disabled = !make.value;
+
     modelButton.textContent = make.value
-      ? model.value || "Any model"
-      : "Choose a make first";
+      ? model.value || "Choose " + make.value + " model"
+      : "Choose make & model";
     make.dispatchEvent(new Event("input", { bubbles: true }));
   }
   function select(value) {
     if (field === make && make.value !== value) model.value = "";
     field.value = value;
     refresh();
+    if (field === make && make.value) {
+      openPicker(model);
+      return;
+    }
     dialog.close();
   }
   function draw() {
@@ -69,7 +73,7 @@
     const brand = field === make;
     values = brand
       ? makes
-      : Object.hasOwn(vehicleCatalog, make.value)
+      : Object.prototype.hasOwnProperty.call(vehicleCatalog, make.value)
         ? [...vehicleCatalog[make.value]].sort(collator.compare)
         : [];
     get("catalog-title").textContent = brand
@@ -80,13 +84,14 @@
       : "Search or enter a model";
     filter.value = "";
     draw();
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    get("catalog-title").focus({ preventScroll: true });
     list
       .querySelector('[aria-pressed="true"]')
       ?.scrollIntoView({ block: "nearest" });
   }
   makeButton.onclick = () => openPicker(make);
-  modelButton.onclick = () => openPicker(model);
+  modelButton.onclick = () => openPicker(make.value ? model : make);
   get("close-picker").onclick = () => dialog.close();
   filter.oninput = draw;
   custom.onclick = () => {
