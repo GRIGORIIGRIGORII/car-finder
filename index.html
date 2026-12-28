@@ -57,6 +57,11 @@
       </div>
     </header>
     <main>
+      <aside id="staff-demo" hidden style="padding:16px;background:#edf5ff;color:#102b53;text-align:center">
+        Staff sandbox · Sample data only · No charges
+        <a href="https://findcarsusa.pythonanywhere.com/desk/" rel="noreferrer">Orders</a> ·
+        <a href="/">Exit test mode</a>
+      </aside>
       <section aria-labelledby="film-title" class="showcase">
         <div class="film-pitch">
           <h2 id="film-title">STOP SEARCHING. <em>START DRIVING.</em></h2>
@@ -808,5 +813,15 @@
       </div>
     </footer>
     <a class="email-help" href="mailto:support@findcarsusa.com">Email support</a>
+  <script>
+      if (new URLSearchParams(location.search).get("sandbox") === "1") {
+        document.getElementById("staff-demo").hidden = false;
+        for (const link of document.querySelectorAll('a[href^="request-car.html"]')) {
+          link.href = "https://findcarsusa.pythonanywhere.com/request-car.html";
+          link.rel = "noreferrer";
+          link.textContent = "Start Test Request →";
+        }
+      }
+    </script>
   </body>
 </html>
