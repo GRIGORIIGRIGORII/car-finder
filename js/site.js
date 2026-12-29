@@ -11,7 +11,6 @@ menu.onclick = () => toggleMenu(!nav.classList.contains("open"));
 nav.onclick = () => toggleMenu(false);
 const ref = new URLSearchParams(location.search).get("ref");
 if (ref) {
-  document.getElementById("welcome-offer")?.remove();
   for (const link of document.links) {
     const url = new URL(link.href);
     if (url.origin !== location.origin) continue;
