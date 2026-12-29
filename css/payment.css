@@ -38,3 +38,5 @@ label { display: block; margin-top: 12px; font-size: 14px; }
   .total { margin: 12px 0; padding: 9px 0; }
   .promise-note { font-size: 13px; }
 }
+
+main aside small, main aside em, main aside .total b.daily-rate {color:#c1f6e7!important;text-shadow:none;-webkit-text-stroke:0;}

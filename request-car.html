@@ -24,6 +24,7 @@
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta property="og:site_name" content="FindCarsUSA" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script defer src="js/request-rules.js?v=1"></script>
   </head>
   <body>
     <header>
@@ -168,7 +169,7 @@
                   <option value="">Any year</option>
                 </select></label
               ><label
-                >Max mileage<input min="0" name="Max mileage" type="number"
+                >Max mileage (up to 500,000 mi)<input max="500000" step="1" min="0" name="Max mileage" type="number"
               /></label>
             </div>
             <div id="preview" hidden>
@@ -308,7 +309,7 @@
                   type="text" /></label
               ><label
                 >Email *<input name="Email" required="" type="email" /></label
-              ><label>Phone<input name="Phone" type="tel" /></label
+              ><label>US phone (optional)<input autocomplete="tel" placeholder="(702) 555-0142" name="Phone" type="tel" /></label
               ><label
                 >Referral code<input name="Referral code" type="text"
               /></label>
